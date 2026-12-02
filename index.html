@@ -34,6 +34,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 .snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(30px,340px,0)}}
+.hero-owl{position:absolute;right:max(4vw,12px);bottom:18px;width:clamp(96px,14vw,150px);z-index:3}
+.owl{width:100%;height:auto;display:block;overflow:visible}
+.hero-owl .owl{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.bub{position:absolute;right:88%;top:4%;background:#fff;color:#141a3a;font-family:Caveat,cursive;font-weight:700;font-size:19px;line-height:1.05;padding:8px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.bub::after{content:"";position:absolute;right:-6px;top:16px;border:7px solid transparent;border-left-color:#fff;border-right:0}
+.p-owl{position:absolute!important;right:14px;bottom:8px;width:112px;z-index:2}
+.bub.sm{font-size:17px;top:0}
+.poster .pt,.poster .pb,.poster .hand{max-width:calc(100% - 128px)}
+@media(max-width:600px){.hero-owl{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 54px);width:84px;opacity:.95}.hero-owl .bub{display:none}.top .lead{padding-right:0}.top h1{padding-right:84px}.p-owl{width:92px}.poster .pt,.poster .pb,.poster .hand{max-width:calc(100% - 100px)}.bub.sm{font-size:15px;right:80%}}
+@media(prefers-reduced-motion:reduce){.hero-owl .owl{animation:none}}
 .cap{position:absolute;left:-1px;right:-1px;top:-7px;height:16px;pointer-events:none}
 .tk.open .num{position:relative}
 .sprig{position:absolute;right:10px;bottom:10px;width:28px;height:28px;opacity:.9}
@@ -174,6 +185,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft
     <p class="lead">Щодня відкривайте один квиток: сцена з фільму, картки-перевертні з вимовою, приклади вживання, міні-діалог, запис власного голосу, тест на 11–12 питань із диктантом, челендж і бос-тести щотижня. 7–10 хвилин на день. Рівень A2–B1, by Mind.Art.</p>
   </div>
   <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="hero-owl" id="heroOwl" aria-hidden="true"></div>
   <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs>
     <path d="M0 190 Q300 150 600 175 T1200 150 V220 H0Z" fill="#3a57d6" opacity=".55"/>
@@ -343,6 +355,45 @@ function myCards(filter){
   card.querySelectorAll('.kn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.known[k]=st.known[k]===1?0:1;sv('mna',st);myCards(filter)});
 }
 function streak(){let s=0;for(let n=25;n>=1;n--){if(st.done[n]){s++}else if(s){break}}return s}
+const COS=['santa','heart','travel','travel','grumpy','travel','letter','director','gift','heart','director','shop','scarf','chef','santa','party','tie','heart','shop','scarf','scarf','director','travel','party','gift'];
+const MSG={santa:'Ho-ho-hello!',heart:'Love this phrase!',travel:'Let’s go!',grumpy:'Not in the mood…',letter:'Dear friend…',director:'Action!',gift:'For you!',shop:'Just looking!',scarf:'Brr, it’s cold!',chef:'Yummy!',party:'Cheers!',tie:'Let’s get started!'};
+function owl(c){
+  const B='#1f3fbf',D='#0b1a5c',G='#f2b630',R='#d6453d',F='#a8683a',F2='#8a5230',C='#f3dfc0',A='#c9a45c';
+  const grumpy=c==='grumpy';
+  let back='',front='',hat='';
+  if(c==='santa')hat=`<path d="M38 30 Q62 -6 88 28 Z" fill="${R}"/><path d="M84 26 Q100 16 104 38" stroke="${R}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="104" cy="40" r="6.5" fill="#fff"/><rect x="34" y="25" width="58" height="10" rx="5" fill="#fff"/>`;
+  if(c==='gift')hat=`<path d="M38 30 Q62 -6 88 28 Z" fill="${R}"/><circle cx="62" cy="6" r="6" fill="#fff"/><rect x="34" y="25" width="58" height="10" rx="5" fill="#fff"/>`;
+  if(c==='director')hat=`<ellipse cx="62" cy="26" rx="25" ry="8" fill="${D}"/><circle cx="62" cy="17" r="4" fill="${D}"/>`;
+  if(c==='chef')hat=`<rect x="44" y="8" width="36" height="20" fill="#fff"/><circle cx="49" cy="10" r="9" fill="#fff"/><circle cx="62" cy="4" r="11" fill="#fff"/><circle cx="75" cy="10" r="9" fill="#fff"/><rect x="42" y="24" width="40" height="7" rx="2" fill="#e8e1d2"/>`;
+  if(c==='party')hat=`<path d="M50 30 L62 -4 L74 30 Z" fill="${G}"/><path d="M54 19 L70 19 M52 25 L72 25" stroke="${R}" stroke-width="3"/><circle cx="62" cy="-4" r="5" fill="${R}"/>`;
+  if(c==='travel')back+=`<rect x="94" y="96" width="24" height="30" rx="4" fill="${R}"/><rect x="100" y="90" width="12" height="8" rx="2" fill="none" stroke="${D}" stroke-width="3"/><rect x="94" y="106" width="24" height="4" fill="${G}"/>`;
+  if(c==='shop')back+=`<path d="M94 100 h24 l-3 28 h-18z" fill="${G}"/><path d="M100 100 q6 -13 12 0" stroke="${D}" stroke-width="3" fill="none"/>`;
+  if(c==='letter')front+=`<rect x="80" y="96" width="32" height="22" rx="2" fill="#fff" stroke="${D}" stroke-width="2"/><path d="M80 97 L96 109 L112 97" stroke="${D}" stroke-width="2" fill="none"/><circle cx="96" cy="111" r="3.5" fill="${R}"/>`;
+  if(c==='heart')front+=`<path d="M97 100 c-6 -10 -20 -4 -14 8 l14 14 l14 -14 c6 -12 -8 -18 -14 -8z" fill="${R}"/>`;
+  if(c==='gift')front+=`<rect x="82" y="100" width="28" height="24" fill="${R}"/><rect x="93" y="100" width="6" height="24" fill="${G}"/><rect x="80" y="96" width="32" height="8" fill="${R}"/><path d="M96 96 q-10 -12 -14 -2 q6 2 14 2 q8 0 14 -2 q-4 -10 -14 2" fill="${G}"/>`;
+  if(c==='director')front+=`<rect x="82" y="104" width="30" height="20" fill="${D}"/><path d="M82 98 L112 92 L112 100 L82 106Z" fill="#fff"/><path d="M88 97 l4 7 M97 95 l4 7 M105 94 l4 7" stroke="${D}" stroke-width="3"/>`;
+  if(c==='chef')front+=`<path d="M88 126 L104 94" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><ellipse cx="106" cy="90" rx="8" ry="11" fill="#6b4423"/>`;
+  if(c==='party')front+=`<path d="M102 92 l4 -10 M110 98 l10 -4 M94 90 l-2 -10" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+  const scarf=['scarf','santa','travel','gift','grumpy','letter'].includes(c)?`<path d="M38 78 Q62 92 86 78 L87 88 Q62 102 37 88Z" fill="${B}"/><path d="M72 90 L80 120 L69 120 L65 93Z" fill="${B}"/><path d="M70 106 h10 M70 112 h11" stroke="${G}" stroke-width="2.5"/>`:'';
+  const tie=c==='tie'?`<path d="M57 84 h10 l-3 5 l5 24 l-7 8 l-7 -8 l5 -24z" fill="${R}"/>`:'';
+  const brow=grumpy?`<path d="M40 40 L56 46 M84 40 L68 46" stroke="${F2}" stroke-width="5" stroke-linecap="round"/>`:'';
+  const pup=grumpy?`<circle cx="49" cy="52" r="5" fill="#2a1a10"/><circle cx="75" cy="52" r="5" fill="#2a1a10"/>`:`<circle cx="50" cy="50" r="6" fill="#2a1a10"/><circle cx="74" cy="50" r="6" fill="#2a1a10"/><circle cx="52" cy="48" r="2" fill="#fff"/><circle cx="76" cy="48" r="2" fill="#fff"/>`;
+  const mouth=grumpy?`<path d="M55 75 Q62 71 69 75" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M55 72 Q62 78 69 72" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 -14 124 154" class="owl" aria-hidden="true">${back}
+  <ellipse cx="62" cy="136" rx="32" ry="5" fill="#000" opacity=".12"/>
+  <path d="M46 30 C40 18 34 10 28 0 M36 14 C30 14 24 10 20 4 M40 22 C34 24 26 22 22 18 M78 30 C84 18 90 10 96 0 M88 14 C94 14 100 10 104 4 M84 22 C90 24 98 22 102 18" stroke="${A}" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M38 34 Q22 28 18 38 Q28 44 40 42Z M86 34 Q102 28 106 38 Q96 44 84 42Z" fill="${F2}"/>
+  <path d="M30 136 V112 Q30 92 44 86 H80 Q94 92 94 112 V136" fill="${F}"/>
+  <ellipse cx="62" cy="114" rx="18" ry="20" fill="${C}"/>
+  <rect x="34" y="128" width="12" height="10" rx="3" fill="#3b2414"/><rect x="78" y="128" width="12" height="10" rx="3" fill="#3b2414"/>
+  <ellipse cx="62" cy="52" rx="26" ry="30" fill="${F}"/>
+  <ellipse cx="62" cy="68" rx="16" ry="13" fill="${C}"/>
+  <ellipse cx="62" cy="60" rx="7" ry="5.5" fill="#3b2414"/><ellipse cx="60" cy="58.5" rx="2.2" ry="1.4" fill="#fff" opacity=".5"/>
+  <circle cx="44" cy="62" r="4" fill="#e89a7a" opacity=".5"/><circle cx="80" cy="62" r="4" fill="#e89a7a" opacity=".5"/>
+  ${pup}${brow}
+  <circle cx="50" cy="50" r="10.5" fill="none" stroke="${G}" stroke-width="3"/><circle cx="74" cy="50" r="10.5" fill="none" stroke="${G}" stroke-width="3"/><path d="M60.5 50 h3" stroke="${G}" stroke-width="3"/>
+  ${mouth}${hat}${scarf}${tie}${front}</svg>`;
+}
 const CAP='<svg class="cap" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q4 0 10 4 Q16 0 22 5 Q28 1 34 4 Q41 0 48 5 Q55 1 62 4 Q69 0 76 5 Q83 1 90 4 Q96 0 100 6 V9 Q96 15 92 10 Q88 16 84 10 Q78 13 74 9 Q70 16 64 10 Q58 13 52 9 Q46 15 40 10 Q34 13 28 9 Q22 16 16 10 Q10 13 6 9 Q3 14 0 10Z" fill="#fff"/></svg>';
 const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L22 6" stroke="#0f7a5a" stroke-width="2"/><g fill="#1f9d6b"><path d="M8 20l-5-1 4-3z"/><path d="M12 16l-6-1 5-3z"/><path d="M16 12l-6-1 5-3z"/><path d="M8 20l1 5 3-4z"/><path d="M12 16l1 6 3-5z"/><path d="M16 12l1 6 3-5z"/></g><circle cx="21" cy="20" r="2.6" fill="#d6453d"/><circle cx="24.5" cy="17" r="2.2" fill="#d6453d"/></svg>';
 (function deco(){
@@ -352,6 +403,7 @@ const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4
   let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
   let f='';for(let i=0;i<46;i++){const z=2+rr()*4;f+=`<span class="flake" style="left:${(rr()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+rr()*.6).toFixed(2)};animation-duration:${(7+rr()*9).toFixed(1)}s;animation-delay:-${(rr()*12).toFixed(1)}s"></span>`}
   document.getElementById('snow').innerHTML=f;
+  document.getElementById('heroOwl').innerHTML=owl('santa')+'<span class="bub">Hi! I\u2019m Arty.<br>Let\u2019s learn!</span>';
   let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#0b1a5c':'#142a8a';
     t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
   document.getElementById('trees').innerHTML=t;
@@ -397,7 +449,7 @@ function open(n){
   const snow=Array.from({length:34},()=>`<circle cx="${(pr()*100).toFixed(1)}%" cy="${(pr()*100).toFixed(1)}%" r="${(1+pr()*2.6).toFixed(1)}" fill="#fff" opacity="${(.35+pr()*.6).toFixed(2)}"/>`).join('');
   const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#f2b630">★</text>`).join('');
   const q=encodeURIComponent(d[0]+' official trailer');
-  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="82%" cy="30%" r="60" fill="#fff" opacity=".12"/><circle cx="82%" cy="30%" r="34" fill="#f2b630" opacity=".85"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
+  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
    <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
    <div class="cb">
     <div class="sec"><h3>Картки дня</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Натисніть на картку, щоб перевернути</p><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
