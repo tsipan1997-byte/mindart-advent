@@ -71,6 +71,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 footer{align-items:center}
 @media(max-width:600px){.peek{width:84px}.peek .bub{width:150px;font-size:16px}.chal{padding-right:16px!important;padding-bottom:84px!important}.cdeer{width:66px}}
 @media(prefers-reduced-motion:reduce){.peek,.toast,.party .pd{transition:none;animation:none!important}.cf{display:none}}
+.lvl{font-weight:600;font-size:14px;color:var(--blue);text-decoration:none;padding:10px 14px;border-radius:99px;border:1.5px solid var(--blue);min-height:44px;display:inline-flex;align-items:center}
+.lvl:hover{background:var(--blue);color:#fff}
 .guide{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden}
 .guide .g-deer{width:96px;flex:none;animation:peek .9s cubic-bezier(.3,1.4,.5,1) both}
 .guide p{margin:0}
@@ -250,7 +252,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft
         <div class="track"><div class="fill" id="fill" style="width:0"></div></div>
       </div>
       <div class="stat"><span><b id="done">0</b>/ 25 переглянуто</span><span><b id="streak">0</b>днів поспіль</span></div>
-      <button class="mybtn" id="mycards">Мої картки</button>
+      <button class="mybtn" id="mycards">Мої картки</button><a class="lvl" href="/b2">Рівень B1–B2+ →</a>
       <label class="tp" id="tpl" hidden><input type="checkbox" id="teacher"> Teacher preview: відкрити всі дні</label>
     </div>
     <div class="badges" id="badges"></div>

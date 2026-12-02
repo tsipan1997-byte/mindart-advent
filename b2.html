@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Movie Night Advent · Mind.Art">
+<meta property="og:description" content="25 вечорів англійської з новорічним кіно від школи Mind.Art">
+<style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Movie Night Advent B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, festive but calm
+   IDEA a strip of 25 cinema tickets you tear open one evening at a time
+   PICTURE the ticket wall itself, cobalt marquee band above it
+   COLOUR cream paper ground, cobalt ink, gold accent; night is deep navy
+   TYPE Unbounded display + Inter text, Caveat for handwritten notes
+   LAYOUT title band, progress row, 5-column ticket grid (3 on phone, 4 at 720) */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#10142a);--paper:light-dark(#fffdf8,#1a2042);--ink:light-dark(#141a3a,#f2ede2);--soft:light-dark(#5b6283,#a9b0d6);--blue:light-dark(#1f3fbf,#5c7cff);--blue2:light-dark(#e3e8fb,#232c5e);--gold:#f2b630;--red:light-dark(#d6453d,#e2574f);--flk:light-dark(rgba(31,63,191,.10),rgba(255,255,255,.06));--line:light-dark(#d9d2c3,#2e3768)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:2.2rem;position:relative;overflow:hidden}
+.top{min-height:300px;padding-bottom:5.5rem!important}
+.top .wrap{position:relative;z-index:2}
+.garland{position:absolute;top:calc(env(safe-area-inset-top,0px));left:0;width:100%;height:48px;z-index:1}
+.bulbrow{position:absolute;top:calc(env(safe-area-inset-top,0px));left:0;right:0;height:48px;z-index:1}
+.bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 45% 45%;transform:translate(-50%,0);box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:tw 2.4s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-4px;left:3px;width:5px;height:5px;background:#0b1a5c;border-radius:1px}
+@keyframes tw{50%{opacity:.45}}
+.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;z-index:1}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,340px,0)}}
+.hero-owl{position:absolute;right:max(4vw,12px);bottom:18px;width:clamp(96px,14vw,150px);z-index:3}
+.owl{width:100%;height:auto;display:block;overflow:visible}
+.owl .hd{transform-box:fill-box;transform-origin:50% 90%;animation:tilt 6s ease-in-out infinite}
+.owl .bod{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
+.owl .lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.6s infinite}
+.owl .earl{transform-box:fill-box;transform-origin:100% 50%;animation:earl 5.2s ease-in-out infinite}
+.owl .earr{transform-box:fill-box;transform-origin:0 50%;animation:earr 5.2s ease-in-out infinite 1.3s}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+@keyframes breathe{50%{transform:scale(1.025,.985)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1.1)}}
+@keyframes earl{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(4deg)}}
+@keyframes earr{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(14deg)}90%{transform:rotate(-4deg)}}
+.peek{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:0;width:110px;z-index:8;transform:translateY(140%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+.peek.in{transform:translateY(22%)}
+.peek .bub{left:88%;right:auto;top:-6px;opacity:0;transition:opacity .3s .4s;font-size:18px;white-space:normal;width:190px}
+.peek .bub::after{left:-6px;right:auto;border-right:7px solid #fff;border-left:0}
+.peek.in .bub{opacity:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px 16px 8px 8px;box-shadow:0 12px 30px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+.toast.go{animation:tin .45s cubic-bezier(.3,1.4,.5,1)}
+.toast .td{width:56px;flex:none}.toast p{margin:0;font-weight:600}
+@keyframes tin{from{transform:translate(-50%,40px);opacity:0}}
+.party{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;pointer-events:none;background:rgba(10,14,40,.35)}
+.party .pd{width:170px}.party.go .pd{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+.pt2{margin:6px 0 0;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,5vw,32px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);text-align:center}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.cf{position:absolute;inset:0;overflow:hidden}
+.cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf 2.4s ease-in forwards}
+@keyframes conf{to{top:110%;transform:rotate(720deg)}}
+.sp.deer{background:none!important;width:42px;height:42px;margin-top:-6px}
+.hint{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.hint .hd2{width:54px;flex:none}.hint p{margin:0;font-size:14px;color:var(--soft)}
+.chal{position:relative;padding-right:96px!important}
+.cdeer{position:absolute;right:8px;bottom:6px;width:78px}
+.fdeer{width:46px;display:inline-block;vertical-align:middle;margin-right:8px}
+footer{align-items:center}
+@media(max-width:600px){.peek{width:84px}.peek .bub{width:150px;font-size:16px}.chal{padding-right:16px!important;padding-bottom:84px!important}.cdeer{width:66px}}
+@media(prefers-reduced-motion:reduce){.peek,.toast,.party .pd{transition:none;animation:none!important}.cf{display:none}}
+.lvl{font-weight:600;font-size:14px;color:var(--blue);text-decoration:none;padding:10px 14px;border-radius:99px;border:1.5px solid var(--blue);min-height:44px;display:inline-flex;align-items:center}
+.lvl:hover{background:var(--blue);color:#fff}
+.guide{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden}
+.guide .g-deer{width:96px;flex:none;animation:peek .9s cubic-bezier(.3,1.4,.5,1) both}
+.guide p{margin:0}
+.guide .gtip{font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.15;color:var(--blue);transition:opacity .35s}
+@keyframes peek{from{transform:translateY(60px) rotate(-8deg);opacity:0}}
+.buddy{position:sticky;bottom:0;display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;margin-top:-30px;pointer-events:none}
+.buddy .bd{width:86px}
+.buddy .bub{position:static;font-size:17px;margin-bottom:46px}
+.buddy .bub::after{right:-6px}
+.yay .owl{animation:jump .7s ease}
+.oops .owl{animation:shake .5s ease}
+@keyframes jump{30%{transform:translateY(-22px) rotate(-6deg)}55%{transform:translateY(0)}70%{transform:translateY(-8px)}}
+@keyframes shake{20%,60%{transform:translateX(-6px) rotate(-3deg)}40%,80%{transform:translateX(6px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.owl *,.owl,.guide .g-deer{animation:none!important}.owl .lids{transform:scaleY(0)}}
+.hero-owl .owl{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.bub{position:absolute;right:88%;top:4%;background:#fff;color:#141a3a;font-family:Caveat,cursive;font-weight:700;font-size:19px;line-height:1.05;padding:8px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.bub::after{content:"";position:absolute;right:-6px;top:16px;border:7px solid transparent;border-left-color:#fff;border-right:0}
+.p-owl{position:absolute!important;right:14px;bottom:8px;width:112px;z-index:2}
+.bub.sm{font-size:17px;top:0}
+.poster .pt,.poster .pb,.poster .hand{max-width:calc(100% - 128px)}
+@media(max-width:600px){.hero-owl{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 54px);width:84px;opacity:.95}.hero-owl .bub{display:none}.top .lead{padding-right:0}.top h1{padding-right:84px}.p-owl{width:92px}.poster .pt,.poster .pb,.poster .hand{max-width:calc(100% - 100px)}.bub.sm{font-size:15px;right:80%}}
+@media(prefers-reduced-motion:reduce){.hero-owl .owl{animation:none}}
+.cap{position:absolute;left:-1px;right:-1px;top:-7px;height:16px;pointer-events:none}
+.tk.open .num{position:relative}
+.sprig{position:absolute;right:10px;bottom:10px;width:28px;height:28px;opacity:.9}
+.tk.gold{background:var(--gold)!important}.tk.gold .num,.tk.gold .film{color:#141a3a!important}
+.tk.red{background:var(--red)!important}
+body{background-image:radial-gradient(circle at 20px 20px,var(--flk) 1.4px,transparent 2px),radial-gradient(circle at 70px 60px,var(--flk) 1px,transparent 1.6px);background-size:90px 90px}
+footer{position:relative}
+@media(prefers-reduced-motion:reduce){.flake,.bulb{animation:none}.flake{display:none}}
+.bulbs{position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle,var(--gold) 3.5px,transparent 4.5px) 0 0/28px 14px}
+.bulbs.t{top:calc(env(safe-area-inset-top,0px) + 10px)}.bulbs.b{bottom:10px}
+.hand{font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.1;margin:0}
+h1{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .25em}
+.lead{max-width:60ch;margin:0;opacity:.92}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:22px}
+.prog{flex:1 1 260px}
+.track{height:12px;border-radius:99px;background:var(--blue2);overflow:hidden}
+.fill{height:100%;background:var(--blue);border-radius:99px;transition:width .5s}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.stat b{font-family:Unbounded,sans-serif;color:var(--ink);font-size:20px;margin-right:4px}
+.tp{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.tp input{width:20px;height:20px;accent-color:var(--blue)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:16px}
+.badge{font-size:13px;padding:6px 12px;border-radius:99px;border:1px dashed var(--line);color:var(--soft)}
+.badge.on{background:var(--gold);border:1px solid var(--gold);color:#141a3a;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-bottom:48px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.tk{position:relative;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--paper);border-radius:10px;padding:14px 14px 12px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line) inset;transition:transform .15s}
+.tk::before,.tk::after{content:"";position:absolute;top:56%;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.tk::before{left:-8px}.tk::after{right:-8px}
+.tk:hover:not(.lock){transform:translateY(-3px) rotate(-1deg)}
+.tk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1;color:var(--blue)}
+.perf{border-top:2px dashed var(--line);margin:8px 0 6px}
+.film{font-size:13px;line-height:1.3;color:var(--soft)}
+.tk.open{background:var(--blue);box-shadow:none}.tk.open .num{color:#fff}.tk.open .film{color:#dfe5ff}.tk.open .perf{border-color:rgba(255,255,255,.35)}
+.tk.lock{cursor:not-allowed;opacity:.62}
+.tk.lock .num{color:var(--soft)}
+.stamp{position:absolute;right:8px;top:10px;font-family:Caveat,cursive;font-weight:700;font-size:20px;color:var(--gold);transform:rotate(-12deg);border:2px solid var(--gold);border-radius:6px;padding:0 6px;line-height:1.2}
+.ov{position:fixed;inset:0;background:rgba(10,14,40,.6);display:grid;place-items:center;padding:16px;z-index:9}
+.card{background:var(--paper);border-radius:16px;max-width:620px;width:100%;max-height:calc(100svh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ch{background:var(--blue);color:#fff;padding:20px 22px 18px;position:relative}
+.ch h2{font-family:Unbounded,sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.1;letter-spacing:-.02em;margin:.15em 0 .3em}
+.ch p{margin:0;opacity:.95}
+.poster{position:relative;height:220px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster>*:not(svg){position:relative}
+.poster .pt{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.poster .pb{font-size:13px;opacity:.9;margin:6px 0 0}
+.trl{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;min-height:44px;border-radius:99px;background:#fff;color:var(--blue);font-weight:600;text-decoration:none;font-size:15px}
+.trl:hover{background:var(--gold);color:#141a3a}
+.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fl{position:relative;height:150px;border:0;padding:0;background:none;cursor:pointer;perspective:800px;font:inherit;color:inherit}
+.ff,.fb2{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;backface-visibility:hidden;transition:transform .45s}
+.ff{background:var(--blue2);border:1px solid var(--line)}
+.fb2{background:var(--blue);color:#fff;transform:rotateY(180deg)}
+.fl.flip .ff{transform:rotateY(180deg)}.fl.flip .fb2{transform:rotateY(360deg)}
+.fe{font-size:40px;line-height:1}
+.fen{font-weight:600;font-size:15px;line-height:1.25}
+.fua{font-size:14px;line-height:1.3}
+.exr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.exr:first-of-type{border-top:0}
+.exen{margin:0;font-weight:600;font-size:16px}
+.exua{margin:2px 0 0;color:var(--soft);font-size:14px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:8px 10px;border-radius:10px;transition:background .2s}
+.dl .sp{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-family:Unbounded,sans-serif;font-weight:700;font-size:13px}
+.dl.b .sp{background:var(--gold);color:#141a3a}
+.dl.cur{background:var(--blue2)}
+.role .dl.b .exen{visibility:hidden;position:relative;user-select:none}
+.role .dl.b .exen::after{visibility:visible;content:"ваша репліка: скажіть уголос";position:absolute;left:0;top:0;color:var(--soft);font-weight:500;font-size:14px;font-style:italic}
+.say2.live{background:#d64545;border-color:#d64545;color:#fff}
+.say2.on{background:var(--blue);color:#fff}
+.dict{font:inherit;font-size:17px;width:100%;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.dict.okb{border-color:#1f9d6b}.dict.nob{border-color:#d64545}
+.bossb{background:linear-gradient(135deg,var(--gold),#f7d77a);color:#141a3a;border-radius:12px;padding:14px 16px}
+.bossb h3{color:#141a3a!important}
+.mc{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mcb{display:flex;gap:6px;align-items:center}
+.kn{font:inherit;font-size:13px;padding:8px 10px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.kn.ok{background:#1f9d6b;border-color:#1f9d6b;color:#fff}
+.mybtn{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:99px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.gram{border-left:4px solid var(--gold);padding:12px 14px;background:color-mix(in srgb,var(--gold) 12%,var(--paper));border-radius:0 12px 12px 0}
+.gt{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;margin:0;color:var(--ink)}
+.ge{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.ge b{font-weight:600}
+.gf{display:inline-block;margin:8px 0 0;padding:6px 12px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.gno{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:4px}
+.gno p{margin:0}
+.bad{color:#d64545;font-weight:800;margin-right:4px}.good{color:#1f9d6b;font-weight:800;margin-right:4px}
+.sayrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.say2{font:inherit;font-size:14px;padding:8px 12px;min-height:40px;border-radius:99px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.say2.big{font-size:17px;padding:12px 20px}
+.qbar{height:8px;border-radius:99px;background:var(--blue2);overflow:hidden;margin-bottom:12px}
+.qfill{height:100%;width:0;background:var(--gold);transition:width .3s}
+.qn2{font-size:14px;color:var(--soft);margin:0 0 8px}
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.qe{font-size:44px;line-height:1}
+.qb{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(18px,4vw,22px);line-height:1.2}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:10px;padding:12px;font-weight:600;font-size:17px;margin-bottom:10px}
+.built.okb{border-color:#1f9d6b;color:#1f9d6b}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.wd{font:inherit;padding:8px 14px;min-height:44px;border-radius:8px;border:1px solid var(--blue);background:var(--paper);color:var(--ink);cursor:pointer}
+.wd:disabled{opacity:.3}
+.res{text-align:center;padding:10px 0}
+.rs{font-family:Unbounded,sans-serif;font-weight:800;font-size:44px;color:var(--blue);margin:0}
+@media(max-width:480px){.fl{height:130px}.fe{font-size:32px}.fen{font-size:13px}}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}
+.cb{padding:20px 22px 24px;display:grid;gap:20px}
+.sec h3{font-family:Unbounded,sans-serif;font-size:15px;margin:0 0 10px;color:var(--blue)}
+.ph{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ph:first-of-type{border-top:0}
+.say{grid-row:span 2;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;font-size:15px}
+.say:active{background:var(--blue2)}
+.en{font-weight:600;font-size:17px}
+.ua{color:var(--soft);font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#1f9d6b;border-color:#1f9d6b;color:#fff}
+.opt.no{background:#d64545;border-color:#d64545;color:#fff}
+.fb{min-height:1.4em;margin:8px 0 0;font-weight:600}
+.chal{background:var(--blue2);border-radius:12px;padding:14px 16px}
+.chal p{margin:0}
+.cta{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:14px;margin:0}
+.cert{text-align:center;border:3px double var(--gold);border-radius:14px;padding:22px 16px;background:var(--bg)}
+.cert .big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,5vw,30px);color:var(--blue);line-height:1.1;margin:.2em 0}
+.cert input{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:min(100%,320px);margin-top:8px}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){.tk,.fill{transition:none}}
+</style>
+</head><body>
+
+<header class="top band">
+  <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 46 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#0b1a5c" stroke-width="2"/></svg><div class="bulbrow" id="bulbs" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="hand">25 вечорів англійської з новорічним кіно · рівень B1–B2+</p>
+    <h1>Movie Night Advent</h1>
+    <p class="lead">Щодня відкривайте один квиток: сцена з фільму, картки-перевертні з вимовою, приклади вживання, міні-діалог, запис власного голосу, тест на 11–12 питань із диктантом, челендж і бос-тести щотижня. 7–10 хвилин на день. Рівень B1–B2+: ідіоми, фразові дієслова, умовні речення, інверсія. By Mind.Art.</p>
+  </div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="hero-owl" id="heroOwl" aria-hidden="true"></div>
+  <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs>
+    <path d="M0 190 Q300 150 600 175 T1200 150 V220 H0Z" fill="#3a57d6" opacity=".55"/>
+    <g id="trees"></g>
+    <path d="M0 205 Q260 178 560 198 T1200 180 V220 H0Z" fill="url(#hl)"/>
+  </svg>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <div class="prog">
+        <div class="track"><div class="fill" id="fill" style="width:0"></div></div>
+      </div>
+      <div class="stat"><span><b id="done">0</b>/ 25 переглянуто</span><span><b id="streak">0</b>днів поспіль</span></div>
+      <button class="mybtn" id="mycards">Мої картки</button><a class="lvl" href="/">← Рівень A2–B1</a>
+      <label class="tp" id="tpl" hidden><input type="checkbox" id="teacher"> Teacher preview: відкрити всі дні</label>
+    </div>
+    <div class="badges" id="badges"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Не 12 часів. Просто 25 вечорів.</span></footer>
+
+<div class="peek" id="peek" aria-hidden="true"><span class="bub" id="pbub"></span><div class="pk"></div></div>
+<div class="toast" id="toast" hidden><div class="td"></div><p id="ttxt"></p></div>
+<div class="party" id="party" hidden aria-hidden="true"><div class="cf" id="cf"></div><div class="pd"></div><p class="pt2" id="ptxt">Квиток зараховано!</p></div>
+<div class="ov" id="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const D=[
+["Home Alone", "Кевін раптом сам на все свято. Як говорити про самостійність і несподівані ситуації.", [["fend for yourself", "самому давати собі раду"], ["left to your own devices", "наданий сам собі"], ["It's not the end of the world", "це не кінець світу"]], "Напишіть 60–80 слів: як ви колись самі дали собі раду в складній ситуації. Використайте одну фразу дня і have to."],
+["Love Actually", "Герої нарешті зізнаються в почуттях. Як говорити про емоції глибше, ніж «I like you».", [["have feelings for someone", "мати почуття до когось"], ["pluck up the courage", "набратися сміливості"], ["It's now or never", "зараз або ніколи"]], "Запишіть голосове на 40 секунд: що б ви сказали, якби набралися сміливості зізнатися комусь? Використайте If I were…, I would…"],
+["The Holiday", "Дві жінки тікають від буденності й міняються будинками. Лексика змін і рішень.", [["get away from it all", "втекти від усього"], ["a change of scenery", "зміна обстановки"], ["take the plunge", "наважитися"]], "Напишіть 3 речення з I wish: що б ви змінили у своєму житті просто зараз?"],
+["Elf", "Бадді в Нью-Йорку, де все незвичне. Як говорити про адаптацію до нового місця.", [["feel like a fish out of water", "почуватися не у своїй тарілці"], ["get the hang of it", "набити руку, звикнути"], ["point me in the right direction", "підказати, куди рухатися"]], "Розкажіть про свої перші дні в новому місті чи на новій роботі. Почніть з I wasn't used to…"],
+["How the Grinch Stole Christmas", "Головний герой ненавидить свята і псує їх іншим. Ідіоми про поганий настрій.", [["be in a foul mood", "бути в жахливому настрої"], ["rain on someone's parade", "зіпсувати комусь свято"], ["give someone the cold shoulder", "холодно ігнорувати когось"]], "Опишіть людину, яка завжди псує всім настрій. Використайте щонайменше дві ідіоми дня."],
+["Home Alone 2", "Розкішний готель і ввічливі прохання. Сервісна англійська рівня B2.", [["Would you mind if I", "ви не заперечуєте, якщо я"], ["fully booked", "повністю заброньований"], ["complimentary", "безкоштовний, за рахунок закладу"]], "Розіграйте з другом розмову з адміністратором: готель переповнений, а вам потрібен номер. Будьте максимально ввічливі."],
+["Klaus", "Листи і офіційна кореспонденція. Як писати формально й без помилок.", [["I'm writing with regard to", "пишу щодо"], ["I would appreciate it if", "буду вдячний, якщо"], ["Kind regards", "з повагою"]], "Напишіть офіційний лист на 80 слів до школи чи компанії з проханням. Використайте всі три фрази дня."],
+["The Polar Express", "Подорож потягом і вибір, який не можна відкладати. Ідіоми про шанси.", [["catch a train", "встигнути на потяг"], ["miss the boat", "проґавити шанс"], ["be on the right track", "бути на правильному шляху"]], "Згадайте шанс, який ви проґавили. Що сталося б, якби ви ним скористалися? Почніть з If I had…"],
+["Arthur Christmas", "Подарунок треба доставити до ранку. Мова дедлайнів і поспіху.", [["against the clock", "наввипередки з часом"], ["cut it fine", "встигнути впритул"], ["pull it off", "впоратися, провернути"]], "Розкажіть, що ви встигнете зробити до 31 грудня. Використайте By the end of the year, I will have…"],
+["Love Actually", "Зустрічі в аеропорту після довгої розлуки. Як говорити про сильні емоції.", [["make up for lost time", "надолужити втрачене"], ["I can't wait to see you", "не можу дочекатися зустрічі"], ["be over the moon", "бути на сьомому небі"]], "Напишіть повідомлення людині, за якою скучили. Використайте Present Perfect Continuous: I've been waiting…"],
+["The Holiday", "Несподівана симпатія і перше побачення. Лексика стосунків.", [["ask someone out", "запросити на побачення"], ["hit it off", "одразу порозумітися"], ["no strings attached", "без зобов'язань"]], "Розкажіть історію знайомства двох людей (реальну чи вигадану) у 5 реченнях."],
+["Elf", "Передсвятковий шопінг. Як говорити про ціни, знижки і витрати.", [["shop around", "порівнювати ціни"], ["a real bargain", "дуже вигідна покупка"], ["cost an arm and a leg", "коштувати шалених грошей"]], "Що варто купувати, а що ні? Дайте 3 поради з stop + -ing або remember to…"],
+["Last Christmas", "Зустріч зі старим другом через роки. Як говорити про стосунки, що змінилися.", [["bump into someone", "випадково зустріти когось"], ["drift apart", "поступово віддалитися"], ["keep in touch", "підтримувати зв'язок"]], "Перекажіть розмову зі старим другом у непрямій мові: He said that… She told me…"],
+["Home Alone", "Святкова вечеря і гастрономічні ідіоми.", [["be dying for", "дуже чогось хотіти"], ["eat like a horse", "їсти за трьох"], ["Help yourself to", "пригощайтеся"]], "Опишіть ідеальну святкову вечерю, використовуючи a few, a little, plenty of, hardly any."],
+["The Santa Clause", "Звичайна людина отримує несподівану роль. Як говорити про виклики й сумніви.", [["rise to the occasion", "гідно впоратися з викликом"], ["have second thoughts", "засумніватися"], ["go with the flow", "пливти за течією"]], "Хто він насправді? Зробіть 3 припущення про загадкову людину: He must be… He can't be…"],
+["Bridget Jones's Diary", "Незручні розмови на вечірці. Як підтримати small talk і не зганьбитися.", [["break the ice", "розрядити атмосферу"], ["put your foot in it", "бовкнути зайве"], ["make small talk", "вести світську бесіду"]], "Опишіть ідеального гостя вечірки, використовуючи who, which і whose."],
+["Love Actually", "Новий керівник бере все у свої руки. Мова роботи й лідерства.", [["take charge of", "взяти на себе відповідальність за"], ["get the ball rolling", "розпочати справу"], ["on the same page", "на одній хвилі"]], "Що ви зазвичай доручаєте іншим? Три речення з I have / get something done."],
+["It's a Wonderful Life", "Людина бачить, як змінила життя інших. Лексика вдячності й впливу.", [["make a difference", "змінити щось на краще"], ["I can't thank you enough", "не знаю, як вам віддячити"], ["go the extra mile", "докласти більше зусиль, ніж треба"]], "Напишіть листа-подяку людині, яка змінила ваше життя. Використайте If you hadn't…, I wouldn't be…"],
+["Jingle All the Way", "Шалений пошук останньої іграшки. Ідіоми про зусилля і відчай.", [["out of stock", "немає в наявності"], ["go to great lengths", "докласти неймовірних зусиль"], ["a last resort", "крайній захід"]], "Про що ви шкодуєте з минулого року? Три речення з I wish I had…"],
+["Four Christmases", "Свята з усіма родичами одразу. Фразові дієслова про стосунки в родині.", [["get on well with", "добре ладнати з"], ["put up with", "терпіти, миритися з"], ["bring it up", "підняти тему"]], "Опишіть свою родину на святах, використовуючи щонайменше 4 фразові дієслова."],
+["The Family Stone", "Перше знайомство з родиною партнера, де все йде не так. Ідіоми про незручність.", [["get off on the wrong foot", "невдало почати"], ["walk on eggshells", "ходити навшпиньках, боятися зачепити"], ["clear the air", "прояснити ситуацію"]], "Напишіть 3 емоційні речення з інверсією: Never have I… / Not only did I…"],
+["A Christmas Carol", "Головний герой бачить своє минуле й вирішує змінитися. Мова змін і уроків.", [["turn over a new leaf", "почати з чистого аркуша"], ["learn your lesson", "засвоїти урок"], ["Better late than never", "краще пізно, ніж ніколи"]], "Розкажіть історію, де ви засвоїли урок. Використайте Past Perfect: By the time I realised, I had already…"],
+["Noelle", "Свято потрібно врятувати в останню мить. Лексика поспіху й героїзму.", [["in the nick of time", "в останню мить"], ["be swamped with", "бути заваленим чимось"], ["save the day", "врятувати ситуацію"]], "Що ви мали зробити цього тижня, але не зробили? Використайте was supposed to."],
+["The Holiday", "Новорічна вечірка, тости й обіцянки на рік.", [["raise a glass to", "підняти келих за"], ["ring in the New Year", "зустріти Новий рік"], ["make a resolution", "дати новорічну обіцянку"]], "Скажіть тост на 30 секунд англійською. Почніть з What I appreciate most about this year is…"],
+["Home Alone", "Фінал: усі разом і найкраще ще попереду.", [["count your blessings", "цінувати те, що маєш"], ["It was worth the wait", "воно було варте очікування"], ["The best is yet to come", "найкраще ще попереду"]], "Фінальне голосове на 1 хвилину: як змінилася ваша англійська за 25 днів і що далі? It's time I…"]
+];
+const EM="🏠 🛋️ 🌍 💞 🦁 ⏳ ✈️ 🏞️ 🏊 🐟 🎯 🧭 😠 🌧️ 🧊 🙏 🏨 🎁 📄 🤝 ✍️ 🚂 ⛵ 🛤️ ⏱️ ✂️ 🎩 ⏮️ 💌 🌙 💐 ✨ 🎈 🛍️ 💸 💰 👋 🌫️ 📱 🤤 🐴 🍰 🦸 🤔 🌊 🧊 🙊 🗣️ 👔 🎳 📖 🌟 🙌 🏃 🚫 📏 🆘 😊 😤 🗨️ 🦶 🥚 🌬️ 🍃 📚 ⏰ ⌚ 📚 🦸 🥂 🔔 📝 🍀 ⏳ 🚀".split(' ');
+const EX=[
+["You'll have to fend for yourself this weekend.", "Цими вихідними тобі доведеться самому давати собі раду."],
+["Left to your own devices, what would you cook?", "Якби тебе залишили самого, що б ти приготував?"],
+["You missed the flight? It's not the end of the world.", "Пропустив рейс? Це не кінець світу."],
+["I think I have feelings for someone at work.", "Здається, у мене є почуття до когось на роботі."],
+["She finally plucked up the courage to call him.", "Вона нарешті набралася сміливості й зателефонувала йому."],
+["If you love her, tell her tonight. It's now or never.", "Якщо кохаєш її, скажи сьогодні. Зараз або ніколи."],
+["We went to the mountains to get away from it all.", "Ми поїхали в гори, щоб утекти від усього."],
+["After a stressful year, I need a change of scenery.", "Після напруженого року мені потрібна зміна обстановки."],
+["She took the plunge and moved to London.", "Вона наважилася й переїхала до Лондона."],
+["At my first job, I felt like a fish out of water.", "На першій роботі я почувався не у своїй тарілці."],
+["Skating is hard at first, but you'll get the hang of it.", "Спочатку кататися важко, але ти звикнеш."],
+["Could you point me in the right direction for the station?", "Підкажете, як пройти до вокзалу?"],
+["Don't talk to him today, he's in a foul mood.", "Не говори з ним сьогодні, він у жахливому настрої."],
+["I hate to rain on your parade, but the party is cancelled.", "Не хочу псувати тобі свято, але вечірку скасували."],
+["After our argument, she gave me the cold shoulder.", "Після сварки вона мене холодно ігнорувала."],
+["Would you mind if I opened the window?", "Ви не заперечуєте, якщо я відчиню вікно?"],
+["I'm afraid we're fully booked for New Year's Eve.", "На жаль, на новорічну ніч у нас усе заброньовано."],
+["Breakfast is complimentary for all our guests.", "Сніданок для всіх наших гостей безкоштовний."],
+["I'm writing with regard to your job advertisement.", "Пишу щодо вашої вакансії."],
+["I would appreciate it if you could reply by Friday.", "Буду вдячний, якщо ви відповісте до п'ятниці."],
+["Kind regards, Olena Petrenko", "З повагою, Олена Петренко"],
+["We ran to catch a train to Edinburgh.", "Ми бігли, щоб встигнути на потяг до Единбурга."],
+["The tickets sold out in an hour. We missed the boat.", "Квитки розкупили за годину. Ми проґавили шанс."],
+["Your English is improving. You're on the right track!", "Твоя англійська покращується. Ти на правильному шляху!"],
+["The team worked against the clock to finish the project.", "Команда працювала наввипередки з часом, щоб закінчити проєкт."],
+["We arrived two minutes before boarding. We really cut it fine!", "Ми приїхали за дві хвилини до посадки. Ледь устигли!"],
+["Organising a party for fifty people in one day? She pulled it off!", "Організувати вечірку на п'ятдесят людей за день? Вона впоралася!"],
+["Now that you're back, let's make up for lost time.", "Тепер, коли ти повернувся, надолужимо втрачене."],
+["Only two more days! I can't wait to see you.", "Ще лише два дні! Не можу дочекатися зустрічі."],
+["She got the job and she's over the moon.", "Вона отримала роботу й на сьомому небі від щастя."],
+["He finally plucked up the courage to ask her out.", "Він нарешті набрався сміливості запросити її на побачення."],
+["We met at a party and really hit it off.", "Ми познайомилися на вечірці й одразу порозумілися."],
+["It's a free trial with no strings attached.", "Це безкоштовний пробний період без жодних зобов'язань."],
+["Before you buy a new phone, shop around.", "Перш ніж купувати новий телефон, порівняй ціни."],
+["This coat was half price. A real bargain!", "Це пальто було за пів ціни. Дуже вигідна покупка!"],
+["Flights at Christmas cost an arm and a leg.", "Перельоти на Різдво коштують шалених грошей."],
+["Guess who I bumped into at the market? My old teacher!", "Угадай, кого я випадково зустрів на ринку? Свою стару вчительку!"],
+["We were best friends, but we drifted apart after school.", "Ми були найкращими друзями, але після школи віддалилися."],
+["Let's keep in touch after the course ends.", "Давай підтримувати зв'язок після закінчення курсу."],
+["I'm dying for a cup of hot chocolate.", "Я страшенно хочу горнятко гарячого шоколаду."],
+["My little brother eats like a horse at Christmas.", "Мій молодший брат на Різдво їсть за трьох."],
+["Help yourself to some more pie.", "Пригощайтеся ще пирогом."],
+["Nobody expected much, but he rose to the occasion.", "Ніхто багато не чекав, але він гідно впорався."],
+["I booked the trip, but now I'm having second thoughts.", "Я забронював поїздку, але тепер сумніваюся."],
+["Don't plan every minute of the holiday. Just go with the flow.", "Не плануй кожну хвилину відпустки. Просто пливи за течією."],
+["A funny story is a great way to break the ice.", "Кумедна історія — чудовий спосіб розрядити атмосферу."],
+["I asked about her husband. They divorced last year. I really put my foot in it!", "Я спитав про її чоловіка. Вони розлучилися торік. Ну я й бовкнув!"],
+["I'm not good at making small talk with strangers.", "Мені погано вдається вести світські бесіди з незнайомцями."],
+["Who will take charge of the Christmas party this year?", "Хто цього року відповідатиме за новорічну вечірку?"],
+["Let's get the ball rolling with a quick introduction.", "Почнімо зі швидкого знайомства."],
+["Before we start, let's make sure we're on the same page.", "Перш ніж почати, переконаймося, що ми на одній хвилі."],
+["Volunteering really can make a difference.", "Волонтерство справді може змінити щось на краще."],
+["You saved my holiday. I can't thank you enough!", "Ти врятував мені свято. Не знаю, як тобі віддячити!"],
+["Great teachers always go the extra mile.", "Чудові вчителі завжди докладають більше зусиль."],
+["Sorry, that model is out of stock until January.", "Вибачте, цієї моделі немає в наявності до січня."],
+["Parents go to great lengths to find the perfect gift.", "Батьки докладають неймовірних зусиль, щоб знайти ідеальний подарунок."],
+["Taking a taxi is a last resort. Let's try the bus first.", "Таксі — це крайній захід. Спершу спробуймо автобус."],
+["I get on well with my cousins.", "Я добре ладнаю зі своїми двоюрідними братами й сестрами."],
+["How do you put up with all that noise?", "Як ти миришся з усім цим шумом?"],
+["Politics at dinner? Please don't bring it up.", "Політика за вечерею? Будь ласка, не піднімай цю тему."],
+["We got off on the wrong foot, but now we're friends.", "Ми невдало почали, але тепер дружимо."],
+["Since the argument, everyone has been walking on eggshells.", "Після сварки всі ходять навшпиньках."],
+["Let's talk honestly and clear the air.", "Поговорімо чесно й прояснимо ситуацію."],
+["This year I'm going to turn over a new leaf.", "Цього року я почну з чистого аркуша."],
+["I forgot my passport once. I learnt my lesson.", "Одного разу я забув паспорт. Урок засвоєно."],
+["You finally started English lessons? Better late than never!", "Ти нарешті почав уроки англійської? Краще пізно, ніж ніколи!"],
+["The delivery arrived in the nick of time.", "Доставка прибула в останню мить."],
+["I'm swamped with work before the holidays.", "Перед святами я завалений роботою."],
+["The DJ cancelled, but my brother saved the day with his playlist.", "Діджей скасував виступ, але брат урятував ситуацію своїм плейлистом."],
+["Let's raise a glass to our amazing team!", "Піднімімо келихи за нашу чудову команду!"],
+["Where are you going to ring in the New Year?", "Де ти зустрічатимеш Новий рік?"],
+["Did you make a resolution this year?", "Ти дав собі новорічну обіцянку цього року?"],
+["When things are hard, count your blessings.", "Коли важко, цінуй те, що маєш."],
+["The holiday was long-awaited, but it was worth the wait.", "Відпустку довго чекали, але вона була варта очікування."],
+["Don't be sad that the year is over. The best is yet to come!", "Не сумуй, що рік закінчився. Найкраще ще попереду!"]
+];
+const DL=[
+[["A", "Everyone has gone away. I've been left to my own devices.", "Усі поїхали. Мене залишили самого."], ["B", "Can you fend for yourself until Monday?", "Даси собі раду до понеділка?"], ["A", "I'll manage. Burnt toast isn't the end of the world.", "Впораюся. Підгорілий тост — не кінець світу."], ["B", "Just don't burn the house down!", "Тільки не спали будинок!"]],
+[["A", "You look nervous. What's going on?", "Ти нервуєш. Що сталося?"], ["B", "I have feelings for Sam, but I've never told him.", "У мене почуття до Сема, але я ніколи йому не казала."], ["A", "He's leaving tomorrow. It's now or never!", "Він їде завтра. Зараз або ніколи!"], ["B", "OK. I'll pluck up the courage and tell him tonight.", "Добре. Наберуся сміливості й скажу йому сьогодні."]],
+[["A", "I'm exhausted. I just want to get away from it all.", "Я виснажена. Хочу просто втекти від усього."], ["B", "Why don't we swap flats for Christmas? A change of scenery would help.", "Може, поміняємося квартирами на Різдво? Зміна обстановки допоможе."], ["A", "It sounds crazy, but why not?", "Звучить божевільно, але чому б і ні?"], ["B", "Then take the plunge! Book your ticket.", "Тоді наважуйся! Бронюй квиток."]],
+[["A", "This city is so big. I feel like a fish out of water.", "Місто таке велике. Я почуваюся не у своїй тарілці."], ["B", "Don't worry, you'll get the hang of it in a week.", "Не хвилюйся, за тиждень звикнеш."], ["A", "Could you point me in the right direction for the ice rink?", "Підкажете, як пройти до ковзанки?"], ["B", "Sure. Take the second left and you can't miss it.", "Звісно. Друга ліворуч, не проґавите."]],
+[["A", "What's wrong with Tom? He's in a foul mood.", "Що з Томом? Він у жахливому настрої."], ["B", "He says Christmas is pointless and he's giving everyone the cold shoulder.", "Каже, що Різдво безглузде, і всіх холодно ігнорує."], ["A", "He always rains on our parade.", "Він завжди псує нам свято."], ["B", "Let's invite him anyway. Maybe he'll change his mind.", "Однаково запросімо його. Може, передумає."]],
+[["A", "Good evening. Would you mind if I asked for a room with a view?", "Добрий вечір. Ви не заперечуєте, якщо я попрошу номер із краєвидом?"], ["B", "I'm terribly sorry, but we're fully booked tonight.", "Мені дуже прикро, але сьогодні все заброньовано."], ["A", "Is there really nothing available?", "Невже зовсім нічого немає?"], ["B", "We have one suite left, and the champagne is complimentary.", "Залишився один люкс, і шампанське за наш рахунок."]],
+[["A", "How do I start a formal email?", "Як почати офіційний лист?"], ["B", "Try: I'm writing with regard to the volunteer position.", "Спробуй: Пишу щодо вакансії волонтера."], ["A", "And how can I ask them to reply quickly?", "А як попросити швидко відповісти?"], ["B", "I would appreciate it if you could reply soon. Kind regards.", "Буду вдячний за швидку відповідь. З повагою."]],
+[["A", "Hurry! We have to catch a train in ten minutes!", "Швидше! Нам треба встигнути на потяг за десять хвилин!"], ["B", "If we'd left earlier, we wouldn't be running now.", "Якби ми вийшли раніше, зараз не бігли б."], ["A", "No time for regrets. If we stop, we'll miss the boat.", "Нема часу шкодувати. Якщо зупинимося, проґавимо шанс."], ["B", "Look, platform four! We're on the right track.", "Дивись, четверта платформа! Ми на правильному шляху."]],
+[["A", "We're working against the clock. The parcels must arrive by 6 a.m.", "Ми працюємо наввипередки з часом. Посилки мають прибути до 6 ранку."], ["B", "Can we really pull it off?", "Ми справді впораємося?"], ["A", "If we hurry, we'll have delivered everything by dawn.", "Якщо поквапимося, до світанку все доставимо."], ["B", "That's cutting it fine, but let's go!", "Це впритул, але вперед!"]],
+[["A", "I've been waiting for this moment for months!", "Я чекала на цей момент місяцями!"], ["B", "Me too. I can't wait to see the whole family.", "Я теж. Не можу дочекатися побачити всю родину."], ["A", "Mum is over the moon that you're home.", "Мама на сьомому небі, що ти вдома."], ["B", "Let's make up for lost time this Christmas.", "Надолужимо втрачене цього Різдва."]],
+[["A", "So, did he ask you out?", "То він запросив тебе на побачення?"], ["B", "Yes! We went for dinner and really hit it off.", "Так! Ми повечеряли й одразу порозумілися."], ["A", "Is it serious?", "Це серйозно?"], ["B", "We'll see. For now, no strings attached.", "Побачимо. Поки що без зобов'язань."]],
+[["A", "This scarf costs an arm and a leg!", "Цей шарф коштує шалених грошей!"], ["B", "Stop buying the first thing you see. Shop around a bit.", "Перестань купувати перше, що бачиш. Порівняй ціни."], ["A", "Look, the same one online, forty per cent off!", "Дивись, такий самий онлайн, мінус сорок відсотків!"], ["B", "Now that's a real bargain.", "Оце вже справді вигідно."]],
+[["A", "You'll never guess who I bumped into yesterday. Mark!", "Ніколи не вгадаєш, кого я вчора випадково зустріла. Марка!"], ["B", "Really? What did he say?", "Справді? Що він сказав?"], ["A", "He said he had missed our chats and we'd drifted apart.", "Сказав, що скучав за нашими розмовами і що ми віддалилися."], ["B", "You should keep in touch this time.", "Цього разу варто підтримувати зв'язок."]],
+[["A", "I'm dying for some roast potatoes.", "Страшенно хочу печеної картоплі."], ["B", "Help yourself to as much as you like.", "Пригощайся скільки хочеш."], ["A", "Careful, there are only a few left, and Dan eats like a horse.", "Обережно, залишилося небагато, а Ден їсть за трьох."], ["B", "Don't worry, there's plenty of pudding too.", "Не хвилюйся, пудингу теж повно."]],
+[["A", "The new Santa at the mall is amazing. He must be a professional actor.", "Новий Санта в торговому центрі неймовірний. Мабуть, професійний актор."], ["B", "He can't be. He's my neighbour, an accountant!", "Не може бути. Це мій сусід, бухгалтер!"], ["A", "Wow. He really rose to the occasion.", "Ого. Він справді гідно впорався."], ["B", "He had second thoughts at first, but then he just went with the flow.", "Спершу він сумнівався, але потім просто поплив за течією."]],
+[["A", "I don't know anyone here. How do I break the ice?", "Я тут нікого не знаю. Як розрядити атмосферу?"], ["B", "Ask about the host's dog, the one whose photo is on the fridge.", "Спитай про собаку господаря, ту, чиє фото на холодильнику."], ["A", "Good idea. I always put my foot in it when I make small talk.", "Гарна ідея. Я завжди бовкаю зайве на світських бесідах."], ["B", "Just smile and ask questions. That works every time.", "Просто всміхайся й став запитання. Це завжди працює."]],
+[["A", "Who's going to take charge of the Christmas campaign?", "Хто відповідатиме за новорічну кампанію?"], ["B", "I will. Let's get the ball rolling today.", "Я. Почнімо сьогодні."], ["A", "Great. I'll have the posters printed by Friday.", "Чудово. Я замовлю друк постерів до п'ятниці."], ["B", "Perfect. It sounds like we're on the same page.", "Ідеально. Схоже, ми на одній хвилі."]],
+[["A", "If you hadn't helped me, I wouldn't have passed the exam.", "Якби ти мені не допоміг, я б не склав іспит."], ["B", "You did the work. I just went the extra mile with explanations.", "Роботу зробив ти. Я лише трохи більше пояснював."], ["A", "Still, I can't thank you enough.", "І все ж я не знаю, як тобі віддячити."], ["B", "Seeing you succeed makes a difference to me too.", "Бачити твій успіх — для мене теж важливо."]],
+[["A", "Sorry, sir, that robot is out of stock everywhere.", "Вибачте, сер, цього робота ніде немає в наявності."], ["B", "I wish I had ordered it in October!", "Шкода, що я не замовив його в жовтні!"], ["A", "Some parents go to great lengths and drive to other cities.", "Деякі батьки докладають неймовірних зусиль і їдуть в інші міста."], ["B", "That's my last resort. Do you have anything similar?", "Це мій крайній захід. У вас є щось схоже?"]],
+[["A", "Do you get on well with your in-laws?", "Ти добре ладнаєш із родичами чоловіка?"], ["B", "Mostly. I just put up with my uncle's jokes.", "Здебільшого. Просто мирюся з жартами дядька."], ["A", "And what about money? Does anyone bring it up?", "А гроші? Хтось піднімає цю тему?"], ["B", "Never at Christmas. That's our family rule.", "Ніколи на Різдво. Це наше сімейне правило."]],
+[["A", "Never have I felt so awkward at a dinner!", "Ніколи ще я не почувалася так незручно на вечері!"], ["B", "What happened?", "Що сталося?"], ["A", "Not only did I spill the wine, I also called his mum by the wrong name. We got off on the wrong foot.", "Я не лише розлила вино, а й назвала його маму чужим ім'ям. Ми невдало почали."], ["B", "Call her tomorrow and clear the air. Otherwise you'll be walking on eggshells all holiday.", "Зателефонуй їй завтра й проясни ситуацію. Інакше ходитимеш навшпиньках усі свята."]],
+[["A", "By the time I realised I was always rude, I had already lost my friends.", "Коли я усвідомив, що завжди грубий, то вже втратив друзів."], ["B", "At least you've learnt your lesson.", "Принаймні ти засвоїв урок."], ["A", "I'm going to turn over a new leaf and apologise to everyone.", "Я почну з чистого аркуша й перепрошу всіх."], ["B", "Better late than never!", "Краще пізно, ніж ніколи!"]],
+[["A", "I was supposed to wrap fifty presents today.", "Я мала сьогодні запакувати п'ятдесят подарунків."], ["B", "I can see that. You're swamped with boxes!", "Бачу. Ти завалена коробками!"], ["A", "And the guests arrive in an hour.", "А гості прийдуть за годину."], ["B", "Give me some tape. We'll finish in the nick of time and save the day.", "Дай скотч. Встигнемо в останню мить і врятуємо ситуацію."]],
+[["A", "Where are you going to ring in the New Year?", "Де ти зустрічатимеш Новий рік?"], ["B", "At home with friends. What I love most is a quiet party.", "Удома з друзями. Найбільше я люблю тиху вечірку."], ["A", "Have you made a resolution?", "Ти дав собі обіцянку на рік?"], ["B", "Yes, to speak English every day. Let's raise a glass to that!", "Так, говорити англійською щодня. Піднімімо за це келихи!"]],
+[["A", "It's time we opened the presents!", "Час відкривати подарунки!"], ["B", "Wait, first let's count our blessings. We're all together.", "Зачекай, спершу оцінімо, що маємо. Ми всі разом."], ["A", "You're right. This year was hard, but it was worth the wait.", "Ти правий. Рік був важкий, але це було варте очікування."], ["B", "And the best is yet to come!", "А найкраще ще попереду!"]]
+];
+const GR=[
+{"t": "have to чи must?", "f": "must = внутрішнє рішення · have to = зовнішня обставина", "x": "Must кажемо, коли самі вважаємо щось необхідним. Have to — коли так вимагають правила чи ситуація. У запереченні різниця велика: mustn't — заборонено, don't have to — не обов'язково.", "ex": [["I must call Mum tonight.", "Я мушу подзвонити мамі (сам так вирішив)."], ["You don't have to come, but you mustn't be late if you do.", "Приходити не обов'язково, але запізнюватися не можна."]], "no": ["You mustn't pay, it's free.", "You don't have to pay, it's free."]},
+{"t": "Second Conditional — уявна ситуація", "f": "If + Past Simple, would + дієслово", "x": "Говоримо про нереальне чи малоймовірне теперішнє або майбутнє. Після if використовуємо минулу форму, хоча йдеться про зараз. З I/he/she у формальній мові кажемо were.", "ex": [["If I were braver, I would tell her.", "Якби я був сміливішим, я б їй сказав."], ["If we had more time, we'd travel.", "Якби в нас було більше часу, ми б подорожували."]], "no": ["If I would have money, I would buy it.", "If I had money, I would buy it."]},
+{"t": "I wish + Past Simple", "f": "I wish + підмет + Past Simple / were", "x": "Так висловлюємо бажання, щоб теперішнє було іншим. Форма минула, але йдеться про зараз.", "ex": [["I wish I lived by the sea.", "Шкода, що я не живу біля моря."], ["I wish it were summer.", "От би зараз було літо."]], "no": ["I wish I live by the sea.", "I wish I lived by the sea."]},
+{"t": "be used to vs used to", "f": "used to + дієслово · be / get used to + -ing", "x": "Used to — колишня звичка. Be used to — «звик до чогось» зараз. Get used to — процес звикання. Після be/get used to — іменник або -ing.", "ex": [["I'm used to working at night.", "Я звик працювати вночі."], ["You'll get used to driving on the left.", "Ти звикнеш до лівостороннього руху."]], "no": ["I'm used to work at night.", "I'm used to working at night."]},
+{"t": "Ідіоми і незмінні частини", "f": "rain on someone's parade · give someone the cold shoulder", "x": "В ідіомах слова не можна замінювати синонімами чи перекладати дослівно. Змінюється лише дієслово (час) і особа: someone → my, her, our.", "ex": [["Sorry to rain on your parade.", "Вибач, що псую тобі свято."], ["She gave him the cold shoulder.", "Вона його холодно проігнорувала."]], "no": ["She gave him a cold shoulder.", "She gave him the cold shoulder."]},
+{"t": "Would you mind…? — дуже ввічливо", "f": "Would you mind + -ing? · Would you mind if I + Past Simple?", "x": "Перше — просимо співрозмовника щось зробити. Друге — питаємо дозволу для себе. Відповідь «так, будь ласка» звучить як No, not at all.", "ex": [["Would you mind closing the door?", "Ви не могли б зачинити двері?"], ["Would you mind if I sat here?", "Ви не заперечуєте, якщо я тут сяду?"]], "no": ["Would you mind to close the door?", "Would you mind closing the door?"]},
+{"t": "Формальний і неформальний лист", "f": "I'm writing with regard to… → I would appreciate it if… → Kind regards", "x": "У формальному листі уникаємо скорочень і розмовних слів: замість Hi — Dear Mr Smith, замість Thanks! — Thank you for your time. If you could… звучить ввічливіше, ніж Please do…", "ex": [["I would appreciate it if you could send me the details.", "Буду вдячний, якщо надішлете деталі."], ["Thank you in advance for your help.", "Заздалегідь дякую за допомогу."]], "no": ["I would appreciate if you send it.", "I would appreciate it if you could send it."]},
+{"t": "Third Conditional — минуле, якого не було", "f": "If + had + 3-тя форма, would have + 3-тя форма", "x": "Шкодуємо або фантазуємо про минуле, яке вже не змінити.", "ex": [["If we had left earlier, we would have caught the train.", "Якби ми вийшли раніше, ми б устигли на потяг."], ["If she hadn't called, I would have forgotten.", "Якби вона не подзвонила, я б забув."]], "no": ["If we would have left earlier, we would catch it.", "If we had left earlier, we would have caught it."]},
+{"t": "Future Perfect — «встигну до…»", "f": "will have + 3-тя форма + by…", "x": "Описуємо дію, яка завершиться до певного моменту в майбутньому. Майже завжди поруч є by (до) або by the time.", "ex": [["By Friday, I will have finished the report.", "До п'ятниці я закінчу звіт."], ["By 2027, we'll have saved enough.", "До 2027 року ми накопичимо достатньо."]], "no": ["By Friday I finish the report.", "By Friday I will have finished the report."]},
+{"t": "Present Perfect Simple чи Continuous?", "f": "have done = результат · have been doing = процес і тривалість", "x": "Simple наголошує на результаті чи кількості (I've written three letters). Continuous — на тривалості й процесі (I've been writing all morning).", "ex": [["I've been waiting for two hours!", "Я чекаю вже дві години!"], ["I've read three books this month.", "Цього місяця я прочитав три книжки."]], "no": ["I've been reading three books.", "I've read three books."]},
+{"t": "Минулий час у розповіді", "f": "Past Simple для подій · Past Continuous для фону", "x": "Past Continuous описує, що відбувалося навколо, а Past Simple — коротку подію, яка цей фон перервала.", "ex": [["We were dancing when he asked me out.", "Ми танцювали, коли він запросив мене на побачення."], ["It was snowing when we met.", "Коли ми познайомилися, йшов сніг."]], "no": ["We danced when he was asking me out.", "We were dancing when he asked me out."]},
+{"t": "stop / remember / forget + -ing чи to", "f": "stop doing = припинити · stop to do = зупинитися, щоб", "x": "Деякі дієслова змінюють значення залежно від форми після них. Remember doing — пам'ятати, що робив. Remember to do — не забути зробити.", "ex": [["Stop buying things you don't need.", "Припини купувати непотрібні речі."], ["Remember to compare prices.", "Не забудь порівняти ціни."]], "no": ["Remember comparing prices tomorrow.", "Remember to compare prices tomorrow."]},
+{"t": "Непряма мова", "f": "said (that) + час на крок у минуле", "x": "Переказуючи слова, зсуваємо час назад: am → was, have → had, will → would. Займенники теж змінюються під того, хто розповідає.", "ex": [["He said he had missed our chats.", "Він сказав, що скучав за нашими розмовами."], ["She told me she would call.", "Вона сказала мені, що подзвонить."]], "no": ["She said me she would call.", "She told me she would call."]},
+{"t": "few / a few, little / a little", "f": "a few / a little = трохи (добре) · few / little = мало (погано)", "x": "Few і a few — зі злічуваними (cakes), little і a little — з незлічуваними (time, sugar). Артикль a робить значення позитивним.", "ex": [["There are a few cookies left.", "Залишилося кілька печивок."], ["We have little time, hurry!", "У нас мало часу, швидше!"]], "no": ["There is a few milk.", "There is a little milk."]},
+{"t": "Модальні дієслова-припущення", "f": "must be = точно · might be = можливо · can't be = точно ні", "x": "Робимо висновок на основі фактів. Для протилежності must кажемо can't, а не mustn't.", "ex": [["He must be tired, he worked all night.", "Він, мабуть, утомився, працював усю ніч."], ["That can't be true!", "Цього не може бути!"]], "no": ["He mustn't be at home, the lights are off.", "He can't be at home, the lights are off."]},
+{"t": "Підрядні означальні: who, which, whose", "f": "who — люди · which — речі · whose — чий", "x": "That можна вжити замість who і which у визначальних реченнях. Whose вказує на належність.", "ex": [["The guest who arrived late is my cousin.", "Гість, який запізнився, — мій кузен."], ["That's the dog whose photo is on the fridge.", "Це той пес, чиє фото на холодильнику."]], "no": ["The guest which arrived late…", "The guest who arrived late…"]},
+{"t": "Каузатив: have something done", "f": "have / get + об'єкт + 3-тя форма", "x": "Ми не робимо дію самі, а доручаємо комусь: I have my hair cut — мене підстригають.", "ex": [["I'll have the posters printed.", "Я замовлю друк постерів."], ["We got the car repaired.", "Нам відремонтували машину."]], "no": ["I cut my hair at the salon yesterday.", "I had my hair cut at the salon yesterday."]},
+{"t": "Mixed Conditional — минуле впливає на зараз", "f": "If + had + 3-тя форма, would + дієслово (зараз)", "x": "Поєднуємо нереальну умову в минулому з результатом у теперішньому.", "ex": [["If you hadn't helped me, I wouldn't be here now.", "Якби ти мені не допоміг, мене б зараз тут не було."], ["If I had studied medicine, I would be a doctor now.", "Якби я вивчав медицину, зараз був би лікарем."]], "no": ["If I studied medicine, I would be a doctor now (про минуле).", "If I had studied medicine, I would be a doctor now."]},
+{"t": "I wish + Past Perfect — жаль про минуле", "f": "I wish + had + 3-тя форма", "x": "Шкодуємо, що в минулому щось сталося чи не сталося. If only… — те саме, але емоційніше.", "ex": [["I wish I had ordered it earlier.", "Шкода, що я не замовив раніше."], ["If only we hadn't missed the flight!", "Якби ж ми не пропустили рейс!"]], "no": ["I wish I ordered it last month.", "I wish I had ordered it last month."]},
+{"t": "Фразові дієслова: куди ставити об'єкт", "f": "bring it up ✓ · bring up it ✗", "x": "У розділюваних фразових дієсловах займенник (it, him, them) стоїть між дієсловом і часткою. Іменник може стояти і там, і там.", "ex": [["Don't bring it up at dinner.", "Не піднімай цю тему за вечерею."], ["Can you pick the kids up?", "Можеш забрати дітей?"]], "no": ["Please don't bring up it.", "Please don't bring it up."]},
+{"t": "Інверсія для емоційності", "f": "Never have I + 3-тя форма · Not only did I + дієслово", "x": "Після заперечних слів на початку речення ставимо допоміжне дієслово перед підметом, як у питанні. Звучить драматично й письменно.", "ex": [["Never have I seen so much snow.", "Ніколи я не бачив стільки снігу."], ["Not only did she sing, she also danced.", "Вона не лише співала, а й танцювала."]], "no": ["Never I have seen so much snow.", "Never have I seen so much snow."]},
+{"t": "Past Perfect — що сталося раніше", "f": "had + 3-тя форма", "x": "Показуємо, що одна минула дія відбулася ще до іншої минулої. Часто з by the time, already, before.", "ex": [["By the time I arrived, the train had left.", "Коли я приїхав, потяг уже поїхав."], ["She had never flown before that trip.", "До тієї поїздки вона ніколи не літала."]], "no": ["When I arrived, the train already left.", "When I arrived, the train had already left."]},
+{"t": "be supposed to", "f": "am / is / are supposed to · was / were supposed to", "x": "Те, що мало б статися за планом чи правилами. У минулому часто натякає, що не сталося.", "ex": [["You're supposed to take your shoes off.", "Тут годиться знімати взуття."], ["I was supposed to call her, but I forgot.", "Я мав їй подзвонити, але забув."]], "no": ["I supposed to call her yesterday.", "I was supposed to call her yesterday."]},
+{"t": "Підсилювальні конструкції: What I love is…", "f": "What + підмет + дієслово + is / was…", "x": "Так виділяємо головне в реченні. Звучить природно й переконливо, особливо в тостах і промовах.", "ex": [["What I love most is a quiet party.", "Найбільше я люблю тиху вечірку."], ["What we need is more time.", "Що нам потрібно, то це більше часу."]], "no": ["What I love most it is a quiet party.", "What I love most is a quiet party."]},
+{"t": "It's time + Past Simple", "f": "It's (high) time + підмет + Past Simple", "x": "Кажемо, що щось уже давно час зробити. Форма минула, але йдеться про зараз. It's time to + дієслово — нейтральніше.", "ex": [["It's time we opened the presents.", "Час нам відкривати подарунки."], ["It's high time you started speaking English.", "Давно час тобі почати говорити англійською."]], "no": ["It's time we open the presents.", "It's time we opened the presents."]}
+];
+D.forEach((d,i)=>d[2].forEach((p,j)=>{p[2]=EM[i*3+j];p[3]=EX[i*3+j][0];p[4]=EX[i*3+j][1]}));
+const core=p=>p.replace(/^to /,'').replace(/[…!?.]+$/,'');
+const ALL=D.flatMap(x=>x[2]);
+const BAD=[[5,"Popcorn"],[10,"Ticket Holder"],[15,"Director's Cut"],[20,"Film Critic"],[25,"Oscar Night"]];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st=ld('mna-b2')||{done:{},teacher:false,name:''};
+const isT=()=>location.hash==='#teacher';
+function tmode(){document.getElementById('tpl').hidden=!isT();if(!isT())st.teacher=false}
+tmode();addEventListener('hashchange',()=>{tmode();render()});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();
+const avail=n=>st.teacher||today>=new Date(2026,11,n);
+const grid=document.getElementById('grid'),ov=document.getElementById('ov'),card=document.getElementById('card');
+const canSay='speechSynthesis' in window;
+function say(t,pitch,end,keep){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;if(pitch)u.pitch=pitch;if(end)u.onend=end;if(!keep)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+st.known=st.known||{};
+function myCards(filter){
+  const list=[];D.forEach((d,i)=>{if(st.done[i+1])d[2].forEach(p=>list.push(p))});
+  const shown=list.filter(p=>filter==='rep'?st.known[p[0]]!==1:true);
+  card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">усі фрази з відкритих квитків</p><p class="pt" style="font-family:Unbounded,sans-serif;font-weight:800;font-size:28px;margin:4px 0 0">Мої картки</p></div>
+   <div class="cb"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="say2 ${filter!=='rep'?'on':''}" id="fa">Усі (${list.length})</button><button class="say2 ${filter==='rep'?'on':''}" id="fr">Повторити (${list.filter(p=>st.known[p[0]]!==1).length})</button></div>
+   ${shown.length?shown.map(p=>`<div class="mc"><span class="fe" style="font-size:30px">${p[2]}</span><div><p class="exen">${esc(p[0])}</p><p class="exua">${esc(p[1])}</p></div><div class="mcb">${canSay?`<button class="say" data-t="${esc(p[0])}" aria-label="Послухати">▶</button>`:''}<button class="kn ${st.known[p[0]]===1?'ok':''}" data-k="${esc(p[0])}">${st.known[p[0]]===1?'Знаю ✓':'Знаю?'}</button></div></div>`).join(''):`<div class="hint"><span class="hd2">${owl(list.length?'party':'travel')}</span><p style="color:var(--soft);margin:0">${list.length?'Усі фрази вивчено. Чудова робота!':'Пройдіть тест першого квитка, і фрази з’являться тут.'}</p></div>`}</div>`;
+  ov.hidden=false;
+  document.getElementById('x').onclick=close;
+  document.getElementById('fa').onclick=()=>myCards('all');
+  document.getElementById('fr').onclick=()=>myCards('rep');
+  card.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.t));
+  card.querySelectorAll('.kn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.known[k]=st.known[k]===1?0:1;sv('mna-b2',st);myCards(filter)});
+}
+function streak(){let s=0;for(let n=25;n>=1;n--){if(st.done[n]){s++}else if(s){break}}return s}
+const COS=['santa','heart','travel','travel','grumpy','travel','letter','director','gift','heart','director','shop','scarf','chef','santa','party','tie','heart','shop','scarf','scarf','director','travel','party','gift'];
+const MSG={santa:'Ho-ho-hello!',heart:'Love this phrase!',travel:'Let’s go!',grumpy:'Not in the mood…',letter:'Dear friend…',director:'Action!',gift:'For you!',shop:'Just looking!',scarf:'Brr, it’s cold!',chef:'Yummy!',party:'Cheers!',tie:'Let’s get started!'};
+let OWLN=0;
+function owl(c){
+  const u='a'+(++OWLN);
+  const B='#1f3fbf',D='#0b1a5c',G='#f2b630',R='#d6453d',F='#a8683a',F2='#8a5230',C='#f3dfc0',A='#c9a45c';
+  const grumpy=c==='grumpy';
+  let back='',front='',hat='';
+  if(c==='santa')hat=`<path d="M38 30 Q62 -6 88 28 Z" fill="${R}"/><path d="M84 26 Q100 16 104 38" stroke="${R}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="104" cy="40" r="6.5" fill="#fff"/><rect x="34" y="25" width="58" height="10" rx="5" fill="#fff"/>`;
+  if(c==='gift')hat=`<path d="M38 30 Q62 -6 88 28 Z" fill="${R}"/><circle cx="62" cy="6" r="6" fill="#fff"/><rect x="34" y="25" width="58" height="10" rx="5" fill="#fff"/>`;
+  if(c==='director')hat=`<ellipse cx="62" cy="26" rx="25" ry="8" fill="${D}"/><circle cx="62" cy="17" r="4" fill="${D}"/>`;
+  if(c==='chef')hat=`<rect x="44" y="8" width="36" height="20" fill="#fff"/><circle cx="49" cy="10" r="9" fill="#fff"/><circle cx="62" cy="4" r="11" fill="#fff"/><circle cx="75" cy="10" r="9" fill="#fff"/><rect x="42" y="24" width="40" height="7" rx="2" fill="#e8e1d2"/>`;
+  if(c==='party')hat=`<path d="M50 30 L62 -4 L74 30 Z" fill="${G}"/><path d="M54 19 L70 19 M52 25 L72 25" stroke="${R}" stroke-width="3"/><circle cx="62" cy="-4" r="5" fill="${R}"/>`;
+  if(c==='travel')back+=`<rect x="94" y="96" width="24" height="30" rx="4" fill="${R}"/><rect x="100" y="90" width="12" height="8" rx="2" fill="none" stroke="${D}" stroke-width="3"/><rect x="94" y="106" width="24" height="4" fill="${G}"/>`;
+  if(c==='shop')back+=`<path d="M94 100 h24 l-3 28 h-18z" fill="${G}"/><path d="M100 100 q6 -13 12 0" stroke="${D}" stroke-width="3" fill="none"/>`;
+  if(c==='letter')front+=`<rect x="80" y="96" width="32" height="22" rx="2" fill="#fff" stroke="${D}" stroke-width="2"/><path d="M80 97 L96 109 L112 97" stroke="${D}" stroke-width="2" fill="none"/><circle cx="96" cy="111" r="3.5" fill="${R}"/>`;
+  if(c==='heart')front+=`<path d="M97 100 c-6 -10 -20 -4 -14 8 l14 14 l14 -14 c6 -12 -8 -18 -14 -8z" fill="${R}"/>`;
+  if(c==='gift')front+=`<rect x="82" y="100" width="28" height="24" fill="${R}"/><rect x="93" y="100" width="6" height="24" fill="${G}"/><rect x="80" y="96" width="32" height="8" fill="${R}"/><path d="M96 96 q-10 -12 -14 -2 q6 2 14 2 q8 0 14 -2 q-4 -10 -14 2" fill="${G}"/>`;
+  if(c==='director')front+=`<rect x="82" y="104" width="30" height="20" fill="${D}"/><path d="M82 98 L112 92 L112 100 L82 106Z" fill="#fff"/><path d="M88 97 l4 7 M97 95 l4 7 M105 94 l4 7" stroke="${D}" stroke-width="3"/>`;
+  if(c==='chef')front+=`<path d="M88 126 L104 94" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><ellipse cx="106" cy="90" rx="8" ry="11" fill="#6b4423"/>`;
+  if(c==='party')front+=`<path d="M102 92 l4 -10 M110 98 l10 -4 M94 90 l-2 -10" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
+  const scarf=['scarf','santa','travel','gift','grumpy','letter'].includes(c)?`<path d="M38 78 Q62 92 86 78 L87 88 Q62 102 37 88Z" fill="${B}"/><path d="M72 90 L80 120 L69 120 L65 93Z" fill="${B}"/><path d="M70 106 h10 M70 112 h11" stroke="${G}" stroke-width="2.5"/>`:'';
+  const tie=c==='tie'?`<path d="M57 84 h10 l-3 5 l5 24 l-7 8 l-7 -8 l5 -24z" fill="${R}"/>`:'';
+  const brow=grumpy?`<path d="M40 40 L56 46 M84 40 L68 46" stroke="${F2}" stroke-width="5" stroke-linecap="round"/>`:'';
+  const pup=grumpy?`<circle cx="49" cy="52" r="5" fill="#2a1a10"/><circle cx="75" cy="52" r="5" fill="#2a1a10"/>`:`<circle cx="50" cy="50" r="6" fill="#2a1a10"/><circle cx="74" cy="50" r="6" fill="#2a1a10"/><circle cx="52" cy="48" r="2" fill="#fff"/><circle cx="76" cy="48" r="2" fill="#fff"/>`;
+  const mouth=grumpy?`<path d="M55 75 Q62 71 69 75" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M55 72 Q62 78 69 72" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 -14 124 154" class="owl" aria-hidden="true">
+  <defs>
+    <radialGradient id="${u}h" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#c88552"/><stop offset=".65" stop-color="${F}"/><stop offset="1" stop-color="#7a4628"/></radialGradient>
+    <radialGradient id="${u}b" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#bd7a48"/><stop offset="1" stop-color="#7a4628"/></radialGradient>
+    <radialGradient id="${u}m" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#e6c9a0"/></radialGradient>
+    <linearGradient id="${u}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9c7a3a"/><stop offset="1" stop-color="#e7c77a"/></linearGradient>
+    <radialGradient id="${u}n" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6b4630"/><stop offset="1" stop-color="#1f120a"/></radialGradient>
+  </defs>
+  ${back}
+  <ellipse class="shd" cx="62" cy="137" rx="32" ry="5" fill="#000" opacity=".14"/>
+  <g class="bod">
+    <path d="M30 136 V112 Q30 92 44 86 H80 Q94 92 94 112 V136" fill="url(#${u}b)"/>
+    <ellipse cx="62" cy="114" rx="18" ry="20" fill="url(#${u}m)"/>
+    <path d="M52 104 q3 3 6 0 M64 108 q3 3 6 0 M54 116 q3 3 6 0 M66 120 q3 3 6 0" stroke="#d9b98c" stroke-width="1.6" fill="none"/>
+    <path d="M36 100 q2 6 0 12 M88 100 q-2 6 0 12" stroke="#6e3f22" stroke-width="1.6" fill="none" opacity=".6"/>
+    <rect x="34" y="128" width="12" height="10" rx="3" fill="#2e1c10"/><rect x="78" y="128" width="12" height="10" rx="3" fill="#2e1c10"/>
+    <path d="M36 130 h8 M80 130 h8" stroke="#5a3a22" stroke-width="1.5"/>
+  </g>
+  <g class="hd">
+    <g class="ant">
+      <path d="M46 30 C40 18 34 10 28 0 M36 14 C30 14 24 10 20 4 M40 22 C34 24 26 22 22 18 M78 30 C84 18 90 10 96 0 M88 14 C94 14 100 10 104 4 M84 22 C90 24 98 22 102 18" stroke="url(#${u}a)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+      <path d="M45 28 C40 18 35 11 30 3 M79 28 C84 18 89 11 94 3" stroke="#f6e1a6" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".8"/>
+    </g>
+    <g class="earl"><path d="M38 34 Q22 28 16 38 Q28 46 40 42Z" fill="#8a5230"/><path d="M34 36 Q24 34 21 38 Q29 42 36 40Z" fill="#e8a98a"/></g>
+    <g class="earr"><path d="M86 34 Q102 28 108 38 Q96 46 84 42Z" fill="#8a5230"/><path d="M90 36 Q100 34 103 38 Q95 42 88 40Z" fill="#e8a98a"/></g>
+    <ellipse cx="62" cy="52" rx="26" ry="30" fill="url(#${u}h)"/>
+    <path d="M52 26 q4 -4 6 2 q3 -6 6 0 q3 -5 6 1" stroke="#7a4628" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M40 40 q-2 6 0 12 M84 40 q2 6 0 12" stroke="#7a4628" stroke-width="1.5" fill="none" opacity=".6"/>
+    <ellipse cx="62" cy="68" rx="16" ry="13" fill="url(#${u}m)"/>
+    <ellipse cx="62" cy="60" rx="7.5" ry="5.8" fill="url(#${u}n)"/><ellipse cx="59.5" cy="58" rx="2.4" ry="1.4" fill="#fff" opacity=".7"/>
+    <circle cx="43" cy="63" r="4.5" fill="#f19a7e" opacity=".45"/><circle cx="81" cy="63" r="4.5" fill="#f19a7e" opacity=".45"/>
+    <g class="eyes">${pup}</g>
+    <g class="lids"><ellipse cx="50" cy="50" rx="8" ry="8" fill="${F}"/><ellipse cx="74" cy="50" rx="8" ry="8" fill="${F}"/></g>
+    ${brow}
+    <circle cx="50" cy="50" r="10.5" fill="#fff" opacity=".12"/><circle cx="74" cy="50" r="10.5" fill="#fff" opacity=".12"/>
+    <circle cx="50" cy="50" r="10.5" fill="none" stroke="${G}" stroke-width="3"/><circle cx="74" cy="50" r="10.5" fill="none" stroke="${G}" stroke-width="3"/><path d="M60.5 50 h3" stroke="${G}" stroke-width="3"/>
+    <path d="M44 44 l4 -2 M68 44 l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    ${mouth}${hat}
+  </g>
+  ${scarf}${tie}${front}</svg>`;
+}
+const CAP='<svg class="cap" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q4 0 10 4 Q16 0 22 5 Q28 1 34 4 Q41 0 48 5 Q55 1 62 4 Q69 0 76 5 Q83 1 90 4 Q96 0 100 6 V9 Q96 15 92 10 Q88 16 84 10 Q78 13 74 9 Q70 16 64 10 Q58 13 52 9 Q46 15 40 10 Q34 13 28 9 Q22 16 16 10 Q10 13 6 9 Q3 14 0 10Z" fill="#fff"/></svg>';
+const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L22 6" stroke="#0f7a5a" stroke-width="2"/><g fill="#1f9d6b"><path d="M8 20l-5-1 4-3z"/><path d="M12 16l-6-1 5-3z"/><path d="M16 12l-6-1 5-3z"/><path d="M8 20l1 5 3-4z"/><path d="M12 16l1 6 3-5z"/><path d="M16 12l1 6 3-5z"/></g><circle cx="21" cy="20" r="2.6" fill="#d6453d"/><circle cx="24.5" cy="17" r="2.2" fill="#d6453d"/></svg>';
+(function deco(){
+  const b=document.getElementById('bulbs'),cols=['#f2b630','#ff6b5e','#7fe0b0','#ffffff','#8fb0ff'];
+  let h='';for(let i=0;i<24;i++){const x=(i+.5)/24*100,y=(8+19*Math.abs(Math.sin((x/100)*8*Math.PI)))*.8-2;h+=`<span class="bulb" style="left:${x}%;top:${y}px;color:${cols[i%5]};animation-delay:${(i%5)*.35}s"></span>`}
+  b.innerHTML=h;
+  let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+  let f='';for(let i=0;i<46;i++){const z=2+rr()*4;f+=`<span class="flake" style="left:${(rr()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+rr()*.6).toFixed(2)};animation-duration:${(7+rr()*9).toFixed(1)}s;animation-delay:-${(rr()*12).toFixed(1)}s"></span>`}
+  document.getElementById('snow').innerHTML=f;
+  document.querySelector('#peek .pk').innerHTML=owl('scarf');
+  document.querySelector('#toast .td').innerHTML=owl('grumpy');
+  document.querySelector('#party .pd').innerHTML=owl('party');
+  document.getElementById('fdeer').innerHTML=owl('gift');
+  const PEEKS=['Не забудь про сьогоднішній квиток!','Повтори фрази в «Моїх картках»!','Скажи фразу вголос, це важливо!','Psst! Скажи сьогодні «Cheers!»','Я вірю в тебе!'];
+  let pi=0;const pk=document.getElementById('peek'),pb=document.getElementById('pbub');
+  const showPk=()=>{pb.textContent=PEEKS[pi++%PEEKS.length];pk.classList.add('in');setTimeout(()=>pk.classList.remove('in'),6000)};
+  setTimeout(showPk,4000);setInterval(showPk,40000);pk.onclick=()=>pk.classList.remove('in');
+  document.getElementById('heroOwl').innerHTML=owl('santa')+'<span class="bub">Hi! I\u2019m Arty.<br>Let\u2019s learn!</span>';
+  let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#0b1a5c':'#142a8a';
+    t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
+  document.getElementById('trees').innerHTML=t;
+})();
+const TIPS=['Відкривай один квиток щодня, і за 25 днів назбирається 75 живих фраз!','Не поспішай: прослухай фразу, повтори вголос і тільки тоді йди на тест.','Бос-тести чекають на 7, 14 і 21 день. Повторюй фрази в «Моїх картках»!','Запиши себе в розділі «Запишіть себе» і порівняй із вимовою. Це працює!','Пропустив день? Не біда, квиток нікуди не дінеться. Наздоганяй!'];
+let tipI=0;setInterval(()=>{tipI=(tipI+1)%TIPS.length;['tip1','tip2'].forEach((id,k)=>{const el=document.getElementById(id);if(!el)return;el.style.opacity=0;setTimeout(()=>{el.textContent=TIPS[(tipI+k*2)%TIPS.length];el.style.opacity=1},350)})},6000);
+function render(){
+  const tickets=D.map((d,i)=>{const n=i+1,a=avail(n),dn=st.done[n];
+    return `<button class="tk ${a?'open':'lock'}${a&&n>=24?' gold':a&&n%6===0?' red':''}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+n+' грудня'}">
+    ${a?CAP:''}${a?SPR:''}
+    ${dn?'<span class="stamp">переглянуто</span>':''}
+    <span class="num">${n}</span><span><span class="perf" style="display:block"></span><span class="film">${a?esc(d[0]):'відкриється '+n+' грудня'}</span></span></button>`});
+  const guide=(c,id)=>`<div class="guide"><div class="g-deer">${owl(c)}</div><div><p class="gtip" id="${id}">${TIPS[0]}</p><p style="font-size:14px;color:var(--soft)">Арті, ваш гід у Movie Night Advent</p></div></div>`;
+  tickets.splice(10,0,guide('director','tip1'));tickets.splice(21,0,guide('party','tip2'));
+  grid.innerHTML=tickets.join('');
+  const c=Object.keys(st.done).length;
+  document.getElementById('done').textContent=c;
+  document.getElementById('streak').textContent=streak();
+  document.getElementById('fill').style.width=(c/25*100)+'%';
+  document.getElementById('badges').innerHTML=BAD.map(([k,t])=>`<span class="badge ${c>=k?'on':''}">${t} · ${k} днів</span>`).join('');
+  document.getElementById('teacher').checked=st.teacher;
+}
+function open(n){
+  const d=D[n-1];
+  let seed=n*7919;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  const shuf=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const pick=(k,ok,cnt)=>{const pool=ALL.map(p=>p[k]).filter(x=>x!==ok);const w=[];while(w.length<cnt){const x=pool[Math.floor(r()*pool.length)];if(!w.includes(x))w.push(x)}return shuf([ok,...w])};
+  let Q=[],bossMode=false;
+  d[2].forEach(p=>Q.push({t:'Що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)}));
+  shuf(d[2]).forEach(p=>Q.push({t:'Як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}));
+  const prev=D[(n+23)%25][2][0];
+  Q.push({t:'Повторення з минулого квитка',big:prev[0],em:prev[2],a:prev[1],o:pick(1,prev[1],3)});
+  if(canSay){const lp=d[2][Math.floor(r()*3)];Q.push({t:'Послухайте й оберіть фразу',listen:lp[0],em:'🎧',a:lp[0],o:pick(0,lp[0],3)})}
+  d[2].forEach(p=>{const c=core(p[0]),ix=p[3].toLowerCase().indexOf(c.toLowerCase());if(ix<0||Q.filter(q=>q.gap).length>=2)return;
+    const s=p[3].slice(0,ix)+'_____'+p[3].slice(ix+c.length);
+    const pool=ALL.map(x=>core(x[0])).filter(x=>x.toLowerCase()!==c.toLowerCase());const w=[];while(w.length<3){const x=pool[Math.floor(r()*pool.length)];if(!w.includes(x))w.push(x)}
+    Q.push({t:'Вставте пропущену фразу',gap:1,big:s,em:p[2],a:p[3].slice(ix,ix+c.length),o:shuf([p[3].slice(ix,ix+c.length),...w])})});
+  const sp=d[2].reduce((a,b)=>b[0].split(' ').length>a[0].split(' ').length?b:a);
+  const words=sp[0].split(' ');
+  Q.push({t:'Складіть фразу зі слів',big:sp[1],em:sp[2],scr:words.length>1?words:null,a:sp[0],o:words.length>1?null:pick(0,sp[0],3)});
+  if(canSay){const dp=d[2][Math.floor(r()*3)];Q.push({t:'Диктант: послухайте й напишіть',dict:1,listen:dp[3],em:'✍️',a:dp[3]})}
+  const boss=[7,14,21,25].includes(n);
+  const bossQ=()=>{const pool=shuf(ALL.slice(0,n*3)).slice(0,n===25?15:10);return pool.map((p,i)=>i%2?{t:'Бос-тест · як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}:{t:'Бос-тест · що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)})};
+  const dl=DL[n-1];
+  const PAL=[['#1f3fbf','#0b1a5c'],['#c2273a','#4a0d1a'],['#0f7a5a','#06302a'],['#6b2fbf','#1e0b45'],['#d9731a','#4a1f06']];
+  const [c1,c2]=PAL[(n-1)%5];
+  let ps=n*48271;const pr=()=>(ps=ps*16807%2147483647)/2147483647;
+  const snow=Array.from({length:34},()=>`<circle cx="${(pr()*100).toFixed(1)}%" cy="${(pr()*100).toFixed(1)}%" r="${(1+pr()*2.6).toFixed(1)}" fill="#fff" opacity="${(.35+pr()*.6).toFixed(2)}"/>`).join('');
+  const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#f2b630">★</text>`).join('');
+  const q=encodeURIComponent(d[0]+' official trailer');
+  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · B1–B2+</p></div>
+   <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
+   <div class="cb">
+    <div class="sec"><h3>Картки дня</h3><div class="hint"><span class="hd2">${owl('scarf')}</span><p>Натисни на картку, щоб перевернути. А я скажу фразу вголос!</p></div><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
+     ${canSay?`<div class="sayrow">${d[2].map(p=>`<button class="say2" data-t="${esc(p[0])}">▶ ${esc(p[0])}</button>`).join('')}</div>`:''}</div>
+    <div class="sec"><h3>Приклади вживання</h3>${d[2].map(p=>`<div class="exr">${canSay?`<button class="say" data-t="${esc(p[3])}" aria-label="Послухати">▶</button>`:'<span></span>'}<div><p class="exen">${esc(p[3])}</p><p class="exua">${esc(p[4])}</p></div></div>`).join('')}</div>
+    <div class="sec gram"><h3>Граматика за 30 секунд</h3><p class="gt">${esc(GR[n-1].t)}</p><p class="gf">${esc(GR[n-1].f)}</p><p style="margin:8px 0 10px">${esc(GR[n-1].x)}</p>${GR[n-1].ex.map(e=>`<p class="ge">${canSay?`<button class="say" data-t="${esc(e[0])}" aria-label="Послухати">▶</button>`:''}<span><b>${esc(e[0])}</b><br><span class="exua">${esc(e[1])}</span></span></p>`).join('')}<div class="gno"><p><span class="bad">✗</span> ${esc(GR[n-1].no[0])}</p><p><span class="good">✓</span> ${esc(GR[n-1].no[1])}</p></div></div>
+    <div class="sec"><h3>Міні-діалог</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${canSay?'<button class="say2" id="dplay">▶ Слухати діалог</button>':''}<button class="say2" id="drole">Я читаю за B</button></div>
+     <div id="dlg">${dl.map(l=>`<div class="dl ${l[0]==='B'?'b':''}">${l[0]==='B'?`<span class="sp deer">${owl(COS[n-1])}</span>`:`<span class="sp">${l[0]}</span>`}<div><p class="exen" data-en="${esc(l[1])}">${esc(l[1])}</p><p class="exua">${esc(l[2])}</p></div></div>`).join('')}</div></div>
+    <div class="sec"><h3>Запишіть себе</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Прочитайте діалог уголос, запишіть і порівняйте з озвученням.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="say2" id="rec">● Записати</button><audio id="aud" controls hidden style="max-width:100%"></audio></div><p class="fb" id="recfb" style="font-weight:500;font-size:14px"></p></div>
+    ${boss?`<div class="sec bossb"><h3>${n===25?'Фінальний іспит':'Бос-тест тижня'}</h3><p style="margin:0 0 10px">${n===25?'15 питань з усіх 75 фраз календаря.':'10 питань з усіх фраз, які ви вже пройшли.'}</p><button class="opt" id="bossgo" style="text-align:center;font-weight:600">Почати ${n===25?'іспит':'бос-тест'}</button></div>`:''}
+    <div class="sec"><h3>Тест дня</h3><div class="qbar"><div class="qfill" id="qf"></div></div><div id="qz"></div><div class="buddy" id="buddy"><span class="bub" id="bbub">Ти зможеш!</span><div class="bd">${owl(COS[n-1])}</div></div></div>
+    <div class="sec chal"><span class="cdeer">${owl('letter')}</span><h3>Челендж дня</h3><p>${esc(d[3])}</p><p class="hand" style="margin-top:8px;font-size:20px">надішліть відповідь у Direct @mindart.school</p></div>
+    ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Movie Night Advent</p><p>пройдено за 25 вечорів</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
+    <p class="cta">Хочете вийти на рівень C1 і говорити як носій? Курс Mind.Art пояснює граматику просто: напишіть «КІНО» в Direct.</p>
+   </div>`;
+  ov.hidden=false;document.getElementById('x').focus();
+  card.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.t));
+  card.querySelectorAll('.say2').forEach(b=>b.onclick=()=>say(b.dataset.t));
+  card.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{b.classList.toggle('flip');if(canSay&&b.classList.contains('flip'))say(d[2][+b.dataset.i][0])});
+  const qz=document.getElementById('qz'),qf=document.getElementById('qf');
+  const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,'').trim();
+  let qi=0,score=0,miss=false;
+  function next(){qi++;miss=false;show()}
+  const bud=document.getElementById('buddy'),bb=document.getElementById('bbub');
+  const react=(cl,t)=>{bud.classList.remove('yay','oops');void bud.offsetWidth;bud.classList.add(cl);bb.textContent=t};
+  function good(){react('yay',['Так тримати!','Супер!','Yes! Well done!','Ти молодець!'][qi%4]);if(!miss)score++;qz.querySelector('.fb').textContent='Правильно!';setTimeout(next,650)}
+  function bad(el){react('oops','Ой! Спробуй ще раз');miss=true;if(el)el.classList.add('no');qz.querySelector('.fb').textContent='Майже. Спробуйте ще раз.'}
+  function show(){
+    qf.style.width=(qi/Q.length*100)+'%';
+    if(qi>=Q.length){
+      if(!bossMode){st.done[n]=1;sv('mna-b2',st);render()}
+      party(bossMode?'Бос переможений!':'Квиток '+n+' зараховано!');
+      const pct=Math.round(score/Q.length*100);
+      qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! Квиток зараховано.':pct>=60?'Гарний результат! Квиток зараховано.':'Квиток зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
+      document.getElementById('again').onclick=()=>{qi=0;score=0;miss=false;show()};return}
+    const q=Q[qi];
+    qz.innerHTML=`<p class="qn2">Питання ${qi+1} з ${Q.length} · ${q.t}</p>
+     <div class="qhead"><span class="qe">${q.em}</span>${q.listen?`<button class="say2 big" id="ls">▶ Слухати</button>`:`<span class="qb">${esc(q.big)}</span>`}</div>
+     ${q.dict?`<input class="dict" id="din" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напишіть, що почули"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="opt" id="dchk">Перевірити</button><button class="opt" id="dshow">Показати відповідь</button></div>`:q.scr?`<div class="built" id="bt"></div><div class="pool">${shuf(q.scr.map((w,i)=>[w,i])).map(([w,i])=>`<button class="wd" data-i="${i}">${esc(w)}</button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="opt" id="chk">Перевірити</button><button class="opt" id="rst">Очистити</button></div>`
+     :`<div class="opts">${q.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+     <p class="fb"></p>`;
+    if(q.dict){const din=document.getElementById('din');const chk=()=>{if(norm(din.value)===norm(q.a)){din.classList.add('okb');good()}else{bad();din.classList.add('nob');setTimeout(()=>din.classList.remove('nob'),600)}};document.getElementById('dchk').onclick=chk;din.onkeydown=e=>{if(e.key==='Enter')chk()};document.getElementById('dshow').onclick=()=>{miss=true;qz.querySelector('.fb').textContent=q.a}}
+    if(q.listen){const ls=document.getElementById('ls');ls.onclick=()=>say(q.listen);setTimeout(()=>say(q.listen),300)}
+    qz.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>{if(b.dataset.v===q.a){b.classList.add('ok');good()}else bad(b)});
+    if(q.scr){const bt=document.getElementById('bt');let seq=[];
+      qz.querySelectorAll('.wd').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;seq.push(b.textContent);bt.textContent=seq.join(' ')});
+      document.getElementById('rst').onclick=()=>{seq=[];bt.textContent='';qz.querySelectorAll('.wd').forEach(b=>b.disabled=false)};
+      document.getElementById('chk').onclick=()=>{if(norm(seq.join(' '))===norm(q.a)){bt.classList.add('okb');good()}else{bad();document.getElementById('rst').onclick()}}}
+  }
+  show();
+  const bg=document.getElementById('bossgo');
+  if(bg)bg.onclick=()=>{Q=bossQ();bossMode=true;qi=0;score=0;miss=false;show();document.getElementById('qz').scrollIntoView({behavior:'smooth',block:'start'})};
+  const dp=document.getElementById('dplay');
+  if(dp)dp.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}let i=0;const lines=[...card.querySelectorAll('.dl')];const nx=()=>{lines.forEach(x=>x.classList.remove('cur'));if(i>=dl.length)return;const l=dl[i];lines[i].classList.add('cur');i++;say(l[1],l[0]==='A'?1:1.35,nx,true)};nx()};
+  document.getElementById('drole').onclick=e=>{const on=card.querySelector('#dlg').classList.toggle('role');e.target.textContent=on?'Показати всі репліки':'Я читаю за B'};
+  const rec=document.getElementById('rec'),aud=document.getElementById('aud'),rfb=document.getElementById('recfb');let mr=null,chunks=[];
+  rec.onclick=async()=>{
+    if(mr&&mr.state==='recording'){mr.stop();return}
+    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);chunks=[];
+      mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());aud.src=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/webm'}));aud.hidden=false;rec.textContent='● Записати ще раз';rec.classList.remove('live');rfb.textContent='Готово! Послухайте себе, а потім діалог.'};
+      mr.start();rec.textContent='■ Зупинити';rec.classList.add('live');rfb.textContent='Іде запис…'}
+    catch(err){rfb.textContent='Мікрофон недоступний. Дозвольте доступ до мікрофона в браузері.'}};
+  const nm=document.getElementById('name');
+  if(nm)nm.oninput=()=>{st.name=nm.value;document.getElementById('cn').textContent=nm.value||'Ваше ім’я';sv('mna-b2',st)};
+  document.getElementById('x').onclick=close;
+}
+function close(){ov.hidden=true;try{speechSynthesis.cancel()}catch(e){}}
+ov.onclick=e=>{if(e.target===ov)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+let tt=0;function toast(m){const t=document.getElementById('toast');document.getElementById('ttxt').textContent=m;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+function party(m){const p=document.getElementById('party');document.getElementById('ptxt').textContent=m;const cols=['#f2b630','#d6453d','#1f3fbf','#1f9d6b','#fff'];let h='';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`;document.getElementById('cf').innerHTML=h;p.hidden=false;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');setTimeout(()=>p.hidden=true,2800)}
+grid.onclick=e=>{const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n);else toast('Ей, ще рано! Квиток відкриється '+n+' грудня.')};
+document.getElementById('mycards').onclick=()=>myCards('all');
+document.getElementById('teacher').onchange=e=>{st.teacher=e.target.checked;sv('mna-b2',st);render()};
+render();
+}
+</script>
+</body></html>
