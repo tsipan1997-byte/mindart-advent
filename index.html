@@ -16,13 +16,32 @@
    COLOUR cream paper ground, cobalt ink, gold accent; night is deep navy
    TYPE Unbounded display + Inter text, Caveat for handwritten notes
    LAYOUT title band, progress row, 5-column ticket grid (3 on phone, 4 at 720) */
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#10142a);--paper:light-dark(#fffdf8,#1a2042);--ink:light-dark(#141a3a,#f2ede2);--soft:light-dark(#5b6283,#a9b0d6);--blue:light-dark(#1f3fbf,#5c7cff);--blue2:light-dark(#e3e8fb,#232c5e);--gold:#f2b630;--line:light-dark(#d9d2c3,#2e3768)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#10142a);--paper:light-dark(#fffdf8,#1a2042);--ink:light-dark(#141a3a,#f2ede2);--soft:light-dark(#5b6283,#a9b0d6);--blue:light-dark(#1f3fbf,#5c7cff);--blue2:light-dark(#e3e8fb,#232c5e);--gold:#f2b630;--red:light-dark(#d6453d,#e2574f);--flk:light-dark(rgba(31,63,191,.10),rgba(255,255,255,.06));--line:light-dark(#d9d2c3,#2e3768)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
 .top{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:2.2rem;position:relative;overflow:hidden}
+.top{min-height:300px;padding-bottom:5.5rem!important}
+.top .wrap{position:relative;z-index:2}
+.garland{position:absolute;top:calc(env(safe-area-inset-top,0px));left:0;width:100%;height:48px;z-index:1}
+.bulbrow{position:absolute;top:calc(env(safe-area-inset-top,0px));left:0;right:0;height:48px;z-index:1}
+.bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 45% 45%;transform:translate(-50%,0);box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:tw 2.4s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-4px;left:3px;width:5px;height:5px;background:#0b1a5c;border-radius:1px}
+@keyframes tw{50%{opacity:.45}}
+.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:150px;z-index:1}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,340px,0)}}
+.cap{position:absolute;left:-1px;right:-1px;top:-7px;height:16px;pointer-events:none}
+.tk.open .num{position:relative}
+.sprig{position:absolute;right:10px;bottom:10px;width:28px;height:28px;opacity:.9}
+.tk.gold{background:var(--gold)!important}.tk.gold .num,.tk.gold .film{color:#141a3a!important}
+.tk.red{background:var(--red)!important}
+body{background-image:radial-gradient(circle at 20px 20px,var(--flk) 1.4px,transparent 2px),radial-gradient(circle at 70px 60px,var(--flk) 1px,transparent 1.6px);background-size:90px 90px}
+footer{position:relative}
+@media(prefers-reduced-motion:reduce){.flake,.bulb{animation:none}.flake{display:none}}
 .bulbs{position:absolute;left:0;right:0;height:14px;background:radial-gradient(circle,var(--gold) 3.5px,transparent 4.5px) 0 0/28px 14px}
 .bulbs.t{top:calc(env(safe-area-inset-top,0px) + 10px)}.bulbs.b{bottom:10px}
 .hand{font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.1;margin:0}
@@ -140,13 +159,19 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft
 </head><body>
 
 <header class="top band">
-  <div class="bulbs t"></div>
+  <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 46 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#0b1a5c" stroke-width="2"/></svg><div class="bulbrow" id="bulbs" aria-hidden="true"></div>
   <div class="wrap">
     <p class="hand">25 вечорів англійської з новорічним кіно</p>
     <h1>Movie Night Advent</h1>
     <p class="lead">Щодня відкривайте один квиток: сцена з фільму, картки-перевертні з вимовою, приклади вживання, міні-діалог, запис власного голосу, тест на 11–12 питань із диктантом, челендж і бос-тести щотижня. 7–10 хвилин на день. Рівень A2–B1, by Mind.Art.</p>
   </div>
-  <div class="bulbs b"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs>
+    <path d="M0 190 Q300 150 600 175 T1200 150 V220 H0Z" fill="#3a57d6" opacity=".55"/>
+    <g id="trees"></g>
+    <path d="M0 205 Q260 178 560 198 T1200 180 V220 H0Z" fill="url(#hl)"/>
+  </svg>
 </header>
 
 <main class="band">
@@ -283,9 +308,23 @@ function myCards(filter){
   card.querySelectorAll('.kn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.known[k]=st.known[k]===1?0:1;sv('mna',st);myCards(filter)});
 }
 function streak(){let s=0;for(let n=25;n>=1;n--){if(st.done[n]){s++}else if(s){break}}return s}
+const CAP='<svg class="cap" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q4 0 10 4 Q16 0 22 5 Q28 1 34 4 Q41 0 48 5 Q55 1 62 4 Q69 0 76 5 Q83 1 90 4 Q96 0 100 6 V9 Q96 15 92 10 Q88 16 84 10 Q78 13 74 9 Q70 16 64 10 Q58 13 52 9 Q46 15 40 10 Q34 13 28 9 Q22 16 16 10 Q10 13 6 9 Q3 14 0 10Z" fill="#fff"/></svg>';
+const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L22 6" stroke="#0f7a5a" stroke-width="2"/><g fill="#1f9d6b"><path d="M8 20l-5-1 4-3z"/><path d="M12 16l-6-1 5-3z"/><path d="M16 12l-6-1 5-3z"/><path d="M8 20l1 5 3-4z"/><path d="M12 16l1 6 3-5z"/><path d="M16 12l1 6 3-5z"/></g><circle cx="21" cy="20" r="2.6" fill="#d6453d"/><circle cx="24.5" cy="17" r="2.2" fill="#d6453d"/></svg>';
+(function deco(){
+  const b=document.getElementById('bulbs'),cols=['#f2b630','#ff6b5e','#7fe0b0','#ffffff','#8fb0ff'];
+  let h='';for(let i=0;i<24;i++){const x=(i+.5)/24*100,y=(8+19*Math.abs(Math.sin((x/100)*8*Math.PI)))*.8-2;h+=`<span class="bulb" style="left:${x}%;top:${y}px;color:${cols[i%5]};animation-delay:${(i%5)*.35}s"></span>`}
+  b.innerHTML=h;
+  let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+  let f='';for(let i=0;i<46;i++){const z=2+rr()*4;f+=`<span class="flake" style="left:${(rr()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+rr()*.6).toFixed(2)};animation-duration:${(7+rr()*9).toFixed(1)}s;animation-delay:-${(rr()*12).toFixed(1)}s"></span>`}
+  document.getElementById('snow').innerHTML=f;
+  let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#0b1a5c':'#142a8a';
+    t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
+  document.getElementById('trees').innerHTML=t;
+})();
 function render(){
   grid.innerHTML=D.map((d,i)=>{const n=i+1,a=avail(n),dn=st.done[n];
-    return `<button class="tk ${a?'open':'lock'}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+n+' грудня'}">
+    return `<button class="tk ${a?'open':'lock'}${a&&n>=24?' gold':a&&n%6===0?' red':''}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+n+' грудня'}">
+    ${a?CAP:''}${a?SPR:''}
     ${dn?'<span class="stamp">переглянуто</span>':''}
     <span class="num">${n}</span><span><span class="perf" style="display:block"></span><span class="film">${a?esc(d[0]):'відкриється '+n+' грудня'}</span></span></button>`}).join('');
   const c=Object.keys(st.done).length;
