@@ -117,7 +117,12 @@ h1{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(32px,6vw,54p
 .mybtn{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:99px;border:0;background:var(--blue);color:#fff;cursor:pointer}
 .gram{border-left:4px solid var(--gold);padding:12px 14px;background:color-mix(in srgb,var(--gold) 12%,var(--paper));border-radius:0 12px 12px 0}
 .gt{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;margin:0;color:var(--ink)}
-.ge{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;font-style:italic}
+.ge{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.ge b{font-weight:600}
+.gf{display:inline-block;margin:8px 0 0;padding:6px 12px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.gno{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:4px}
+.gno p{margin:0}
+.bad{color:#d64545;font-weight:800;margin-right:4px}.good{color:#1f9d6b;font-weight:800;margin-right:4px}
 .sayrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .say2{font:inherit;font-size:14px;padding:8px 12px;min-height:40px;border-radius:99px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
 .say2.big{font-size:17px;padding:12px 20px}
@@ -281,31 +286,31 @@ const DL=[
 [["A","Merry Christmas! This is for you.","З Різдвом! Це тобі."],["B","Wow, thank you! Can I open it now?","Ого, дякую! Можна відкрити зараз?"],["A","Of course!","Звісно!"],["B","I love it! This is the best Christmas ever!","Мені дуже подобається! Це найкраще Різдво!"]]
 ];
 const GR=[
-["on my own = by myself","Після on ставимо присвійне слово: on my own, on her own, on our own.","She lives on her own."],
-["To be honest + кома","Вступна фраза стоїть на початку речення і відокремлюється комою.","To be honest, I'm tired."],
-["could = ввічливо","У «I could use a break» could не про минуле, а м'яке «мені б не завадило».","I could use some help."],
-["Present Continuous","am / is / are + дієслово з -ing: дія відбувається просто зараз.","I'm looking for my keys."],
-["Наказовий спосіб","Просто дієслово без підмета. Заперечення: Don't + дієслово.","Cheer up! Don't cry!"],
-["I'd like = I would like","Ввічливіше, ніж I want. Після нього: to + дієслово або іменник.","I'd like a coffee, please."],
-["Looking forward to + -ing","Тут to — прийменник, тому далі дієслово з -ing, а не просто форма.","I'm looking forward to seeing you."],
-["Питання з to be","Is / are стає перед підметом. Taken — пасив: «зайняте (кимось)».","Is this seat free?"],
-["it's чи its?","It's = it is. Its — «його / її» (присвійне). Апостроф тільки в it's.","It's on its way."],
-["Past Simple: -ed","Правильні дієслова в минулому отримують -ed: miss → missed, arrive → arrived.","I missed the bus."],
-["Would you like…?","Після нього to + дієслово або іменник. Відповідь: Yes, I'd love to!","Would you like to dance?"],
-["How much чи How many?","How much — ціна і незлічуване (money, time). How many — те, що можна порахувати.","How many gifts? How much money?"],
-["Present Perfect Continuous","have been + -ing: що відбувалося весь період до зараз.","I've been working a lot."],
-["some у проханнях","У ввічливих проханнях і пропозиціях кажемо some, а не any.","Would you like some tea?"],
-["I'll = рішення зараз","Will використовуємо, коли вирішуємо щось у момент мовлення.","It's cold. I'll close the window."],
-["What do you do?","Перше do — допоміжне для питання, друге — основне дієслово «робити».","What does she do?"],
-["Let's + дієслово","Let's = let us. Після нього дієслово без to.","Let's watch a film."],
-["couldn't have done","could + have + 3-тя форма — про минуле, яке не сталося б.","I couldn't have won without you."],
-["Неправильні дієслова","sell – sold – sold. Тому sold out, а не «selled».","They sold all the tickets."],
-["Continuous про плани","Present Continuous описує вже домовлене майбутнє.","We're flying to Kyiv on Friday."],
-["Present Perfect: досвід","have / has + 3-тя форма, коли неважливо, коли саме це сталося.","I've seen this film twice."],
-["used to + дієслово","Звичка в минулому, якої вже немає. Питання: Did you use to…?","I used to play the piano."],
-["Подвоєння перед -ing","Коротке дієслово з голосною між двома приголосними подвоює кінцеву: run → running.","stop → stopping, sit → sitting"],
-["Here's to + іменник","Так починають тост. Після to — іменник або -ing.","Here's to new adventures!"],
-["the best","Найвищий ступінь: the + -est. good – better – the best.","This is the best day ever!"]
+{t:"on my own — сам, без нікого",f:"on + my / your / his / her / our / their + own",x:"Слово own означає «власний». Перед ним завжди стоїть присвійне слово, яке відповідає людині.",ex:[["I live on my own.","Я живу сам."],["She travelled on her own.","Вона подорожувала сама."]],no:["She lives on my own.","She lives on her own."]},
+{t:"Вступні фрази й кома",f:"To be honest, + речення",x:"To be honest, Actually, By the way стоять на початку речення. Після них завжди ставимо кому, а голосом робимо коротку паузу.",ex:[["To be honest, I'm tired.","Чесно кажучи, я втомився."],["By the way, I like your scarf.","До речі, мені подобається твій шарф."]],no:["To be honest I'm tired.","To be honest, I'm tired."]},
+{t:"could — м'яке «мені б…»",f:"I could use + іменник",x:"Тут could не означає минулий час. Це ввічливий спосіб сказати, що вам чогось хочеться або бракує.",ex:[["I could use a coffee.","Мені б не завадила кава."],["We could use some help.","Нам би не завадила допомога."]],no:["I could to use a break.","I could use a break."]},
+{t:"Present Continuous — дія просто зараз",f:"am / is / are + дієслово-ing",x:"I → am, he / she / it → is, we / you / they → are. Використовуємо, коли дія відбувається в цю хвилину.",ex:[["I'm looking for my keys.","Я шукаю ключі (зараз)."],["They are waiting for you.","Вони чекають на тебе."]],no:["I looking for a market.","I'm looking for a market."]},
+{t:"Наказовий спосіб — прохання і команди",f:"Дієслово! · Don't + дієслово!",x:"Підмет не потрібен: просто беремо дієслово. Щоб заборонити, ставимо Don't. Для ввічливості додаємо please.",ex:[["Cheer up!","Не сумуй!"],["Don't worry, please.","Не хвилюйся, будь ласка."]],no:["You don't cry!","Don't cry!"]},
+{t:"I'd like — ввічливе «я хотів би»",f:"I'd like + іменник · I'd like to + дієслово",x:"I'd = I would. У кафе, готелі чи магазині це звучить набагато ввічливіше, ніж I want.",ex:[["I'd like a tea, please.","Мені, будь ласка, чай."],["I'd like to check in.","Я хотів би заселитися."]],no:["I'd like check in.","I'd like to check in."]},
+{t:"look forward to + -ing",f:"look forward to + дієслово-ing",x:"Тут to — це прийменник, а не частина дієслова. Тому після нього йде форма з -ing.",ex:[["I look forward to seeing you.","Чекаю на зустріч із тобою."],["We're looking forward to the holidays.","Ми з нетерпінням чекаємо свят."]],no:["I look forward to see you.","I look forward to seeing you."]},
+{t:"Питання з to be",f:"Is / Are + підмет + …?",x:"Щоб поставити питання, просто міняємо місцями підмет і is / are. Допоміжне do тут не потрібне.",ex:[["Is this seat taken?","Це місце зайняте?"],["Are you ready?","Ти готовий?"]],no:["Does this seat taken?","Is this seat taken?"]},
+{t:"it's чи its?",f:"it's = it is · its = його / її",x:"Апостроф означає, що щось скорочено. It's — «воно є». Its — присвійне, як his чи her, і апострофа не має.",ex:[["It's cold today.","Сьогодні холодно."],["The dog wants its toy.","Собака хоче свою іграшку."]],no:["The cat is eating it's food.","The cat is eating its food."]},
+{t:"Past Simple правильних дієслів",f:"дієслово + -ed",x:"Минулий час правильних дієслів утворюється додаванням -ed: miss → missed, arrive → arrived (якщо є -e, додаємо лише -d).",ex:[["I missed you.","Я за тобою сумував."],["We arrived late.","Ми приїхали пізно."]],no:["I miss you yesterday.","I missed you yesterday."]},
+{t:"Would you like…? — запрошення",f:"Would you like + іменник? · Would you like to + дієслово?",x:"Так ввічливо щось пропонують або кудись запрошують. Відповідь: Yes, I'd love to! або Thanks, but I can't.",ex:[["Would you like some tea?","Хочете чаю?"],["Would you like to dance?","Потанцюємо?"]],no:["Do you like to grab a coffee now?","Would you like to grab a coffee?"]},
+{t:"How much чи How many?",f:"How much + незлічуване · How many + злічуване",x:"How much — про ціну й те, що не порахуєш поштучно (money, time, water). How many — про те, що можна порахувати (gifts, people).",ex:[["How much is it?","Скільки це коштує?"],["How many presents did you buy?","Скільки подарунків ти купив?"]],no:["How many money do you have?","How much money do you have?"]},
+{t:"Present Perfect Continuous",f:"have / has been + дієслово-ing",x:"Говоримо про те, що відбувалося весь останній період і триває досі або щойно скінчилося.",ex:[["What have you been up to?","Чим займався останнім часом?"],["I've been working a lot.","Я багато працював останнім часом."]],no:["What are you been up to?","What have you been up to?"]},
+{t:"some у проханнях і пропозиціях",f:"Can I have some…? · Would you like some…?",x:"Зазвичай у питаннях кажемо any, але коли щось просимо чи пропонуємо, використовуємо some.",ex:[["Can I have some more?","Можна ще трохи?"],["Would you like some cake?","Хочете торта?"]],no:["Can I have any more cake, please?","Can I have some more cake, please?"]},
+{t:"I'll — рішення в цю мить",f:"I'll (= I will) + дієслово",x:"Will використовуємо, коли вирішуємо щось просто під час розмови, без попереднього плану.",ex:[["I'll give it a try.","Спробую."],["It's cold. I'll close the window.","Холодно. Я зачиню вікно."]],no:["I'll to try it.","I'll try it."]},
+{t:"What do you do? — питання з do",f:"What do / does + підмет + дієслово?",x:"Перше do — допоміжне, воно робить речення питанням. Друге do — звичайне дієслово «робити». Для he / she / it: does.",ex:[["What do you do?","Ким ви працюєте?"],["What does your sister do?","Ким працює твоя сестра?"]],no:["What you do?","What do you do?"]},
+{t:"Let's — давай(те) зробимо",f:"Let's + дієслово без to",x:"Let's = let us. Так пропонують щось зробити разом. Заперечення: Let's not…",ex:[["Let's get started.","Почнімо."],["Let's not be late.","Давай не запізнюватися."]],no:["Let's to start.","Let's start."]},
+{t:"couldn't have done — про минуле",f:"couldn't + have + 3-тя форма",x:"Так кажемо, що щось у минулому було б неможливим без певної умови.",ex:[["I couldn't have done it without you.","Без тебе я б не впорався."],["We couldn't have won without him.","Без нього ми б не виграли."]],no:["I couldn't do it without you yesterday.","I couldn't have done it without you."]},
+{t:"Неправильні дієслова",f:"sell – sold – sold",x:"Деякі дієслова не отримують -ed, а мають свої форми. Їх запам'ятовують трійками.",ex:[["It's sold out.","Усе розпродано."],["They sold the last ticket.","Вони продали останній квиток."]],no:["They selled all the toys.","They sold all the toys."]},
+{t:"Present Continuous про плани",f:"am / is / are + -ing + коли",x:"Якщо щось уже домовлено (квитки куплені, гості запрошені), про майбутнє кажемо через Present Continuous.",ex:[["We're spending Christmas with my parents.","Ми святкуємо Різдво з батьками."],["I'm flying to Kyiv on Friday.","У п'ятницю я лечу до Києва."]],no:["We spend Christmas with my parents next week.","We're spending Christmas with my parents next week."]},
+{t:"Present Perfect — досвід і результат",f:"have / has + 3-тя форма",x:"Важливий сам факт, а не точний час. Якщо називаємо час (yesterday, last week), потрібен Past Simple.",ex:[["I've heard a lot about you.","Я багато про вас чув."],["She has seen this film twice.","Вона двічі бачила цей фільм."]],no:["I've heard about you yesterday.","I heard about you yesterday."]},
+{t:"used to — колишня звичка",f:"used to + дієслово · Did you use to…?",x:"Розповідаємо, що раніше щось робили регулярно, а тепер ні. У питанні й запереченні — use to, без -d.",ex:[["I used to hate winter.","Раніше я ненавидів зиму."],["Did you use to play football?","Ти раніше грав у футбол?"]],no:["I use to play football as a child.","I used to play football as a child."]},
+{t:"Подвоєння приголосної перед -ing",f:"run → running · sit → sitting · stop → stopping",x:"Якщо коротке дієслово закінчується на приголосна + голосна + приголосна, остання літера подвоюється.",ex:[["I'm running late.","Я запізнююся."],["We're sitting by the fire.","Ми сидимо біля каміна."]],no:["I'm runing late.","I'm running late."]},
+{t:"Here's to… — тост",f:"Here's to + іменник!",x:"Так починають тост: за кого або за що піднімаємо келихи.",ex:[["Here's to friends!","За друзів!"],["Here's to a happy new year!","За щасливий новий рік!"]],no:["Here's for friends!","Here's to friends!"]},
+{t:"Найвищий ступінь — the best",f:"the + прикметник-est · good – better – the best",x:"Коротким прикметникам додаємо -est (the coldest). Good — виняток: better, the best. Перед найвищим ступенем завжди the.",ex:[["This is the best Christmas ever!","Це найкраще Різдво!"],["Today is the coldest day.","Сьогодні найхолодніший день."]],no:["This is the most good day.","This is the best day."]}
 ];
 D.forEach((d,i)=>d[2].forEach((p,j)=>{p[2]=EM[i*3+j];p[3]=EX[i*3+j][0];p[4]=EX[i*3+j][1]}));
 const core=p=>p.replace(/^to /,'').replace(/[…!?.]+$/,'');
@@ -398,7 +403,7 @@ function open(n){
     <div class="sec"><h3>Картки дня</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Натисніть на картку, щоб перевернути</p><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
      ${canSay?`<div class="sayrow">${d[2].map(p=>`<button class="say2" data-t="${esc(p[0])}">▶ ${esc(p[0])}</button>`).join('')}</div>`:''}</div>
     <div class="sec"><h3>Приклади вживання</h3>${d[2].map(p=>`<div class="exr">${canSay?`<button class="say" data-t="${esc(p[3])}" aria-label="Послухати">▶</button>`:'<span></span>'}<div><p class="exen">${esc(p[3])}</p><p class="exua">${esc(p[4])}</p></div></div>`).join('')}</div>
-    <div class="sec gram"><h3>Граматика за 30 секунд</h3><p class="gt">${esc(GR[n-1][0])}</p><p style="margin:4px 0 8px">${esc(GR[n-1][1])}</p><p class="ge">${canSay?`<button class="say" data-t="${esc(GR[n-1][2])}" aria-label="Послухати">▶</button>`:''}<span>${esc(GR[n-1][2])}</span></p></div>
+    <div class="sec gram"><h3>Граматика за 30 секунд</h3><p class="gt">${esc(GR[n-1].t)}</p><p class="gf">${esc(GR[n-1].f)}</p><p style="margin:8px 0 10px">${esc(GR[n-1].x)}</p>${GR[n-1].ex.map(e=>`<p class="ge">${canSay?`<button class="say" data-t="${esc(e[0])}" aria-label="Послухати">▶</button>`:''}<span><b>${esc(e[0])}</b><br><span class="exua">${esc(e[1])}</span></span></p>`).join('')}<div class="gno"><p><span class="bad">✗</span> ${esc(GR[n-1].no[0])}</p><p><span class="good">✓</span> ${esc(GR[n-1].no[1])}</p></div></div>
     <div class="sec"><h3>Міні-діалог</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${canSay?'<button class="say2" id="dplay">▶ Слухати діалог</button>':''}<button class="say2" id="drole">Я читаю за B</button></div>
      <div id="dlg">${dl.map(l=>`<div class="dl ${l[0]==='B'?'b':''}"><span class="sp">${l[0]}</span><div><p class="exen" data-en="${esc(l[1])}">${esc(l[1])}</p><p class="exua">${esc(l[2])}</p></div></div>`).join('')}</div></div>
     <div class="sec"><h3>Запишіть себе</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Прочитайте діалог уголос, запишіть і порівняйте з озвученням.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="say2" id="rec">● Записати</button><audio id="aud" controls hidden style="max-width:100%"></audio></div><p class="fb" id="recfb" style="font-weight:500;font-size:14px"></p></div>
