@@ -115,6 +115,9 @@ h1{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(32px,6vw,54p
 .kn{font:inherit;font-size:13px;padding:8px 10px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .kn.ok{background:#1f9d6b;border-color:#1f9d6b;color:#fff}
 .mybtn{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:99px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.gram{border-left:4px solid var(--gold);padding:12px 14px;background:color-mix(in srgb,var(--gold) 12%,var(--paper));border-radius:0 12px 12px 0}
+.gt{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;margin:0;color:var(--ink)}
+.ge{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;font-style:italic}
 .sayrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .say2{font:inherit;font-size:14px;padding:8px 12px;min-height:40px;border-radius:99px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
 .say2.big{font-size:17px;padding:12px 20px}
@@ -277,6 +280,33 @@ const DL=[
 [["A","Is everyone ready? Cheers!","Усі готові? Будьмо!"],["B","Here's to a wonderful year!","За чудовий рік!"],["A","Three, two, one...","Три, два, один..."],["B","Happy New Year!","З Новим роком!"]],
 [["A","Merry Christmas! This is for you.","З Різдвом! Це тобі."],["B","Wow, thank you! Can I open it now?","Ого, дякую! Можна відкрити зараз?"],["A","Of course!","Звісно!"],["B","I love it! This is the best Christmas ever!","Мені дуже подобається! Це найкраще Різдво!"]]
 ];
+const GR=[
+["on my own = by myself","Після on ставимо присвійне слово: on my own, on her own, on our own.","She lives on her own."],
+["To be honest + кома","Вступна фраза стоїть на початку речення і відокремлюється комою.","To be honest, I'm tired."],
+["could = ввічливо","У «I could use a break» could не про минуле, а м'яке «мені б не завадило».","I could use some help."],
+["Present Continuous","am / is / are + дієслово з -ing: дія відбувається просто зараз.","I'm looking for my keys."],
+["Наказовий спосіб","Просто дієслово без підмета. Заперечення: Don't + дієслово.","Cheer up! Don't cry!"],
+["I'd like = I would like","Ввічливіше, ніж I want. Після нього: to + дієслово або іменник.","I'd like a coffee, please."],
+["Looking forward to + -ing","Тут to — прийменник, тому далі дієслово з -ing, а не просто форма.","I'm looking forward to seeing you."],
+["Питання з to be","Is / are стає перед підметом. Taken — пасив: «зайняте (кимось)».","Is this seat free?"],
+["it's чи its?","It's = it is. Its — «його / її» (присвійне). Апостроф тільки в it's.","It's on its way."],
+["Past Simple: -ed","Правильні дієслова в минулому отримують -ed: miss → missed, arrive → arrived.","I missed the bus."],
+["Would you like…?","Після нього to + дієслово або іменник. Відповідь: Yes, I'd love to!","Would you like to dance?"],
+["How much чи How many?","How much — ціна і незлічуване (money, time). How many — те, що можна порахувати.","How many gifts? How much money?"],
+["Present Perfect Continuous","have been + -ing: що відбувалося весь період до зараз.","I've been working a lot."],
+["some у проханнях","У ввічливих проханнях і пропозиціях кажемо some, а не any.","Would you like some tea?"],
+["I'll = рішення зараз","Will використовуємо, коли вирішуємо щось у момент мовлення.","It's cold. I'll close the window."],
+["What do you do?","Перше do — допоміжне для питання, друге — основне дієслово «робити».","What does she do?"],
+["Let's + дієслово","Let's = let us. Після нього дієслово без to.","Let's watch a film."],
+["couldn't have done","could + have + 3-тя форма — про минуле, яке не сталося б.","I couldn't have won without you."],
+["Неправильні дієслова","sell – sold – sold. Тому sold out, а не «selled».","They sold all the tickets."],
+["Continuous про плани","Present Continuous описує вже домовлене майбутнє.","We're flying to Kyiv on Friday."],
+["Present Perfect: досвід","have / has + 3-тя форма, коли неважливо, коли саме це сталося.","I've seen this film twice."],
+["used to + дієслово","Звичка в минулому, якої вже немає. Питання: Did you use to…?","I used to play the piano."],
+["Подвоєння перед -ing","Коротке дієслово з голосною між двома приголосними подвоює кінцеву: run → running.","stop → stopping, sit → sitting"],
+["Here's to + іменник","Так починають тост. Після to — іменник або -ing.","Here's to new adventures!"],
+["the best","Найвищий ступінь: the + -est. good – better – the best.","This is the best day ever!"]
+];
 D.forEach((d,i)=>d[2].forEach((p,j)=>{p[2]=EM[i*3+j];p[3]=EX[i*3+j][0];p[4]=EX[i*3+j][1]}));
 const core=p=>p.replace(/^to /,'').replace(/[…!?.]+$/,'');
 const ALL=D.flatMap(x=>x[2]);
@@ -368,6 +398,7 @@ function open(n){
     <div class="sec"><h3>Картки дня</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Натисніть на картку, щоб перевернути</p><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
      ${canSay?`<div class="sayrow">${d[2].map(p=>`<button class="say2" data-t="${esc(p[0])}">▶ ${esc(p[0])}</button>`).join('')}</div>`:''}</div>
     <div class="sec"><h3>Приклади вживання</h3>${d[2].map(p=>`<div class="exr">${canSay?`<button class="say" data-t="${esc(p[3])}" aria-label="Послухати">▶</button>`:'<span></span>'}<div><p class="exen">${esc(p[3])}</p><p class="exua">${esc(p[4])}</p></div></div>`).join('')}</div>
+    <div class="sec gram"><h3>Граматика за 30 секунд</h3><p class="gt">${esc(GR[n-1][0])}</p><p style="margin:4px 0 8px">${esc(GR[n-1][1])}</p><p class="ge">${canSay?`<button class="say" data-t="${esc(GR[n-1][2])}" aria-label="Послухати">▶</button>`:''}<span>${esc(GR[n-1][2])}</span></p></div>
     <div class="sec"><h3>Міні-діалог</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${canSay?'<button class="say2" id="dplay">▶ Слухати діалог</button>':''}<button class="say2" id="drole">Я читаю за B</button></div>
      <div id="dlg">${dl.map(l=>`<div class="dl ${l[0]==='B'?'b':''}"><span class="sp">${l[0]}</span><div><p class="exen" data-en="${esc(l[1])}">${esc(l[1])}</p><p class="exua">${esc(l[2])}</p></div></div>`).join('')}</div></div>
     <div class="sec"><h3>Запишіть себе</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Прочитайте діалог уголос, запишіть і порівняйте з озвученням.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="say2" id="rec">● Записати</button><audio id="aud" controls hidden style="max-width:100%"></audio></div><p class="fb" id="recfb" style="font-weight:500;font-size:14px"></p></div>
