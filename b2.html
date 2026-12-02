@@ -8,7 +8,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Movie Night Advent B2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..800,50;1,9..144,500..700,50&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, festive but calm
    IDEA a strip of 25 cinema tickets you tear open one evening at a time
@@ -267,21 +267,71 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:700!important;letter
 .gtip{font-family:Fraunces,Georgia,serif!important;font-style:italic;font-weight:600!important;font-size:22px!important}
 .bub{font-family:Fraunces,Georgia,serif!important;font-style:italic;font-weight:600!important;font-size:16px!important;border-radius:16px!important}
 footer{font-size:13px}
+
+/* winter luxe */
+:root{--bg:light-dark(#f4ead7,#14231b);--paper:light-dark(#fbf5ea,#1d3127);--ink:light-dark(#2b1216,#f4ead7);--soft:light-dark(#7a5c55,#c9b9a3);--blue:light-dark(#7a1424,#e0798a);--blue2:light-dark(#efe0cf,#26392f);--gold:#c9a45c;--red:#1f4a35;--line:light-dark(#e3d3bb,#2f4639);--flk:light-dark(rgba(122,20,36,.07),rgba(255,255,255,.05))}
+:root[data-theme=light]{--bg:#f4ead7;--paper:#fbf5ea;--ink:#2b1216;--soft:#7a5c55;--blue:#7a1424;--blue2:#efe0cf;--line:#e3d3bb}
+:root[data-theme=dark]{--bg:#14231b;--paper:#1d3127;--ink:#f4ead7;--soft:#c9b9a3;--blue:#e0798a;--blue2:#26392f;--line:#2f4639}
+body{font-family:Inter,system-ui,sans-serif}
+.top{background-color:#6e1220!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),radial-gradient(120% 120% at 20% 0%,#9a1f30 0%,#6e1220 55%,#4a0b15 100%)!important}
+.ribbons{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.95;pointer-events:none}
+h1{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600!important;line-height:.95!important;margin:.15em 0 .35em!important}
+h1 .scr{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(48px,8vw,92px);letter-spacing:0;color:#fbeedd;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+h1 .caps{display:block;font-size:clamp(26px,4vw,40px);letter-spacing:.38em;text-transform:uppercase;color:#f1d79b;margin-top:2px}
+.hand{font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:500!important;font-size:20px!important;color:#f3dcc7}
+.lead{color:#f8eadc}
+.num,.pt,.rs,.gt,.qb,.cert .big,.pt2,.sec h3,.stat b{font-family:"Cormorant Garamond",Georgia,serif!important}
+.num{font-weight:700!important;font-size:clamp(34px,4.8vw,50px)!important}
+.sec h3{font-size:21px!important;color:var(--blue)!important;font-weight:700!important;letter-spacing:.01em}
+.tk{border-radius:26px!important;padding-top:24px!important}
+.tk.open{background:#1f4a35!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)!important}
+.tk.open .film{color:#e9dcc3!important}
+.tk.open .num{color:#fbf1df!important}
+.tk.red{background:#7a1424!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)!important}
+.tk.gold{background-color:#1f3a2b!important;background-image:repeating-linear-gradient(0deg,rgba(122,20,36,.6) 0 8px,transparent 8px 30px,rgba(201,164,92,.45) 30px 32px,transparent 32px 60px),repeating-linear-gradient(90deg,rgba(122,20,36,.6) 0 8px,transparent 8px 30px,rgba(201,164,92,.45) 30px 32px,transparent 32px 60px)!important}
+.tk.gold .num,.tk.gold .film{color:#fbf1df!important}
+.tk:hover:not(.lock){box-shadow:0 18px 36px -14px rgba(122,20,36,.45)!important}
+.bow{position:absolute;left:50%;top:-14px;width:52px;transform:translateX(-50%) rotate(-4deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));pointer-events:none}
+.cap{display:none}
+.mybtn{background:#7a1424!important;box-shadow:0 8px 20px -10px rgba(122,20,36,.8)!important}
+.lvl{border-color:var(--blue)!important;color:var(--blue)!important}
+.lvl:hover{background:var(--blue)!important;color:#fff!important}
+.fill{background:linear-gradient(90deg,#7a1424,#b3283b)!important}
+.track{background:color-mix(in srgb,#7a1424 12%,transparent)!important}
+.badge.on{background:#c9a45c!important;border-color:#c9a45c!important}
+.guide{background-color:#1f3a2b!important;background-image:repeating-linear-gradient(0deg,rgba(122,20,36,.5) 0 10px,transparent 10px 40px,rgba(201,164,92,.35) 40px 42px,transparent 42px 80px),repeating-linear-gradient(90deg,rgba(122,20,36,.5) 0 10px,transparent 10px 40px,rgba(201,164,92,.35) 40px 42px,transparent 42px 80px)!important;border:0!important;color:#fbf1df}
+.guide .gtip{color:#fbf1df!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-size:25px!important}
+.guide p[style]{color:#e6d6bd!important}
+.gf{background:#1f4a35!important}
+.gram{border-left-color:#c9a45c!important;background:color-mix(in srgb,#c9a45c 14%,var(--paper))!important}
+.chal{background:color-mix(in srgb,#1f4a35 12%,var(--paper))!important}
+.bossb{background:#7a1424!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)!important;color:#fbf1df!important}
+.bossb h3{color:#f1d79b!important}
+.bossb .opt{color:#2b1216}
+.ch{background:#1f4a35!important}
+.dl .sp{background:#7a1424!important}
+.tk.open .stamp,.stamp{color:#c9a45c;border-color:#c9a45c}
+.trl{color:#7a1424!important}
+.bub{background:#fbf5ea!important;color:#2b1216!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-size:18px!important}
+.bub::after{border-left-color:#fbf5ea!important}
+.peek .bub::after{border-right-color:#fbf5ea!important;border-left-color:transparent!important}
+footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
 </style>
 </head><body>
 
 <header class="top band">
-  <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 46 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#0b1a5c" stroke-width="2"/></svg><div class="bulbrow" id="bulbs" aria-hidden="true"></div>
+  <svg class="ribbons" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="tt" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="24" height="24" fill="#1f3a2b"/><rect width="24" height="7" fill="#7a1424" opacity=".8"/><rect y="12" width="24" height="2" fill="#c9a45c" opacity=".7"/><rect width="7" height="24" fill="#2c4f7a" opacity=".5"/><rect x="15" width="1.5" height="24" fill="#c9a45c" opacity=".5"/></pattern></defs><path d="M-40 70 C200 20 360 160 560 110 S900 10 1240 90" stroke="url(#tt)" stroke-width="22" fill="none" opacity=".9"/><path d="M820 -20 C760 120 980 180 900 360" stroke="url(#tt)" stroke-width="18" fill="none" opacity=".85"/><path d="M-20 300 C220 250 420 330 640 280" stroke="#2b0910" stroke-width="2.5" fill="none" opacity=".6"/></svg>
+  <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 46 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#2b0910" stroke-width="2"/></svg><div class="bulbrow" id="bulbs" aria-hidden="true"></div>
   <div class="wrap">
     <p class="hand">25 вечорів англійської з новорічним кіно · рівень B1–B2+</p>
-    <h1>Movie Night Advent</h1>
+    <h1><span class="scr">Movie Night</span><span class="caps">Advent</span></h1>
     <p class="lead">Щодня відкривайте один квиток: сцена з фільму, картки-перевертні з вимовою, приклади вживання, міні-діалог, запис власного голосу, тест на 11–12 питань із диктантом, челендж і бос-тести щотижня. 7–10 хвилин на день. Рівень B1–B2+: ідіоми, фразові дієслова, умовні речення, інверсія. By Mind.Art.</p>
   </div>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="hero-owl" id="heroOwl" aria-hidden="true"></div>
   <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs>
-    <path d="M0 190 Q300 150 600 175 T1200 150 V220 H0Z" fill="#3a57d6" opacity=".55"/>
+    <defs><linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe3cf"/></linearGradient></defs>
+    <path d="M0 190 Q300 150 600 175 T1200 150 V220 H0Z" fill="#3d0a12" opacity=".55"/>
     <g id="trees"></g>
     <path d="M0 205 Q260 178 560 198 T1200 180 V220 H0Z" fill="url(#hl)"/>
   </svg>
@@ -506,7 +556,7 @@ const MSG={santa:'Ho-ho-hello!',heart:'Love this phrase!',travel:'Let’s go!',g
 let OWLN=0;
 function owl(c){
   const u='a'+(++OWLN);
-  const B='#1f3fbf',D='#0b1a5c',G='#f2b630',R='#d6453d',F='#a8683a',F2='#8a5230',C='#f3dfc0',A='#c9a45c';
+  const B='#1f4a35',D='#2b0910',G='#c9a45c',R='#7a1424',F='#a8683a',F2='#8a5230',C='#f3dfc0',A='#c9a45c';
   const grumpy=c==='grumpy';
   let back='',front='',hat='';
   if(c==='santa')hat=`<path d="M38 30 Q62 -6 88 28 Z" fill="${R}"/><path d="M84 26 Q100 16 104 38" stroke="${R}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="104" cy="40" r="6.5" fill="#fff"/><rect x="34" y="25" width="58" height="10" rx="5" fill="#fff"/>`;
@@ -522,7 +572,7 @@ function owl(c){
   if(c==='director')front+=`<rect x="82" y="104" width="30" height="20" fill="${D}"/><path d="M82 98 L112 92 L112 100 L82 106Z" fill="#fff"/><path d="M88 97 l4 7 M97 95 l4 7 M105 94 l4 7" stroke="${D}" stroke-width="3"/>`;
   if(c==='chef')front+=`<path d="M88 126 L104 94" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/><ellipse cx="106" cy="90" rx="8" ry="11" fill="#6b4423"/>`;
   if(c==='party')front+=`<path d="M102 92 l4 -10 M110 98 l10 -4 M94 90 l-2 -10" stroke="${G}" stroke-width="3" stroke-linecap="round"/>`;
-  const scarf=['scarf','santa','travel','gift','grumpy','letter'].includes(c)?`<path d="M38 78 Q62 92 86 78 L87 88 Q62 102 37 88Z" fill="${B}"/><path d="M72 90 L80 120 L69 120 L65 93Z" fill="${B}"/><path d="M70 106 h10 M70 112 h11" stroke="${G}" stroke-width="2.5"/>`:'';
+  const scarf=['scarf','santa','travel','gift','grumpy','letter'].includes(c)?`<path d="M38 78 Q62 92 86 78 L87 88 Q62 102 37 88Z" fill="${B}"/><path d="M72 90 L80 120 L69 120 L65 93Z" fill="${B}"/><path d="M70 106 h10 M70 112 h11 M42 84 l6 4 M54 89 l6 2 M66 89 l6 -2" stroke="#7a1424" stroke-width="2.5"/>`:'';
   const tie=c==='tie'?`<path d="M57 84 h10 l-3 5 l5 24 l-7 8 l-7 -8 l5 -24z" fill="${R}"/>`:'';
   const brow=grumpy?`<path d="M40 40 L56 46 M84 40 L68 46" stroke="${F2}" stroke-width="5" stroke-linecap="round"/>`:'';
   const pup=grumpy?`<circle cx="49" cy="52" r="5" fill="#2a1a10"/><circle cx="75" cy="52" r="5" fill="#2a1a10"/>`:`<circle cx="50" cy="50" r="6" fill="#2a1a10"/><circle cx="74" cy="50" r="6" fill="#2a1a10"/><circle cx="52" cy="48" r="2" fill="#fff"/><circle cx="76" cy="48" r="2" fill="#fff"/>`;
@@ -568,10 +618,11 @@ function owl(c){
   </g>
   ${scarf}${tie}${front}</svg>`;
 }
+const BOW='<svg class="bow" viewBox="0 0 80 46" aria-hidden="true"><defs><linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3283b"/><stop offset=".5" stop-color="#7a1424"/><stop offset="1" stop-color="#4d0b16"/></linearGradient></defs><path d="M40 16 C26 2 6 2 6 14 C6 26 26 24 40 18Z" fill="url(#bw)"/><path d="M40 16 C54 2 74 2 74 14 C74 26 54 24 40 18Z" fill="url(#bw)"/><path d="M36 18 L24 44 L31 40 L34 46 L40 20Z M44 18 L56 44 L49 40 L46 46 L40 20Z" fill="#7a1424"/><path d="M12 10 C20 6 30 8 36 14" stroke="#e46a7a" stroke-width="1.6" fill="none" opacity=".7"/><path d="M68 10 C60 6 50 8 44 14" stroke="#e46a7a" stroke-width="1.6" fill="none" opacity=".7"/><ellipse cx="40" cy="17" rx="6" ry="5" fill="#5e0e1b"/></svg>';
 const CAP='<svg class="cap" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q4 0 10 4 Q16 0 22 5 Q28 1 34 4 Q41 0 48 5 Q55 1 62 4 Q69 0 76 5 Q83 1 90 4 Q96 0 100 6 V9 Q96 15 92 10 Q88 16 84 10 Q78 13 74 9 Q70 16 64 10 Q58 13 52 9 Q46 15 40 10 Q34 13 28 9 Q22 16 16 10 Q10 13 6 9 Q3 14 0 10Z" fill="#fff"/></svg>';
 const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 24 L22 6" stroke="#0f7a5a" stroke-width="2"/><g fill="#1f9d6b"><path d="M8 20l-5-1 4-3z"/><path d="M12 16l-6-1 5-3z"/><path d="M16 12l-6-1 5-3z"/><path d="M8 20l1 5 3-4z"/><path d="M12 16l1 6 3-5z"/><path d="M16 12l1 6 3-5z"/></g><circle cx="21" cy="20" r="2.6" fill="#d6453d"/><circle cx="24.5" cy="17" r="2.2" fill="#d6453d"/></svg>';
 (function deco(){
-  const b=document.getElementById('bulbs'),cols=['#f2b630','#ff6b5e','#7fe0b0','#ffffff','#8fb0ff'];
+  const b=document.getElementById('bulbs'),cols=['#f1d79b','#fff3dc','#e9c46a','#ffffff','#f6b9a4'];
   let h='';for(let i=0;i<24;i++){const x=(i+.5)/24*100,y=(8+19*Math.abs(Math.sin((x/100)*8*Math.PI)))*.8-2;h+=`<span class="bulb" style="left:${x}%;top:${y}px;color:${cols[i%5]};animation-delay:${(i%5)*.35}s"></span>`}
   b.innerHTML=h;
   let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -586,7 +637,7 @@ const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4
   const showPk=()=>{pb.textContent=PEEKS[pi++%PEEKS.length];pk.classList.add('in');setTimeout(()=>pk.classList.remove('in'),6000)};
   setTimeout(showPk,4000);setInterval(showPk,40000);pk.onclick=()=>pk.classList.remove('in');
   document.getElementById('heroOwl').innerHTML=owl('santa')+'<span class="bub">Hi! I\u2019m Arty.<br>Let\u2019s learn!</span>';
-  let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#0b1a5c':'#142a8a';
+  let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#1f3a2b':'#2a5c44';
     t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
   document.getElementById('trees').innerHTML=t;
 })();
@@ -595,7 +646,7 @@ let tipI=0;setInterval(()=>{tipI=(tipI+1)%TIPS.length;['tip1','tip2'].forEach((i
 function render(){
   const tickets=D.map((d,i)=>{const n=i+1,a=avail(n),dn=st.done[n];
     return `<button class="tk ${a?'open':'lock'}${a&&n>=24?' gold':a&&n%6===0?' red':''}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+n+' грудня'}">
-    ${a?CAP:''}${a?SPR:''}
+    ${a?BOW:''}${a?SPR:''}
     ${dn?'<span class="stamp">переглянуто</span>':''}
     <span class="num">${n}</span><span><span class="perf" style="display:block"></span><span class="film">${a?esc(d[0]):'<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>'+n+' грудня'}</span></span></button>`});
   const guide=(c,id)=>`<div class="guide"><div class="g-deer">${owl(c)}</div><div><p class="gtip" id="${id}">${TIPS[0]}</p><p style="font-size:14px;color:var(--soft)">Арті, ваш гід у Movie Night Advent</p></div></div>`;
@@ -630,11 +681,11 @@ function open(n){
   const boss=[7,14,21,25].includes(n);
   const bossQ=()=>{const pool=shuf(ALL.slice(0,n*3)).slice(0,n===25?15:10);return pool.map((p,i)=>i%2?{t:'Бос-тест · як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}:{t:'Бос-тест · що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)})};
   const dl=DL[n-1];
-  const PAL=[['#1f3fbf','#0b1a5c'],['#c2273a','#4a0d1a'],['#0f7a5a','#06302a'],['#6b2fbf','#1e0b45'],['#d9731a','#4a1f06']];
+  const PAL=[['#8a1a2b','#4a0b15'],['#1f4a35','#0f2a1d'],['#6e1220','#2b0910'],['#2a5c44','#13301f'],['#7a3b1a','#3a1a0b']];
   const [c1,c2]=PAL[(n-1)%5];
   let ps=n*48271;const pr=()=>(ps=ps*16807%2147483647)/2147483647;
   const snow=Array.from({length:34},()=>`<circle cx="${(pr()*100).toFixed(1)}%" cy="${(pr()*100).toFixed(1)}%" r="${(1+pr()*2.6).toFixed(1)}" fill="#fff" opacity="${(.35+pr()*.6).toFixed(2)}"/>`).join('');
-  const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#f2b630">★</text>`).join('');
+  const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#e9c46a">✦</text>`).join('');
   const q=encodeURIComponent(d[0]+' official trailer');
   card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · B1–B2+</p></div>
    <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
