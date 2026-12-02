@@ -46,6 +46,31 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 @keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1.1)}}
 @keyframes earl{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(4deg)}}
 @keyframes earr{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(14deg)}90%{transform:rotate(-4deg)}}
+.peek{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:0;width:110px;z-index:8;transform:translateY(140%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);cursor:pointer}
+.peek.in{transform:translateY(22%)}
+.peek .bub{left:88%;right:auto;top:-6px;opacity:0;transition:opacity .3s .4s;font-size:18px;white-space:normal;width:190px}
+.peek .bub::after{left:-6px;right:auto;border-right:7px solid #fff;border-left:0}
+.peek.in .bub{opacity:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px 16px 8px 8px;box-shadow:0 12px 30px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+.toast.go{animation:tin .45s cubic-bezier(.3,1.4,.5,1)}
+.toast .td{width:56px;flex:none}.toast p{margin:0;font-weight:600}
+@keyframes tin{from{transform:translate(-50%,40px);opacity:0}}
+.party{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;pointer-events:none;background:rgba(10,14,40,.35)}
+.party .pd{width:170px}.party.go .pd{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+.pt2{margin:6px 0 0;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,5vw,32px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);text-align:center}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.cf{position:absolute;inset:0;overflow:hidden}
+.cf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf 2.4s ease-in forwards}
+@keyframes conf{to{top:110%;transform:rotate(720deg)}}
+.sp.deer{background:none!important;width:42px;height:42px;margin-top:-6px}
+.hint{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.hint .hd2{width:54px;flex:none}.hint p{margin:0;font-size:14px;color:var(--soft)}
+.chal{position:relative;padding-right:96px!important}
+.cdeer{position:absolute;right:8px;bottom:6px;width:78px}
+.fdeer{width:46px;display:inline-block;vertical-align:middle;margin-right:8px}
+footer{align-items:center}
+@media(max-width:600px){.peek{width:84px}.peek .bub{width:150px;font-size:16px}.chal{padding-right:16px!important;padding-bottom:84px!important}.cdeer{width:66px}}
+@media(prefers-reduced-motion:reduce){.peek,.toast,.party .pd{transition:none;animation:none!important}.cf{display:none}}
 .guide{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 18px;position:relative;overflow:hidden}
 .guide .g-deer{width:96px;flex:none;animation:peek .9s cubic-bezier(.3,1.4,.5,1) both}
 .guide p{margin:0}
@@ -233,8 +258,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--soft
   </div>
 </main>
 
-<footer class="band"><span>Mind.Art · @mindart.school</span><span>Не 12 часів. Просто 25 вечорів.</span></footer>
+<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Не 12 часів. Просто 25 вечорів.</span></footer>
 
+<div class="peek" id="peek" aria-hidden="true"><span class="bub" id="pbub"></span><div class="pk"></div></div>
+<div class="toast" id="toast" hidden><div class="td"></div><p id="ttxt"></p></div>
+<div class="party" id="party" hidden aria-hidden="true"><div class="cf" id="cf"></div><div class="pd"></div><p class="pt2" id="ptxt">Квиток зараховано!</p></div>
 <div class="ov" id="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -370,7 +398,7 @@ function myCards(filter){
   const shown=list.filter(p=>filter==='rep'?st.known[p[0]]!==1:true);
   card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">усі фрази з відкритих квитків</p><p class="pt" style="font-family:Unbounded,sans-serif;font-weight:800;font-size:28px;margin:4px 0 0">Мої картки</p></div>
    <div class="cb"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="say2 ${filter!=='rep'?'on':''}" id="fa">Усі (${list.length})</button><button class="say2 ${filter==='rep'?'on':''}" id="fr">Повторити (${list.filter(p=>st.known[p[0]]!==1).length})</button></div>
-   ${shown.length?shown.map(p=>`<div class="mc"><span class="fe" style="font-size:30px">${p[2]}</span><div><p class="exen">${esc(p[0])}</p><p class="exua">${esc(p[1])}</p></div><div class="mcb">${canSay?`<button class="say" data-t="${esc(p[0])}" aria-label="Послухати">▶</button>`:''}<button class="kn ${st.known[p[0]]===1?'ok':''}" data-k="${esc(p[0])}">${st.known[p[0]]===1?'Знаю ✓':'Знаю?'}</button></div></div>`).join(''):`<p style="color:var(--soft);margin:0">${list.length?'Усі фрази вивчено. Чудова робота!':'Пройдіть тест першого квитка, і фрази з’являться тут.'}</p>`}</div>`;
+   ${shown.length?shown.map(p=>`<div class="mc"><span class="fe" style="font-size:30px">${p[2]}</span><div><p class="exen">${esc(p[0])}</p><p class="exua">${esc(p[1])}</p></div><div class="mcb">${canSay?`<button class="say" data-t="${esc(p[0])}" aria-label="Послухати">▶</button>`:''}<button class="kn ${st.known[p[0]]===1?'ok':''}" data-k="${esc(p[0])}">${st.known[p[0]]===1?'Знаю ✓':'Знаю?'}</button></div></div>`).join(''):`<div class="hint"><span class="hd2">${owl(list.length?'party':'travel')}</span><p style="color:var(--soft);margin:0">${list.length?'Усі фрази вивчено. Чудова робота!':'Пройдіть тест першого квитка, і фрази з’являться тут.'}</p></div>`}</div>`;
   ov.hidden=false;
   document.getElementById('x').onclick=close;
   document.getElementById('fa').onclick=()=>myCards('all');
@@ -455,6 +483,14 @@ const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4
   let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
   let f='';for(let i=0;i<46;i++){const z=2+rr()*4;f+=`<span class="flake" style="left:${(rr()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+rr()*.6).toFixed(2)};animation-duration:${(7+rr()*9).toFixed(1)}s;animation-delay:-${(rr()*12).toFixed(1)}s"></span>`}
   document.getElementById('snow').innerHTML=f;
+  document.querySelector('#peek .pk').innerHTML=owl('scarf');
+  document.querySelector('#toast .td').innerHTML=owl('grumpy');
+  document.querySelector('#party .pd').innerHTML=owl('party');
+  document.getElementById('fdeer').innerHTML=owl('gift');
+  const PEEKS=['Не забудь про сьогоднішній квиток!','Повтори фрази в «Моїх картках»!','Скажи фразу вголос, це важливо!','Psst! Скажи сьогодні «Cheers!»','Я вірю в тебе!'];
+  let pi=0;const pk=document.getElementById('peek'),pb=document.getElementById('pbub');
+  const showPk=()=>{pb.textContent=PEEKS[pi++%PEEKS.length];pk.classList.add('in');setTimeout(()=>pk.classList.remove('in'),6000)};
+  setTimeout(showPk,4000);setInterval(showPk,40000);pk.onclick=()=>pk.classList.remove('in');
   document.getElementById('heroOwl').innerHTML=owl('santa')+'<span class="bub">Hi! I\u2019m Arty.<br>Let\u2019s learn!</span>';
   let t='';for(let i=0;i<16;i++){const x=640+i*36+rr()*20,s=.6+rr()*.8,y=196-rr()*14,c=i%3?'#0b1a5c':'#142a8a';
     t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
@@ -509,16 +545,16 @@ function open(n){
   card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
    <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
    <div class="cb">
-    <div class="sec"><h3>Картки дня</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Натисніть на картку, щоб перевернути</p><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
+    <div class="sec"><h3>Картки дня</h3><div class="hint"><span class="hd2">${owl('scarf')}</span><p>Натисни на картку, щоб перевернути. А я скажу фразу вголос!</p></div><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
      ${canSay?`<div class="sayrow">${d[2].map(p=>`<button class="say2" data-t="${esc(p[0])}">▶ ${esc(p[0])}</button>`).join('')}</div>`:''}</div>
     <div class="sec"><h3>Приклади вживання</h3>${d[2].map(p=>`<div class="exr">${canSay?`<button class="say" data-t="${esc(p[3])}" aria-label="Послухати">▶</button>`:'<span></span>'}<div><p class="exen">${esc(p[3])}</p><p class="exua">${esc(p[4])}</p></div></div>`).join('')}</div>
     <div class="sec gram"><h3>Граматика за 30 секунд</h3><p class="gt">${esc(GR[n-1].t)}</p><p class="gf">${esc(GR[n-1].f)}</p><p style="margin:8px 0 10px">${esc(GR[n-1].x)}</p>${GR[n-1].ex.map(e=>`<p class="ge">${canSay?`<button class="say" data-t="${esc(e[0])}" aria-label="Послухати">▶</button>`:''}<span><b>${esc(e[0])}</b><br><span class="exua">${esc(e[1])}</span></span></p>`).join('')}<div class="gno"><p><span class="bad">✗</span> ${esc(GR[n-1].no[0])}</p><p><span class="good">✓</span> ${esc(GR[n-1].no[1])}</p></div></div>
     <div class="sec"><h3>Міні-діалог</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${canSay?'<button class="say2" id="dplay">▶ Слухати діалог</button>':''}<button class="say2" id="drole">Я читаю за B</button></div>
-     <div id="dlg">${dl.map(l=>`<div class="dl ${l[0]==='B'?'b':''}"><span class="sp">${l[0]}</span><div><p class="exen" data-en="${esc(l[1])}">${esc(l[1])}</p><p class="exua">${esc(l[2])}</p></div></div>`).join('')}</div></div>
+     <div id="dlg">${dl.map(l=>`<div class="dl ${l[0]==='B'?'b':''}">${l[0]==='B'?`<span class="sp deer">${owl(COS[n-1])}</span>`:`<span class="sp">${l[0]}</span>`}<div><p class="exen" data-en="${esc(l[1])}">${esc(l[1])}</p><p class="exua">${esc(l[2])}</p></div></div>`).join('')}</div></div>
     <div class="sec"><h3>Запишіть себе</h3><p style="margin:0 0 10px;font-size:14px;color:var(--soft)">Прочитайте діалог уголос, запишіть і порівняйте з озвученням.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="say2" id="rec">● Записати</button><audio id="aud" controls hidden style="max-width:100%"></audio></div><p class="fb" id="recfb" style="font-weight:500;font-size:14px"></p></div>
     ${boss?`<div class="sec bossb"><h3>${n===25?'Фінальний іспит':'Бос-тест тижня'}</h3><p style="margin:0 0 10px">${n===25?'15 питань з усіх 75 фраз календаря.':'10 питань з усіх фраз, які ви вже пройшли.'}</p><button class="opt" id="bossgo" style="text-align:center;font-weight:600">Почати ${n===25?'іспит':'бос-тест'}</button></div>`:''}
     <div class="sec"><h3>Тест дня</h3><div class="qbar"><div class="qfill" id="qf"></div></div><div id="qz"></div><div class="buddy" id="buddy"><span class="bub" id="bbub">Ти зможеш!</span><div class="bd">${owl(COS[n-1])}</div></div></div>
-    <div class="sec chal"><h3>Челендж дня</h3><p>${esc(d[3])}</p><p class="hand" style="margin-top:8px;font-size:20px">надішліть відповідь у Direct @mindart.school</p></div>
+    <div class="sec chal"><span class="cdeer">${owl('letter')}</span><h3>Челендж дня</h3><p>${esc(d[3])}</p><p class="hand" style="margin-top:8px;font-size:20px">надішліть відповідь у Direct @mindart.school</p></div>
     ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Movie Night Advent</p><p>пройдено за 25 вечорів</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
     <p class="cta">Хочете говорити впевнено й без «12 часів»? Курс Mind.Art пояснює граматику просто: напишіть «КІНО» в Direct.</p>
    </div>`;
@@ -538,6 +574,7 @@ function open(n){
     qf.style.width=(qi/Q.length*100)+'%';
     if(qi>=Q.length){
       if(!bossMode){st.done[n]=1;sv('mna',st);render()}
+      party(bossMode?'Бос переможений!':'Квиток '+n+' зараховано!');
       const pct=Math.round(score/Q.length*100);
       qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! Квиток зараховано.':pct>=60?'Гарний результат! Квиток зараховано.':'Квиток зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
       document.getElementById('again').onclick=()=>{qi=0;score=0;miss=false;show()};return}
@@ -576,7 +613,9 @@ function open(n){
 function close(){ov.hidden=true;try{speechSynthesis.cancel()}catch(e){}}
 ov.onclick=e=>{if(e.target===ov)close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
-grid.onclick=e=>{const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n)};
+let tt=0;function toast(m){const t=document.getElementById('toast');document.getElementById('ttxt').textContent=m;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+function party(m){const p=document.getElementById('party');document.getElementById('ptxt').textContent=m;const cols=['#f2b630','#d6453d','#1f3fbf','#1f9d6b','#fff'];let h='';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`;document.getElementById('cf').innerHTML=h;p.hidden=false;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');setTimeout(()=>p.hidden=true,2800)}
+grid.onclick=e=>{const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n);else toast('Ей, ще рано! Квиток відкриється '+n+' грудня.')};
 document.getElementById('mycards').onclick=()=>myCards('all');
 document.getElementById('teacher').onchange=e=>{st.teacher=e.target.checked;sv('mna',st);render()};
 render();
