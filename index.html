@@ -824,27 +824,28 @@ function open(n){
   const d=D[n-1];
   let seed=n*7919;const r=()=>(seed=seed*16807%2147483647)/2147483647;
   const shuf=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const pick=(k,ok,cnt)=>{const pool=ALL.map(p=>p[k]).filter(x=>x!==ok);const w=[];while(w.length<cnt){const x=pool[Math.floor(r()*pool.length)];if(!w.includes(x))w.push(x)}return shuf([ok,...w])};
+  const NEAR=(n>1?D[n-2][2]:[]).concat(d[2]),PAST=ALL.slice(0,n*4),pick=(k,ok,cnt,src)=>{const pool=[...new Set((src||NEAR).map(p=>p[k]).filter(x=>x!==ok))];return shuf([ok,...shuf(pool).slice(0,cnt)])};
   let Q=[],bossMode=false;
-  d[2].forEach(p=>Q.push({t:'Що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)}));
-  shuf(d[2]).slice(0,2).forEach(p=>Q.push({t:'Як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}));
+  const QP=shuf(d[2]);
+  QP.slice(0,2).forEach(p=>Q.push({t:'Що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)}));
+  QP.slice(2,3).forEach(p=>Q.push({t:'Як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}));
   if(n>1){const pv=D[n-2][2],prev=pv[Math.floor(r()*pv.length)];
   Q.push({t:'Повторення з Дня '+(n-1),big:prev[0],em:prev[2],a:prev[1],o:pick(1,prev[1],3)});}
   if(canSay){const lp=d[2][Math.floor(r()*d[2].length)];Q.push({t:'Послухайте й оберіть фразу',listen:lp[0],em:'🎧',a:lp[0],o:pick(0,lp[0],3)})}
-  d[2].forEach(p=>{const c=core(p[0]),ix=p[3].toLowerCase().indexOf(c.toLowerCase());if(ix<0||Q.filter(q=>q.gap).length>=2)return;
+  d[2].forEach(p=>{const c=core(p[0]),ix=p[3].toLowerCase().indexOf(c.toLowerCase());if(ix<0||Q.filter(q=>q.gap).length>=1)return;
     const s=p[3].slice(0,ix)+'_____'+p[3].slice(ix+c.length);
-    const pool=ALL.map(x=>core(x[0])).filter(x=>x.toLowerCase()!==c.toLowerCase());const w=[];while(w.length<3){const x=pool[Math.floor(r()*pool.length)];if(!w.includes(x))w.push(x)}
+    const w=shuf([...new Set(NEAR.map(x=>core(x[0])).filter(x=>x.toLowerCase()!==c.toLowerCase()))]).slice(0,3);
     Q.push({t:'Вставте пропущену фразу',gap:1,big:s,em:p[2],a:p[3].slice(ix,ix+c.length),o:shuf([p[3].slice(ix,ix+c.length),...w])})});
-  shuf(d[2]).slice(0,2).forEach(p=>{const others=shuf(ALL.filter(x=>x!==p)).slice(0,3).map(x=>x[3]);Q.push({t:'Переклад речення',big:p[4],em:'🇬🇧',a:p[3],o:shuf([p[3],...others])})});
-  {const g=GR[n-1],o1=GR[(n+6)%25],o2=GR[(n+12)%25];
-   Q.push({t:'Граматика · '+g.t+' — обери правильне речення',big:g.f,em:'📘',a:g.no[1],o:shuf([g.no[1],g.no[0],o1.no[0]])});
-   Q.push({t:'Граматика · ще одне правильне речення',big:g.f,em:'✏️',a:g.ex[0][0],o:shuf([g.ex[0][0],g.no[0],o2.no[0]])});}
+  QP.slice(3,4).forEach(p=>{const others=shuf(NEAR.filter(x=>x!==p)).slice(0,3).map(x=>x[3]);Q.push({t:'Переклад речення',big:p[4],em:'🇬🇧',a:p[3],o:shuf([p[3],...others])})});
+  {const g=GR[n-1],o1=GR[Math.max(0,n-2)],o2=o1;
+   Q.push({t:'Граматика · '+g.t+' — обери правильне речення',big:g.f,em:'📘',a:g.no[1],o:shuf([...new Set([g.no[1],g.no[0],o1.no[0]])])});
+   Q.push({t:'Граматика · ще одне правильне речення',big:g.f,em:'✏️',a:g.ex[0][0],o:shuf([...new Set([g.ex[0][0],g.no[0],n>1?o2.no[0]:g.no[0]])])});}
   const sp=d[2].reduce((a,b)=>b[0].split(' ').length>a[0].split(' ').length?b:a);
   const words=sp[0].split(' ');
-  Q.push({t:'Складіть фразу зі слів',big:sp[1],em:sp[2],scr:words.length>1?words:null,a:sp[0],o:words.length>1?null:pick(0,sp[0],3)});
-  if(canSay){const dp=d[2][Math.floor(r()*d[2].length)];Q.push({t:'Диктант: послухайте й напишіть',dict:1,listen:dp[3],em:'✍️',a:dp[3]})}
+  if(n%2)Q.push({t:'Складіть фразу зі слів',big:sp[1],em:sp[2],scr:words.length>1?words:null,a:sp[0],o:words.length>1?null:pick(0,sp[0],3)});
+  if(canSay&&!(n%2)){const dp=d[2][Math.floor(r()*d[2].length)];Q.push({t:'Диктант: послухайте й напишіть',dict:1,listen:dp[3],em:'✍️',a:dp[3]})}
   const boss=[7,14,21,25].includes(n);
-  const bossQ=()=>{const pool=shuf(ALL.slice(0,n*4)).slice(0,n===25?15:10);return pool.map((p,i)=>i%2?{t:'Бос-тест · як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}:{t:'Бос-тест · що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)})};
+  const bossQ=()=>{const pool=shuf(ALL.slice(0,n*4)).slice(0,n===25?15:10);return pool.map((p,i)=>i%2?{t:'Бос-тест · як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3,PAST)}:{t:'Бос-тест · що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3,PAST)})};
   const dl=DL[n-1];
   const PAL=[['#8a1a2b','#4a0b15'],['#1f4a35','#0f2a1d'],['#6e1220','#2b0910'],['#2a5c44','#13301f'],['#7a3b1a','#3a1a0b']];
   const [c1,c2]=PAL[(n-1)%5];
