@@ -318,6 +318,33 @@ h1 .caps{display:block;font-size:clamp(26px,4vw,40px);letter-spacing:.38em;text-
 .bub::after{border-left-color:#fbf5ea!important}
 .peek .bub::after{border-right-color:#fbf5ea!important;border-left-color:transparent!important}
 footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
+
+.x{z-index:6!important}
+.ch .hand{padding-right:52px}
+.chal .hand{color:var(--blue)!important;opacity:1!important}
+.ctab{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:18px;color:#fbf1df;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(120% 140% at 15% 0%,#9a1f30,#6e1220 55%,#4a0b15)}
+.ctab .hd2{width:72px;flex:none}
+.ctat{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:700;line-height:1.1;color:#f1d79b}
+.ctad{margin:6px 0 12px;font-size:15px;line-height:1.5}
+.ctabtn{display:inline-flex;align-items:center;text-decoration:none;background:#fbf1df!important;color:#7a1424!important;box-shadow:none!important}
+.ctasm{margin:10px 0 0;font-size:13px;color:#e6d6bd}
+@media(max-width:480px){.ctab{flex-direction:column}.ctab .hd2{width:60px}}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.ctile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:2px}
+.ctile b{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;color:var(--blue)}
+.ctile span{font-size:13px;color:var(--soft)}
+.cch{margin-bottom:10px}.cchh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:5px}
+.chap{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:#1f3a2b;background-image:repeating-linear-gradient(0deg,rgba(122,20,36,.5) 0 10px,transparent 10px 40px,rgba(201,164,92,.35) 40px 42px,transparent 42px 80px),repeating-linear-gradient(90deg,rgba(122,20,36,.5) 0 10px,transparent 10px 40px,rgba(201,164,92,.35) 40px 42px,transparent 42px 80px);color:#fbf1df;border-radius:22px;padding:12px 18px;margin-top:6px}
+.chap .g-deer{width:78px;flex:none}
+.chap h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.1}
+.chap p{margin:2px 0 0;color:#e6d6bd;font-size:14px}
+.chap .cpr{margin-left:auto;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:700;white-space:nowrap;color:#f1d79b}
+.story{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,#7a1424 8%,var(--paper));border-left:4px solid #7a1424;border-radius:0 18px 18px 0}
+.story .hd2{width:64px;flex:none}
+.story p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.35;color:var(--ink)}
+.story .sl{display:block;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:4px}
+.ppbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:560px){.chap .g-deer{width:56px}.chap .cpr{font-size:18px}}
 </style>
 </head><body>
 
@@ -327,7 +354,7 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
   <div class="wrap">
     <p class="hand">25 вечорів англійської з новорічним кіно</p>
     <h1><span class="scr">Movie Night</span><span class="caps">Advent</span></h1>
-    <p class="lead">Щодня відкривайте один квиток: сцена з фільму, картки-перевертні з вимовою, приклади вживання, міні-діалог, запис власного голосу, тест на 11–12 питань із диктантом, челендж і бос-тести щотижня. 7–10 хвилин на день. Рівень A2–B1, by Mind.Art.</p>
+    <p class="lead">Допоможи оленю Арті знайти 25 зниклих кінострічок до різдвяної прем'єри. Щодня одна стрічка: історія, живі фрази з новорічних фільмів, граматика, діалог і тест. Стартовий тест на першому кроці, фінальний — на 25-му, щоб ти побачив свій прогрес. Рівень A2–B1.</p>
   </div>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="hero-owl" id="heroOwl" aria-hidden="true"></div>
@@ -346,7 +373,7 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
         <div class="track"><div class="fill" id="fill" style="width:0"></div></div>
       </div>
       <div class="stat"><span><b id="done">0</b>/ 25 переглянуто</span><span><b id="streak">0</b>днів поспіль</span></div>
-      <button class="mybtn" id="mycards">Мої картки</button>
+      <button class="mybtn" id="mycards">Мій кабінет</button>
       <label class="tp" id="tpl" hidden><input type="checkbox" id="teacher"> Teacher preview: відкрити всі дні</label>
     </div>
     <div class="badges" id="badges"></div>
@@ -354,7 +381,7 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
   </div>
 </main>
 
-<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Озвучення: британська англійська (RP) · Не 12 часів. Просто 25 вечорів.</span></footer>
+<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Озвучення: британська англійська (RP) · Mind.Art English School</span></footer>
 
 <div class="peek" id="peek" aria-hidden="true"><span class="bub" id="pbub"></span><div class="pk"></div></div>
 <div class="toast" id="toast" hidden><div class="td"></div><p id="ttxt"></p></div>
@@ -605,14 +632,100 @@ const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4
 })();
 const TIPS=['Один день на добу: пройди тест, і завтра відкриється наступний квиток!','Не поспішай: прослухай фразу, повтори вголос і тільки тоді йди на тест.','Бос-тести чекають на 7, 14 і 21 день. Повторюй фрази в «Моїх картках»!','Запиши себе в розділі «Запишіть себе» і порівняй із вимовою. Це працює!','Пропустив день? Не біда: квитки чекають на тебе, продовжуй з того місця, де зупинився.'];
 let tipI=0;setInterval(()=>{tipI=(tipI+1)%TIPS.length;['tip1','tip2'].forEach((id,k)=>{const el=document.getElementById(id);if(!el)return;el.style.opacity=0;setTimeout(()=>{el.textContent=TIPS[(tipI+k*2)%TIPS.length];el.style.opacity=1},350)})},6000);
+const SKEY='mna';
+const STORY=[
+"Арті приїхав до Лондона раніше за всіх, а у старому кінотеатрі Mind.Art Winter Cinema — ані душі. До того ж зникли всі 25 кінострічок для різдвяної прем'єри! Перша підказка: як сказати, що ти сам, але все під контролем.",
+"Під кріслом у першому ряду Арті знаходить записку без підпису: хтось у кінотеатрі таємно закоханий. Щоб розгадати, хто це, вчимося говорити про почуття щиро.",
+"Після довгої дороги Арті ледь тримається на ногах. Друг пропонує на тиждень помінятися житлом, і це вже друга стрічка! Вчимося говорити про відпочинок і дім.",
+"Склад зі стрічками десь у центрі Лондона, і Арті, звісно, губиться серед червоних автобусів. Вчимося питати дорогу так, щоб тобі допомогли.",
+"Охоронець кінотеатру, містер Гроуч, терпіти не може свята й не хоче допомагати. Вчимося говорити про поганий настрій і трохи його розтопити.",
+"Ключ від складу залишився в готелі біля Біг-Бена. Арті йде на ресепшен і має бути максимально ввічливим. Вчимося заселятися й просити.",
+"Кінець першого тижня! Арті пише листа директорові кінотеатру з проханням про допомогу. Вчимося писати листи англійською. Після тесту чекає бос-тест тижня.",
+"Директор відповів: дві стрічки чекають на вокзалі в Единбурзі. Арті сідає на нічний потяг. Вчимося фраз для подорожі.",
+"Посилка має прибути до ранку, а часу катастрофічно мало. Вчимося говорити про дедлайни й поспіх.",
+"На вокзалі Арті зустрічає подругу дитинства Поллі, яка прилетіла на свята. Вчимося тепло вітати близьких.",
+"Поллі пропонує прогулянку й каву. Схоже, це побачення! Вчимося запрошувати й погоджуватися.",
+"Для прем'єри потрібні гірлянди, попкорн і подарунки. Арті вирушає на Оксфорд-стріт. Вчимося купувати й питати про ціни.",
+"У магазині Арті випадково зустрічає старого друга, якого не бачив роками. Вчимося підтримувати розмову й наздоганяти новини.",
+"Половину стрічок знайдено! Друзі святкують це вечерею. Вчимося говорити за столом. А після тесту чекає бос-тест тижня.",
+"Містер Гроуч захворів, і Арті доводиться самому стати Сантою на дитячому ранку. Вчимося реагувати на несподіване.",
+"На різдвяній вечірці Арті знайомиться з гостями, які можуть допомогти з прем'єрою. Вчимося світської бесіди.",
+"Директор призначає Арті відповідальним за прем'єру. Перша нарада! Вчимося робочої англійської.",
+"Поллі допомогла знайти рідкісну стрічку, і Арті хоче як слід подякувати. Вчимося дякувати від щирого серця.",
+"Остання стрічка продається лише в одному магазині, але її щойно розкупили. Вчимося говорити про наявність товару.",
+"Арті їде на свята до родини Поллі. Вчимося розповідати про сім'ю.",
+"Знайомство з батьками Поллі пройшло не зовсім гладко. Вчимося виходити з незручних ситуацій. Після тесту чекає бос-тест тижня.",
+"Містер Гроуч одужав і зізнається, що це він ховав стрічки, бо колись утратив віру у свята. Вчимося говорити про зміни.",
+"До прем'єри лише день, а зал досі не прикрашений. Вчимося фраз поспіху й підтримки.",
+"Усі 24 стрічки на місці! Друзі піднімають келихи. Вчимося тостів і побажань.",
+"Прем'єра! Зал повний, остання стрічка вже в проєкторі. Фінальний тест покаже, як ти виріс за ці 25 днів."
+];
+const CH=[[1,'Розділ 1 · Прибуття','Арті сам у порожньому кінотеатрі, і всі стрічки зникли.','santa'],[8,'Розділ 2 · Місто','Потяги, дедлайни, старі друзі й святковий шопінг.','travel'],[15,'Розділ 3 · Люди','Вечірки, перша нарада, подяки й знайомство з родиною.','tie'],[22,"Розділ 4 · Прем'єра",'Таємниця містера Гроуча, тост і велика прем\'єра.','party']];
+let PQ=null;
+function prePost(){if(PQ)return PQ;let sd=20261201;const r=()=>(sd=sd*16807%2147483647)/2147483647;const sh=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const pool=[];for(let i=0;i<25;i+=2)pool.push(ALL[i*3+(i%3)]);const qs=pool.slice(0,12);
+  PQ=qs.map((p,i)=>{const k=i%2?0:1;const ok=k?p[1]:p[0];const others=sh(ALL.filter(x=>x!==p)).slice(0,3).map(x=>x[k]);return{em:p[2],big:k?p[0]:p[1],t:k?'Що означає':'Як сказати англійською',a:ok,o:sh([ok,...others])}});return PQ}
+function runTest(kind,after){
+  const Qs=prePost();let i=0,sc=0;
+  const head=kind==='pre'?'Стартовий тест':'Фінальний тест';
+  const sub=kind==='pre'?'12 питань, 2 хвилини. Не хвилюйся: це не оцінка, а точка відліку.':'Ті самі 12 питань, що й на старті. Подивимось, наскільки ти виріс!';
+  const step=()=>{
+    if(i>=Qs.length){st[kind]=sc;sv(SKEY,st);render();
+      const was=st.pre,now=st.post;
+      card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">${head}</p><p class="pt" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;margin:4px 0 0">${sc} / ${Qs.length}</p></div>
+      <div class="cb"><div class="hint"><span class="hd2">${owl(kind==='pre'?'scarf':'party')}</span><p style="font-size:16px;color:var(--ink)">${kind==='pre'?'Готово! Запам’ятаю твій результат. Через 25 днів пройдеш цей самий тест і побачиш різницю.':(typeof was==='number'?`Було <b>${was}</b> → стало <b>${now}</b>. ${now>was?'Ти виріс на '+(now-was)+' '+(now-was===1?'бал':now-was<5?'бали':'балів')+'!':'Ти втримав результат. Чудова робота!'}`:'Чудовий результат!')}</p></div>
+      <button class="mybtn" id="tgo" style="justify-self:start">${kind==='pre'?'Почати День 1 →':'Відкрити мій кабінет'}</button></div>`;
+      ov.hidden=false;document.getElementById('x').onclick=close;
+      document.getElementById('tgo').onclick=()=>{if(after)after();else if(kind==='pre'){close();open(1)}else cabinet()};
+      if(kind==='post')party('Фінальний тест: '+sc+' / '+Qs.length);return}
+    const q=Qs[i];
+    card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">${head}</p><p style="margin:6px 0 0;opacity:.9">${i===0?sub:'Питання '+(i+1)+' з '+Qs.length}</p></div>
+    <div class="cb"><div class="qbar"><div class="qfill" style="width:${i/Qs.length*100}%"></div></div><p class="qn2">${q.t}</p><div class="qhead"><span class="qe">${q.em}</span><span class="qb">${esc(q.big)}</span></div><div class="opts">${q.o.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+    ov.hidden=false;document.getElementById('x').onclick=close;
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;if(ok)sc++;b.classList.add(ok?'ok':'no');if(!ok)card.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===q.a)x.classList.add('ok')});card.querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(()=>{i++;step()},ok?500:1100)})};
+  step()}
+function cabinet(){
+  const c=Object.keys(st.done).length,kn=Object.values(st.known||{}).filter(v=>v===1).length;
+  const tile=(v,l)=>`<div class="ctile"><b>${v}</b><span>${l}</span></div>`;
+  const chs=CH.map((h,k)=>{const from=h[0],to=k<3?CH[k+1][0]-1:25,tot=to-from+1;let d=0;for(let x=from;x<=to;x++)if(st.done[x])d++;return`<div class="cch"><div class="cchh"><span>${esc(h[1])}</span><span>${d}/${tot}</span></div><div class="track"><div class="fill" style="width:${d/tot*100}%"></div></div></div>`}).join('');
+  card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">особистий кабінет</p><p class="pt" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:30px;margin:4px 0 0">${st.name?'Привіт, '+esc(st.name)+'!':'Мій кабінет'}</p></div>
+  <div class="cb">
+   <div class="sec"><h3>Як тебе звати?</h3><input class="dict" id="cname" value="${esc(st.name||'')}" placeholder="Ім'я для сертифіката" autocomplete="given-name"></div>
+   <div class="ctiles">${tile(c+'/25','днів пройдено')}${tile(streak(),'днів поспіль')}${tile(kn,'фраз «знаю»')}${tile(typeof st.pre==='number'?st.pre+'/12':'—','стартовий тест')}${tile(typeof st.post==='number'?st.post+'/12':'—','фінальний тест')}</div>
+   <div class="sec"><h3>Мій шлях з Арті</h3>${chs}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="mybtn" id="cb1">Мої картки</button>
+    ${typeof st.pre!=='number'?'<button class="opt" id="cb2" style="width:auto">Пройти стартовий тест</button>':''}
+    ${st.done[25]&&typeof st.post!=='number'?'<button class="opt" id="cb3" style="width:auto">Фінальний тест</button>':''}
+    ${st.done[25]?'<button class="opt" id="cb4" style="width:auto">Мій сертифікат</button>':''}
+   </div>
+  </div>`;
+  ov.hidden=false;document.getElementById('x').onclick=close;
+  const nm=document.getElementById('cname');nm.oninput=()=>{st.name=nm.value.trim();sv(SKEY,st)};
+  document.getElementById('cb1').onclick=()=>myCards('all');
+  const b2=document.getElementById('cb2');if(b2)b2.onclick=()=>runTest('pre',cabinet);
+  const b3=document.getElementById('cb3');if(b3)b3.onclick=()=>runTest('post');
+  const b4=document.getElementById('cb4');if(b4)b4.onclick=()=>{close();open(25);setTimeout(()=>{const ce=document.querySelector('.cert');if(ce)ce.scrollIntoView({behavior:'smooth'})},200)};
+}
+function welcome(){
+  card.innerHTML=`<div class="poster" style="height:auto;min-height:200px;padding-top:28px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(120% 120% at 20% 0%,#9a1f30,#6e1220 55%,#4a0b15)"><div class="p-owl">${owl('santa')}</div><p class="hand" style="font-size:22px">Mind.Art presents</p><p class="pt">Ласкаво просимо!</p><p class="pb">25 днів · 25 кінострічок · одна велика прем'єра</p></div>
+  <div class="cb"><div class="sec"><p style="margin:0">Я Арті, олень-кіноман. У нашому старому лондонському кінотеатрі зникли 25 кінострічок, а за 25 днів у нас різдвяна прем'єра! Щодня ми знаходитимемо одну стрічку, а ти вивчатимеш живі фрази з новорічних фільмів.</p></div>
+  <div class="sec"><h3>Як тебе звати?</h3><input class="dict" id="wname" placeholder="Твоє ім'я" autocomplete="given-name"></div>
+  <div class="sec"><h3>Як це працює</h3><p style="margin:0">1. Спершу короткий стартовий тест, 2 хвилини.<br>2. Щодня один день: історія, фрази, граматика, діалог і тест.<br>3. Пройшов тест — завтра відкриється наступний день.<br>4. День 25: фінальний тест, порівняння «було → стало» і сертифікат.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mybtn" id="wgo">Пройти стартовий тест →</button><button class="opt" id="wskip" style="width:auto">Пізніше</button></div></div>`;
+  ov.hidden=false;
+  const go=()=>{st.name=(document.getElementById('wname').value||'').trim();st.welcomed=1;sv(SKEY,st)};
+  document.getElementById('wgo').onclick=()=>{go();runTest('pre')};
+  document.getElementById('wskip').onclick=()=>{go();close()};
+}
 function render(){
   const tickets=D.map((d,i)=>{const n=i+1,a=avail(n),dn=st.done[n];
     return `<button class="tk ${a?'open':'lock'}${a&&n>=24?' gold':a&&n%6===0?' red':''}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+why(n)}">
     ${a?BOW:''}${a?SPR:''}
     ${dn?'<span class="stamp">переглянуто</span>':''}
     <span class="dlab">День</span><span class="num">${n}</span><span><span class="perf" style="display:block"></span><span class="film">${a?esc(d[0]):LOCKI+why(n)}</span></span></button>`});
-  const guide=(c,id)=>`<div class="guide"><div class="g-deer">${owl(c)}</div><div><p class="gtip" id="${id}">${TIPS[0]}</p><p style="font-size:14px;color:var(--soft)">Арті, ваш гід у Movie Night Advent</p></div></div>`;
-  tickets.splice(10,0,guide('director','tip1'));tickets.splice(21,0,guide('party','tip2'));
+  const chap=(h,k)=>{const from=h[0],to=k<3?CH[k+1][0]-1:25;let d=0;for(let x=from;x<=to;x++)if(st.done[x])d++;return`<div class="chap"><div class="g-deer">${owl(h[3])}</div><div><h2>${esc(h[1])}</h2><p>${esc(h[2])}</p></div><span class="cpr">${d}/${to-from+1}</span></div>`};
+  [3,2,1,0].forEach(k=>tickets.splice(CH[k][0]-1,0,chap(CH[k],k)));
   grid.innerHTML=tickets.join('');
   const c=Object.keys(st.done).length;
   document.getElementById('done').textContent=c;
@@ -649,9 +762,12 @@ function open(n){
   const snow=Array.from({length:34},()=>`<circle cx="${(pr()*100).toFixed(1)}%" cy="${(pr()*100).toFixed(1)}%" r="${(1+pr()*2.6).toFixed(1)}" fill="#fff" opacity="${(.35+pr()*.6).toFixed(2)}"/>`).join('');
   const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#e9c46a">✦</text>`).join('');
   const q=encodeURIComponent(d[0]+' official trailer');
-  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}<path d="M0 100% " /></svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
+  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}</svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
    <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
    <div class="cb">
+    <div class="sec story"><span class="hd2">${owl(COS[n-1])}</span><p><span class="sl">${esc(CH[n>=22?3:n>=15?2:n>=8?1:0][1])} · Стрічка ${n} з 25</span>${esc(STORY[n-1])}</p></div>
+    ${n===1&&typeof st.pre!=='number'?`<div class="sec ppbox"><p style="margin:0;flex:1 1 220px">Ще не пройшов стартовий тест? Це 2 хвилини, і на 25-й день ти побачиш свій прогрес.</p><button class="mybtn" id="pre1">Стартовий тест</button></div>`:''}
+    ${n===25?`<div class="sec ppbox"><p style="margin:0;flex:1 1 220px">${typeof st.post==='number'?`Фінальний тест: <b>${st.post}/12</b>${typeof st.pre==='number'?` (на старті було ${st.pre}/12)`:''}.`:'Фінальний тест: ті самі 12 питань, що й на старті. Подивись, як ти виріс!'}</p><button class="mybtn" id="post1">${typeof st.post==='number'?'Пройти ще раз':'Фінальний тест'}</button></div>`:''}
     <div class="sec"><h3>Картки дня</h3><div class="hint"><span class="hd2">${owl('scarf')}</span><p>Натисни на картку, щоб перевернути. А я скажу фразу вголос!</p></div><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
      ${canSay?`<div class="sayrow">${d[2].map(p=>`<button class="say2" data-t="${esc(p[0])}">▶ ${esc(p[0])}</button>`).join('')}</div>`:''}</div>
     <div class="sec"><h3>Приклади вживання</h3>${d[2].map(p=>`<div class="exr">${canSay?`<button class="say" data-t="${esc(p[3])}" aria-label="Послухати">▶</button>`:'<span></span>'}<div><p class="exen">${esc(p[3])}</p><p class="exua">${esc(p[4])}</p></div></div>`).join('')}</div>
@@ -662,10 +778,12 @@ function open(n){
     ${boss?`<div class="sec bossb"><h3>${n===25?'Фінальний іспит':'Бос-тест тижня'}</h3><p style="margin:0 0 10px">${n===25?'15 питань з усіх 75 фраз календаря.':'10 питань з усіх фраз, які ви вже пройшли.'}</p><button class="opt" id="bossgo" style="text-align:center;font-weight:600">Почати ${n===25?'іспит':'бос-тест'}</button></div>`:''}
     <div class="sec"><h3>Тест дня</h3><div class="qbar"><div class="qfill" id="qf"></div></div><div id="qz"></div><div class="buddy" id="buddy"><span class="bub" id="bbub">Ти зможеш!</span><div class="bd">${owl(COS[n-1])}</div></div></div>
     <div class="sec chal"><span class="cdeer">${owl('letter')}</span><h3>Челендж дня</h3><p>${esc(d[3])}</p><p class="hand" style="margin-top:8px;font-size:20px">надішліть відповідь у Direct @mindart.school</p></div>
-    ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Movie Night Advent</p><p>пройдено за 25 вечорів</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
-    <p class="cta">Хочете говорити впевнено й без «12 часів»? Курс Mind.Art пояснює граматику просто: напишіть «КІНО» в Direct.</p>
+    ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Movie Night Advent</p><p>пройдено за 25 вечорів${typeof st.pre==='number'&&typeof st.post==='number'?` · тест: ${st.pre}/12 → ${st.post}/12`:''}</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
+    <div class="ctab"><span class="hd2">${owl(n===25?'party':'gift')}</span><div><p class="ctat">${n===25?'Ти пройшов усі 25 днів! Що далі?':'Сподобалося вчитися з Арті?'}</p><p class="ctad">Почни уроки англійської в школі Mind.Art: заняття з викладачем, багато розмовної практики і граматика простими словами. Заговори впевнено вже цієї зими.</p><a class="mybtn ctabtn" href="https://www.instagram.com/mindart.school/" target="_blank" rel="noopener">Записатися на уроки в Direct</a><p class="ctasm">Напиши нам «КІНО» в Direct @mindart.school, і ми підберемо тобі формат і час.</p></div></div>
    </div>`;
   ov.hidden=false;document.getElementById('x').focus();
+  const p1=document.getElementById('pre1');if(p1)p1.onclick=()=>runTest('pre',()=>{close();open(1)});
+  const p2=document.getElementById('post1');if(p2)p2.onclick=()=>runTest('post');
   card.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.t));
   card.querySelectorAll('.say2').forEach(b=>b.onclick=()=>say(b.dataset.t));
   card.querySelectorAll('.fl').forEach(b=>b.onclick=()=>{b.classList.toggle('flip');if(canSay&&b.classList.contains('flip'))say(d[2][+b.dataset.i][0])});
@@ -723,9 +841,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()}
 let tt=0;function toast(m){const t=document.getElementById('toast');document.getElementById('ttxt').textContent=m;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 function party(m){const p=document.getElementById('party');document.getElementById('ptxt').textContent=m;const cols=['#f2b630','#d6453d','#1f3fbf','#1f9d6b','#fff'];let h='';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`;document.getElementById('cf').innerHTML=h;p.hidden=false;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');setTimeout(()=>p.hidden=true,2800)}
 grid.onclick=e=>{const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n);else toast(!st.done[n-1]?'Ей, спершу пройди День '+(n-1)+'!':'Молодець! День '+n+' відкриється завтра.')};
-document.getElementById('mycards').onclick=()=>myCards('all');
+document.getElementById('mycards').onclick=()=>cabinet();
 document.getElementById('teacher').onchange=e=>{st.teacher=e.target.checked;sv('mna',st);render()};
 render();
+try{if(!st.welcomed&&!isT())setTimeout(welcome,600)}catch(e){}
 }
 </script>
 </body></html>
