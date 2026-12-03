@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="Movie Night Advent · Mind.Art">
-<meta property="og:description" content="25 вечорів англійської з новорічним кіно від школи Mind.Art">
+<meta property="og:title" content="Christmas with Arty · Mind.Art">
+<meta property="og:description" content="25 днів англійської до Різдва від школи Mind.Art">
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>Movie Night Advent</title>
+<title>Christmas with Arty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -143,7 +143,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(32px,6vw,5
 .ch h2{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,4vw,30px);line-height:1.1;letter-spacing:-.02em;margin:.15em 0 .3em}
 .ch p{margin:0;opacity:.95}
 .poster{position:relative;height:220px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px}
-.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster>svg{position:absolute;inset:0;width:100%;height:100%}
 .poster>*:not(svg){position:relative}
 .poster .pt{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .poster .pb{font-size:13px;opacity:.9;margin:6px 0 0}
@@ -238,7 +238,9 @@ h1{font-family:Fraunces,Georgia,serif!important;font-weight:700!important;letter
 .sec h3{font-weight:700;font-size:18px!important;letter-spacing:-.01em}
 .gt{font-weight:700!important;font-size:19px!important}
 .qb{font-weight:600!important;font-size:clamp(19px,4vw,24px)!important}
-.grid{gap:16px!important}
+.grid{gap:14px!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media(max-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}}
 .tk{border-radius:20px!important;padding:16px 16px 14px!important;min-height:138px!important;box-shadow:0 1px 2px rgba(20,26,58,.06),0 8px 24px -12px rgba(20,26,58,.18)!important;border:1px solid var(--line)!important;transition:transform .2s ease,box-shadow .2s ease!important}
 .tk::before,.tk::after{top:58%!important;width:18px!important;height:18px!important}
 .tk:hover:not(.lock){transform:translateY(-4px)!important;box-shadow:0 2px 4px rgba(20,26,58,.08),0 18px 36px -14px rgba(31,63,191,.45)!important}
@@ -329,6 +331,9 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
 .ctabtn{display:inline-flex;align-items:center;text-decoration:none;background:#fbf1df!important;color:#7a1424!important;box-shadow:none!important}
 .ctasm{margin:10px 0 0;font-size:13px;color:#e6d6bd}
 @media(max-width:480px){.ctab{flex-direction:column}.ctab .hd2{width:60px}}
+.tk.lock .film{font-size:12px!important;white-space:nowrap}
+.film-tip{margin:12px 0 0;font-size:14px;color:#e9dcc3}
+.film-tip a{color:#f1d79b}
 .ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
 .ctile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:2px}
 .ctile b{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;color:var(--blue)}
@@ -352,9 +357,9 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
   <svg class="ribbons" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="tt" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="24" height="24" fill="#1f3a2b"/><rect width="24" height="7" fill="#7a1424" opacity=".8"/><rect y="12" width="24" height="2" fill="#c9a45c" opacity=".7"/><rect width="7" height="24" fill="#2c4f7a" opacity=".5"/><rect x="15" width="1.5" height="24" fill="#c9a45c" opacity=".5"/></pattern></defs><path d="M-40 70 C200 20 360 160 560 110 S900 10 1240 90" stroke="url(#tt)" stroke-width="22" fill="none" opacity=".9"/><path d="M820 -20 C760 120 980 180 900 360" stroke="url(#tt)" stroke-width="18" fill="none" opacity=".85"/><path d="M-20 300 C220 250 420 330 640 280" stroke="#2b0910" stroke-width="2.5" fill="none" opacity=".6"/></svg>
   <svg class="garland" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 46 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" fill="none" stroke="#2b0910" stroke-width="2"/></svg><div class="bulbrow" id="bulbs" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="hand">25 вечорів англійської з новорічним кіно</p>
-    <h1><span class="scr">Movie Night</span><span class="caps">Advent</span></h1>
-    <p class="lead">Допоможи оленю Арті знайти 25 зниклих кінострічок до різдвяної прем'єри. Щодня одна стрічка: історія, живі фрази з новорічних фільмів, граматика, діалог і тест. Стартовий тест на першому кроці, фінальний — на 25-му, щоб ти побачив свій прогрес. Рівень A2–B1.</p>
+    <p class="hand">25 днів англійської до Різдва · рівень A2–B1</p>
+    <h1><span class="scr">Christmas</span><span class="caps">with Arty</span></h1>
+    <p class="lead">Зустрінь своє перше британське Різдво разом з оленем Арті. Щодня нова святкова сцена: перший сніг, ялинка, різдвяний ринок, подарунки, гості й святкова вечеря. До кожної — живі фрази, граматика, діалог і тест. Стартовий тест на початку й фінальний на 25-й день покажуть твій прогрес. Рівень A2–B1.</p>
   </div>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="hero-owl" id="heroOwl" aria-hidden="true"></div>
@@ -372,7 +377,7 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
       <div class="prog">
         <div class="track"><div class="fill" id="fill" style="width:0"></div></div>
       </div>
-      <div class="stat"><span><b id="done">0</b>/ 25 переглянуто</span><span><b id="streak">0</b>днів поспіль</span></div>
+      <div class="stat"><span><b id="done">0</b>/ 25 пройдено</span><span><b id="streak">0</b>днів поспіль</span></div>
       <button class="mybtn" id="mycards">Мій кабінет</button>
       <label class="tp" id="tpl" hidden><input type="checkbox" id="teacher"> Teacher preview: відкрити всі дні</label>
     </div>
@@ -385,124 +390,174 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
 
 <div class="peek" id="peek" aria-hidden="true"><span class="bub" id="pbub"></span><div class="pk"></div></div>
 <div class="toast" id="toast" hidden><div class="td"></div><p id="ttxt"></p></div>
-<div class="party" id="party" hidden aria-hidden="true"><div class="cf" id="cf"></div><div class="pd"></div><p class="pt2" id="ptxt">Квиток зараховано!</p></div>
+<div class="party" id="party" hidden aria-hidden="true"><div class="cf" id="cf"></div><div class="pd"></div><p class="pt2" id="ptxt">День пройдено!</p></div>
 <div class="ov" id="ov" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 
 <script>
 {
 const D=[
-["Home Alone","Кевін прокидається, а вдома нікого. Як сказати, що ви самі й усе під контролем?",[["I'm on my own","я сам / сама"],["Don't panic","без паніки"],["Make yourself at home","почувайся як удома"]],"Запишіть голосове на 20 секунд: що ви зробили б, якби залишилися вдома самі на Різдво? Почніть з «If I were home alone, I would…»"],
-["Love Actually","Герої наважуються сказати, що відчувають. Фрази для щирої розмови.",[["To be honest","чесно кажучи"],["I have a crush on you","ти мені подобаєшся"],["It means a lot to me","це багато для мене значить"]],"Напишіть комусь англійською одне речення з «It means a lot to me»."],
-["The Holiday","Дві жінки міняються будинками на свята. Лексика подорожі та житла.",[["I could use a break","мені не завадить відпочити"],["to swap houses","помінятися будинками"],["Make yourself comfortable","влаштовуйтеся зручніше"]],"Опишіть свій дім трьома реченнями так, ніби пропонуєте ним помінятися."],
-["Elf","Бадді вперше в Нью-Йорку. Як питати дорогу й не загубитися.",[["I'm new here","я тут новенький"],["I'm looking for…","я шукаю…"],["Could you show me the way?","підкажете дорогу?"]],"Уявіть, що ви в Лондоні. Спитайте вголос дорогу до різдвяного ринку."],
-["How the Grinch Stole Christmas","Грінч ненавидить свята. Як говорити про поганий настрій.",[["I'm not in the mood","я не в настрої"],["Cheer up!","не сумуй!"],["Leave me alone","дай мені спокій"]],"Що вас дратує у святах? Три речення з «I can't stand…»"],
-["Home Alone 2","Кевін заселяється в шикарний готель. Фрази для ресепшену.",[["I'd like to check in","я хочу заселитися"],["I have a reservation","у мене є бронювання"],["Could I have a late checkout?","можна виселитися пізніше?"]],"Розіграйте з другом діалог на ресепшені. Хто кращий адміністратор?"],
-["Klaus","Листоноша і листи дітей. Як починати й закінчувати листи англійською.",[["Looking forward to hearing from you","чекаю на відповідь"],["Best wishes","з найкращими побажаннями"],["I'm writing to…","пишу вам, щоб…"]],"Напишіть короткий лист Санті англійською: 3 бажання і «Best wishes» в кінці."],
-["The Polar Express","Чарівний потяг на Північний полюс. Англійська вокзалів і поїздів.",[["All aboard!","усі на борт!"],["Tickets, please","ваші квитки, будь ласка"],["Is this seat taken?","це місце зайняте?"]],"Скажіть уголос, куди б ви поїхали чарівним потягом і чому."],
-["Arthur Christmas","Треба вчасно доставити один подарунок. Фрази про терміни.",[["It's on its way","уже в дорозі"],["Just in time","якраз вчасно"],["We're running out of time","у нас закінчується час"]],"Згадайте, коли ви встигли щось «just in time». Розкажіть у 3 реченнях."],
-["Love Actually","Сцени зустрічей в аеропорту. Як вітати близьких.",[["I missed you","я сумував / сумувала"],["How was your flight?","як долетів / долетіла?"],["Welcome home","з поверненням додому"]],"Надішліть комусь «I missed you» англійською і подивіться на реакцію."],
-["The Holiday","Несподіване знайомство і запрошення. Як покликати на зустріч.",[["Are you free tonight?","ти вільний / вільна ввечері?"],["Would you like to grab a coffee?","може, вип'ємо кави?"],["It's a date","домовилися"]],"Придумайте три різні способи запросити когось на каву англійською."],
-["Elf","Бадді у великому магазині. Шопінг англійською.",[["I'm just looking","я просто дивлюся"],["How much is it?","скільки це коштує?"],["Can I pay by card?","можна оплатити карткою?"]],"Купуючи щось сьогодні, проговоріть подумки весь діалог англійською."],
-["Last Christmas","Зустріч старих друзів. Як підтримати розмову.",[["Long time no see","давно не бачилися"],["to catch up","наздогнати новини"],["What have you been up to?","чим займався / займалася?"]],"Напишіть старому другу «Long time no see! What have you been up to?»"],
-["Home Alone","Кевін сам готує вечерю. Лексика їжі за столом.",[["I'm starving","я страшенно голодний"],["Help yourself","пригощайтеся"],["Can I have some more?","можна ще трохи?"]],"Опишіть свою ідеальну святкову вечерю: 5 страв англійською."],
-["The Santa Clause","Звичайний чоловік раптом стає Сантою. Як реагувати на несподіване.",[["I'll give it a try","спробую"],["Fair enough","справедливо, гаразд"],["It's not my job","це не моя робота"]],"Яку нову справу ви спробуєте наступного року? «Next year I'll give … a try»."],
-["Bridget Jones's Diary","Святкова вечірка в батьків і незручні знайомства. Small talk.",[["Nice to meet you","приємно познайомитися"],["What do you do?","ким ви працюєте?"],["How do you know the host?","звідки ви знаєте господаря?"]],"Підготуйте 3 питання для small talk на корпоративі й вимовте їх уголос."],
-["Love Actually","Прем'єр-міністр на новій посаді. Робоча англійська.",[["Let's get started","почнімо"],["Any questions?","є питання?"],["I'm in charge of…","я відповідаю за…"]],"Розкажіть 3 реченнями, за що ви відповідаєте на роботі чи вдома."],
-["It's a Wonderful Life","Герой бачить, скільки добра зробив. Фрази вдячності.",[["I owe you one","я твій боржник"],["Thank you for everything","дякую за все"],["I couldn't have done it without you","без тебе я б не впорався"]],"Подякуйте англійською людині, яка допомогла вам цього року."],
-["Jingle All the Way","Батько шукає розпродану іграшку. Магазинна англійська.",[["It's sold out","усе розпродано"],["Do you have it in stock?","це є в наявності?"],["I'll take it","я беру"]],"Який подарунок ви шукали найдовше? Розкажіть цю історію англійською."],
-["Four Christmases","Пара їздить по всіх родичах. Сім'я англійською.",[["in-laws","родичі чоловіка / дружини"],["Family comes first","сім'я понад усе"],["We're spending Christmas with…","ми святкуємо Різдво з…"]],"З ким ви святкуєте цього року? Відповідайте: «We're spending Christmas with…»"],
-["The Family Stone","Знайомство з родиною партнера. Як справити враження.",[["I've heard a lot about you","я багато про вас чув"],["to make a good impression","справити гарне враження"],["That was awkward","це було незручно"]],"Згадайте найнезручніший момент свят і опишіть його з «That was awkward»."],
-["A Christmas Carol","Скрудж бачить минуле, теперішнє і майбутнє. Говоримо про зміни.",[["I used to…","раніше я…"],["It's never too late","ніколи не пізно"],["I wish I had…","шкода, що я не…"]],"Три речення: що ви «used to» робити і що змінилося."],
-["Noelle","Сестра Санти рятує свято в останню мить. Фрази для поспіху.",[["I'm running late","я запізнююся"],["last-minute","в останню хвилину"],["Don't worry, we've got this","не хвилюйся, ми впораємося"]],"Що ви завжди робите в останню хвилину? «I always … at the last minute»."],
-["The Holiday","Святковий вечір із друзями. Тости і побажання.",[["Cheers!","будьмо!"],["Here's to…","за… (тост)"],["Happy New Year!","з Новим роком!"]],"Скажіть тост англійською на 15 секунд, почніть з «Here's to…»"],
-["Home Alone","Фінал: родина вдома, всі разом. Святкові фрази на завтра.",[["Merry Christmas!","з Різдвом!"],["This is for you","це тобі"],["Best Christmas ever","найкраще Різдво"]],"Запишіть фінальне голосове: як змінилася ваша англійська за 25 днів?"]
+["The First Snow", "Перший сніг у Лондоні: говоримо про погоду і зиму.", [["It's snowing!", "іде сніг!"], ["It's freezing", "дуже холодно"], ["wrap up warm", "тепло вдягнутися"]], "Опиши погоду за вікном трьома реченнями: It's… / It's getting…"],
+["Decorating the Tree", "Ставимо й прикрашаємо ялинку разом.", [["put up the tree", "поставити ялинку"], ["Pass me the…", "подай мені…"], ["on top of the tree", "на верхівці ялинки"]], "Опиши свою ялинку: There is… / There are…"],
+["A Letter to Santa", "Пишемо лист Санті та свої бажання.", [["Dear Santa", "дорогий Санто"], ["I'd like…", "я хотів би…"], ["I've been good this year", "я був чемним цього року"]], "Напиши лист Санті: три бажання з I'd like…"],
+["The Christmas Market", "Гуляємо різдвяним ринком і купуємо смаколики.", [["How much is it?", "скільки це коштує?"], ["a cup of hot chocolate", "горнятко гарячого шоколаду"], ["Can I pay by card?", "можна оплатити карткою?"]], "Розіграй покупку на ринку: попроси дві речі й дізнайся ціну."],
+["Baking Gingerbread", "Печемо імбирне печиво за рецептом.", [["First, mix…", "спочатку змішай…"], ["Add a pinch of…", "додай дрібку…"], ["It smells delicious!", "смачно пахне!"]], "Напиши рецепт улюбленої святкової страви з First, Then, Finally."],
+["The Christmas Lights", "Шукаємо найкрасивіші вогні міста.", [["Excuse me, where is…?", "перепрошую, де…?"], ["Go straight on", "йдіть прямо"], ["turn left", "поверніть ліворуч"]], "Поясни англійською дорогу від твого дому до найближчого магазину."],
+["A Cosy Night In", "Затишний вечір удома й плани на свята.", [["I'm staying in tonight", "я сьогодні вдома"], ["a cosy evening", "затишний вечір"], ["What are you doing for Christmas?", "що ти робиш на Різдво?"]], "Розкажи про свої плани на свята: I'm … -ing."],
+["The Gift List", "Складаємо список подарунків для близьких.", [["What does she like?", "що їй подобається?"], ["He's really into…", "він дуже захоплюється…"], ["It's the thought that counts", "головне — увага"]], "Склади список подарунків: для кого, що він чи вона любить і що ти подаруєш."],
+["Christmas Shopping", "Святковий шопінг: розміри, ціни, примірка.", [["I'm just looking", "я просто дивлюся"], ["Do you have it in a medium?", "у вас є розмір M?"], ["Can I try it on?", "можна приміряти?"]], "Опиши, що ти вдягнеш на святкову вечірку."],
+["Wrapping Presents", "Пакуємо подарунки й тримаємо секрети.", [["Where's the tape?", "де скотч?"], ["Can you help me with…?", "допоможеш мені з…?"], ["Don't peek!", "не підглядай!"]], "Опиши три подарунки: Whose is it? It's Polly's…"],
+["Christmas Cards", "Підписуємо різдвяні листівки.", [["Merry Christmas and a Happy New Year!", "щасливого Різдва та Нового року!"], ["Thinking of you", "думаю про тебе"], ["Lots of love", "з любов'ю"]], "Напиши святкову листівку другу на 3–4 речення."],
+["Ice Skating", "Вперше на ковзанці.", [["Hold my hand", "тримай мене за руку"], ["Be careful!", "обережно!"], ["I can't skate", "я не вмію кататися"]], "Що ти вмієш і не вмієш робити взимку? Три речення з can / can't."],
+["At the Post Office", "Надсилаємо посилку додому.", [["I'd like to send this to…", "я хочу надіслати це до…"], ["How long does it take?", "скільки часу це займе?"], ["first class", "першим класом"]], "Ти надсилаєш посилку додому. Що в ній і для кого?"],
+["Hot Chocolate with Friends", "Гарячий шоколад і зустріч зі старими друзями.", [["Long time no see!", "давно не бачилися!"], ["What have you been up to?", "чим ти займався?"], ["Let's catch up", "наздоженімо новини"]], "Напиши другу, що ти встиг зробити цього місяця: I've…"],
+["The Office Party", "Корпоратив і знайомства.", [["Nice to meet you", "приємно познайомитися"], ["What do you do?", "ким ви працюєте?"], ["Are you enjoying the party?", "вам подобається вечірка?"]], "Підготуй три питання для знайомства на вечірці й вимов їх уголос."],
+["Secret Santa", "Таємний Санта на роботі.", [["Who did you get?", "кого тобі випало?"], ["It's a secret", "це секрет"], ["the price limit", "ліміт ціни"]], "Що ти подарував би колезі за 10 фунтів і чому? Почни з I'd give…"],
+["Carol Singers", "Колядники під дверима.", [["Can you hear…?", "ти чуєш…?"], ["Come in and warm up", "заходьте й погрійтеся"], ["That was lovely!", "це було чудово!"]], "Запроси когось у гості й запропонуй щось смачне: Would you like…?"],
+["Meeting the Family", "Знайомимося з родиною друзів.", [["This is my…", "це мій / моя…"], ["I've heard a lot about you", "я багато про вас чув"], ["Make yourself at home", "почувайтеся як удома"]], "Опиши свою родину чотирма реченнями."],
+["Guests Are Coming", "Готуємося до приходу гостей.", [["Can you lay the table?", "можеш накрити на стіл?"], ["I'll do the washing-up", "я помию посуд"], ["We're running out of time", "у нас закінчується час"]], "Що ти зробиш, щоб допомогти вдома перед святом? Три речення з I'll…"],
+["The Grumpy Neighbour", "Сусід, який не любить свята.", [["I'm not in the mood", "я не в настрої"], ["Cheer up!", "не сумуй!"], ["Merry Christmas anyway!", "і все одно з Різдвом!"]], "Що тебе дратує у святах, а що радує? Використай because."],
+["Pantomime Night", "Британська різдвяна пантоміма.", [["It's behind you!", "він позаду тебе!"], ["It was brilliant", "це було чудово"], ["I laughed so much", "я так сміявся"]], "Розкажи про найсмішніше шоу чи фільм, який бачив: It was… I laughed…"],
+["The Last-Minute Rush", "Поспіх в останню хвилину.", [["I'm running late", "я запізнююся"], ["last-minute shopping", "покупки в останню хвилину"], ["The shops close at…", "магазини зачиняються о…"]], "Що ти завжди робиш в останню хвилину? Використай at / on / in."],
+["Christmas Eve", "Святвечір і британські традиції.", [["hang up a stocking", "повісити панчоху для подарунків"], ["leave a mince pie for Santa", "залишити Санті пиріжок"], ["It's tradition", "це традиція"]], "Розкажи про традицію Святвечора у твоїй родині (Present Simple)."],
+["Christmas Morning", "Різдвяний ранок і подарунки.", [["Merry Christmas!", "з Різдвом!"], ["This is for you", "це тобі"], ["You shouldn't have!", "не треба було!"]], "Подякуй англійською за найкращий подарунок, який ти колись отримав."],
+["Christmas Dinner", "Різдвяна вечеря, тост і обіцянки на рік.", [["Help yourself", "пригощайтеся"], ["Cheers! Here's to…", "будьмо! за…"], ["my New Year's resolution", "моя новорічна обіцянка"]], "Запиши голосове на хвилину: три обіцянки на новий рік з I'm going to…"]
 ];
-const EM="🧍 😮‍💨 🛋️ 🙋 💘 💝 🏖️ 🔄 🛏️ 🆕 🔍 🗺️ 😒 😊 🚪 🛎️ 📋 ⏰ ✉️ 💌 ✍️ 🚂 🎫 💺 🚚 ⏱️ ⌛ 🤗 ✈️ 🏡 🌙 ☕ 📅 👀 💷 💳 👋 💬 🤔 🍗 🍽️ 🥧 💪 🤝 🙅 😊 💼 🎉 🚀 ❓ 👔 🙏 💐 🫶 🚫 📦 🛍️ 👨‍👩‍👧 ❤️ 🎄 👂 ✨ 😬 🕰️ 🌅 🌠 🏃 ⏳ 👊 🥂 🍾 🎆 🎅 🎁 🌟".split(' ');
+const EM="❄️ 🥶 🧣 🎄 🤲 ⭐ 🎅 🎁 😇 💷 ☕ 💳 🥣 🧂 🍪 🙋 ⬆️ ⬅️ 🛋️ 🕯️ 📅 🤔 🎧 💝 👀 👕 🪞 📦 🤝 🙈 💌 💭 ❤️ 🤝 ⚠️ ⛸️ ✉️ ⏳ 🚀 👋 💬 ☕ 🙂 💼 🎉 🎲 🤫 💰 👂 🏠 👏 👨‍👩‍👧 🗣️ 🏡 🍽️ 🧽 ⏰ 😒 😊 🎄 🎭 🌟 😂 🏃 🛍️ 🕕 🧦 🥧 🎀 🎄 🎁 🙊 🍗 🥂 📝".split(' ');
 const EX=[
-["My family left, so I'm on my own this weekend.","Моя родина поїхала, тож на вихідних я сам."],["Don't panic, we still have time to buy presents.","Без паніки, ми ще встигнемо купити подарунки."],["Come in and make yourself at home!","Заходь і почувайся як удома!"],
-["To be honest, I don't like Christmas songs.","Чесно кажучи, я не люблю різдвяні пісні."],["I have a crush on you, and I wanted you to know.","Ти мені подобаєшся, і я хотів, щоб ти знала."],["Thank you for the gift, it means a lot to me.","Дякую за подарунок, це багато для мене значить."],
-["I've worked all year, I could use a break.","Я працював цілий рік, мені не завадить відпочити."],["We decided to swap houses for the holidays.","Ми вирішили помінятися будинками на свята."],["Make yourself comfortable, I'll make some tea.","Влаштовуйтеся зручніше, я зроблю чаю."],
-["Sorry, I'm new here. Where is the office?","Вибачте, я тут новенький. Де офіс?"],["I'm looking for a Christmas market.","Я шукаю різдвяний ринок."],["Could you show me the way to the station?","Підкажете дорогу до вокзалу?"],
-["I'm not in the mood for a party tonight.","Я не в настрої для вечірки сьогодні."],["Cheer up! It's almost Christmas.","Не сумуй! Скоро Різдво."],["Leave me alone, I'm watching a film.","Дай мені спокій, я дивлюся фільм."],
-["Good evening, I'd like to check in, please.","Добрий вечір, я хочу заселитися."],["I have a reservation under the name Smith.","У мене бронювання на ім'я Сміт."],["Could I have a late checkout tomorrow?","Можна завтра виселитися пізніше?"],
-["Looking forward to hearing from you soon.","Чекаю на вашу відповідь найближчим часом."],["Best wishes, Anna","З найкращими побажаннями, Анна"],["I'm writing to ask about your English course.","Пишу вам, щоб запитати про ваш курс англійської."],
-["All aboard! The train leaves in two minutes.","Усі на борт! Потяг вирушає за дві хвилини."],["Good evening. Tickets, please.","Добрий вечір. Ваші квитки, будь ласка."],["Excuse me, is this seat taken?","Перепрошую, це місце зайняте?"],
-["Don't worry, it's on its way.","Не хвилюйся, воно вже в дорозі."],["We arrived just in time for dinner.","Ми приїхали якраз вчасно на вечерю."],["Hurry up, we're running out of time!","Швидше, у нас закінчується час!"],
-["I missed you so much this year!","Я так сумувала за тобою цього року!"],["Welcome back! How was your flight?","З поверненням! Як долетів?"],["Welcome home! Dinner is ready.","З поверненням додому! Вечеря готова."],
-["Are you free tonight? Let's go ice skating.","Ти вільна ввечері? Ходімо на ковзанку."],["Would you like to grab a coffee after work?","Може, вип'ємо кави після роботи?"],["Saturday at seven? It's a date!","У суботу о сьомій? Домовилися!"],
-["No, thank you, I'm just looking.","Ні, дякую, я просто дивлюся."],["I love this scarf. How much is it?","Мені дуже подобається цей шарф. Скільки він коштує?"],["Can I pay by card or only cash?","Можна оплатити карткою чи тільки готівкою?"],
-["Long time no see! You look great.","Давно не бачилися! Чудово виглядаєш."],["Let's meet for lunch to catch up.","Зустріньмося на обід, щоб наздогнати новини."],["So, what have you been up to?","Ну, чим займався весь цей час?"],
-["When is dinner? I'm starving!","Коли вечеря? Я страшенно голодний!"],["There's pie on the table, help yourself.","На столі пиріг, пригощайтеся."],["This soup is delicious. Can I have some more?","Цей суп дуже смачний. Можна ще трохи?"],
-["I've never skied, but I'll give it a try.","Я ніколи не катався на лижах, але спробую."],["You cooked, so I'll wash up. Fair enough.","Ти готувала, тож я помию посуд. Справедливо."],["Sorry, it's not my job to fix the printer.","Вибачте, лагодити принтер — не моя робота."],
-["Hi, I'm Olena. Nice to meet you.","Привіт, я Олена. Приємно познайомитися."],["So, what do you do?","А ким ви працюєте?"],["How do you know the host? From work?","Звідки ви знаєте господаря? З роботи?"],
-["Everyone is here, so let's get started.","Усі на місці, тож почнімо."],["That's all for today. Any questions?","На сьогодні все. Є питання?"],["I'm in charge of the Christmas party this year.","Цього року я відповідаю за новорічну вечірку."],
-["Thanks for the lift, I owe you one.","Дякую, що підвіз, я твій боржник."],["Thank you for everything you did this year.","Дякую за все, що ти зробив цього року."],["I passed the exam! I couldn't have done it without you.","Я склав іспит! Без тебе я б не впорався."],
-["Sorry, it's sold out until January.","Вибачте, все розпродано до січня."],["Do you have it in stock in a bigger size?","Це є в наявності більшого розміру?"],["It's perfect. I'll take it!","Ідеально. Я беру!"],
-["We're visiting my in-laws on Boxing Day.","На другий день Різдва ми їдемо до родичів дружини."],["I can't work late on Friday. Family comes first.","Я не можу затримуватися в п'ятницю. Сім'я понад усе."],["We're spending Christmas with my grandparents.","Ми святкуємо Різдво з бабусею і дідусем."],
-["Hello! I've heard a lot about you.","Вітаю! Я багато про вас чула."],["I want to make a good impression on her parents.","Я хочу справити гарне враження на її батьків."],["I called him by the wrong name. That was awkward!","Я назвала його чужим ім'ям. Це було незручно!"],
-["I used to hate winter, but now I love it.","Раніше я ненавиділа зиму, а тепер люблю."],["It's never too late to learn English.","Ніколи не пізно вивчати англійську."],["I wish I had more free time.","Шкода, що в мене немає більше вільного часу."],
-["Sorry, I'm running late. See you at eight.","Вибач, я запізнююся. Побачимося о восьмій."],["I always do my last-minute shopping on the 24th.","Я завжди купую подарунки в останню хвилину, 24-го."],["The guests are coming! Don't worry, we've got this.","Гості вже йдуть! Не хвилюйся, ми впораємося."],
-["Cheers! To a great year!","Будьмо! За чудовий рік!"],["Here's to friends and family!","За друзів і родину!"],["Happy New Year! Make a wish!","З Новим роком! Загадуй бажання!"],
-["Merry Christmas to you and your family!","З Різдвом тебе і твою родину!"],["Close your eyes. This is for you.","Заплющ очі. Це тобі."],["Thank you all, this is the best Christmas ever!","Дякую всім, це найкраще Різдво!"]
+["Look outside, it's snowing!", "Подивись у вікно, іде сніг!"],
+["It's freezing today, minus five!", "Сьогодні дуже холодно, мінус п'ять!"],
+["Wrap up warm, it's cold outside.", "Вдягнися тепло, надворі холодно."],
+["Let's put up the tree tonight!", "Поставмо ялинку сьогодні ввечері!"],
+["Pass me the lights, please.", "Подай мені гірлянду, будь ласка."],
+["The star goes on top of the tree.", "Зірка — на верхівку ялинки."],
+["Dear Santa, how are you?", "Дорогий Санто, як справи?"],
+["I'd like a new bike, please.", "Я хотів би новий велосипед, будь ласка."],
+["I've been good this year, I promise!", "Я був чемним цього року, обіцяю!"],
+["This candle is lovely. How much is it?", "Ця свічка чудова. Скільки вона коштує?"],
+["Can I have a cup of hot chocolate, please?", "Можна мені горнятко гарячого шоколаду?"],
+["Can I pay by card, or only cash?", "Можна оплатити карткою чи тільки готівкою?"],
+["First, mix the flour and the sugar.", "Спочатку змішай борошно й цукор."],
+["Add a pinch of cinnamon.", "Додай дрібку кориці."],
+["Mmm, it smells delicious!", "Ммм, як смачно пахне!"],
+["Excuse me, where is Oxford Street?", "Перепрошую, де Оксфорд-стріт?"],
+["Go straight on for two minutes.", "Йдіть прямо дві хвилини."],
+["Turn left at the bank.", "Поверніть ліворуч біля банку."],
+["It's cold and dark, so I'm staying in tonight.", "Холодно й темно, тож я сьогодні вдома."],
+["Candles, tea and a blanket: a cosy evening!", "Свічки, чай і плед — затишний вечір!"],
+["So, what are you doing for Christmas?", "То що ти робиш на Різдво?"],
+["I need a gift for Polly. What does she like?", "Мені потрібен подарунок для Поллі. Що їй подобається?"],
+["He's really into football, so I'm buying a scarf.", "Він дуже захоплюється футболом, тож я куплю шарф."],
+["It's only a small gift, but it's the thought that counts.", "Це лише маленький подарунок, але головне — увага."],
+["No, thank you, I'm just looking.", "Ні, дякую, я просто дивлюся."],
+["I like this jumper. Do you have it in a medium?", "Мені подобається цей светр. У вас є розмір M?"],
+["Can I try it on, please?", "Можна приміряти, будь ласка?"],
+["I can't find it. Where's the tape?", "Не можу знайти. Де скотч?"],
+["Can you help me with this big box?", "Допоможеш мені з цією великою коробкою?"],
+["This one's yours. Don't peek!", "Ця для тебе. Не підглядай!"],
+["Merry Christmas and a Happy New Year, Grandma!", "Щасливого Різдва та Нового року, бабусю!"],
+["Thinking of you this Christmas.", "Думаю про тебе цього Різдва."],
+["Lots of love, Arty", "З любов'ю, Арті"],
+["Hold my hand, it's slippery!", "Тримай мене за руку, слизько!"],
+["Be careful! The ice is wet.", "Обережно! Лід мокрий."],
+["Sorry, I can't skate very well.", "Вибач, я не дуже вмію кататися."],
+["I'd like to send this to Ukraine, please.", "Я хочу надіслати це в Україну, будь ласка."],
+["How long does it take to arrive?", "Скільки часу йде посилка?"],
+["Send it first class, it's faster.", "Надішли першим класом, так швидше."],
+["Polly! Long time no see!", "Поллі! Давно не бачилися!"],
+["So, what have you been up to?", "Ну, чим ти займався?"],
+["Let's catch up over hot chocolate.", "Наздоженімо новини за гарячим шоколадом."],
+["Hi, I'm Arty. Nice to meet you.", "Привіт, я Арті. Приємно познайомитися."],
+["So, what do you do?", "А ким ви працюєте?"],
+["Are you enjoying the party?", "Вам подобається вечірка?"],
+["So, who did you get for Secret Santa?", "То кого тобі випало в Таємному Санті?"],
+["I can't tell you, it's a secret!", "Не можу сказати, це секрет!"],
+["The price limit is ten pounds.", "Ліміт ціни — десять фунтів."],
+["Listen! Can you hear singing outside?", "Слухай! Ти чуєш спів надворі?"],
+["It's cold. Come in and warm up!", "Холодно. Заходьте й погрійтеся!"],
+["Thank you, that was lovely!", "Дякую, це було чудово!"],
+["Mum, Dad, this is my friend Arty.", "Мамо, тату, це мій друг Арті."],
+["Hello, Arty! I've heard a lot about you.", "Привіт, Арті! Я багато про тебе чув."],
+["Come in and make yourself at home.", "Заходь і почувайся як удома."],
+["The guests are coming at six. Can you lay the table?", "Гості прийдуть о шостій. Можеш накрити на стіл?"],
+["You cooked, so I'll do the washing-up.", "Ти готувала, тож я помию посуд."],
+["Hurry up, we're running out of time!", "Швидше, у нас закінчується час!"],
+["Sorry, I'm not in the mood for singing.", "Вибачте, я не в настрої співати."],
+["Cheer up, Mr Grouch! It's Christmas!", "Не сумуйте, містере Гроуч! Це ж Різдво!"],
+["OK, merry Christmas anyway!", "Гаразд, і все одно з Різдвом!"],
+["The children shouted: It's behind you!", "Діти кричали: він позаду тебе!"],
+["The show was funny. It was brilliant!", "Шоу було смішне. Це було чудово!"],
+["I laughed so much that I cried.", "Я так сміявся, що аж плакав."],
+["Sorry, I'm running late!", "Вибач, я запізнююся!"],
+["I always do my last-minute shopping on the 24th.", "Я завжди купую подарунки в останню хвилину, 24-го."],
+["Hurry! The shops close at six.", "Швидше! Магазини зачиняються о шостій."],
+["British children hang up a stocking by the fire.", "Британські діти вішають панчоху біля каміна."],
+["We always leave a mince pie for Santa.", "Ми завжди залишаємо Санті пиріжок."],
+["A carrot for the reindeer? It's tradition!", "Морквина для оленя? Це традиція!"],
+["Merry Christmas, everyone!", "З Різдвом усіх!"],
+["Here, this is for you.", "Ось, це тобі."],
+["A scarf? Oh, you shouldn't have!", "Шарф? Ой, не треба було!"],
+["There's more turkey, help yourself.", "Індички ще багато, пригощайтеся."],
+["Cheers! Here's to a wonderful year!", "Будьмо! За чудовий рік!"],
+["My New Year's resolution is to speak English every day.", "Моя новорічна обіцянка — говорити англійською щодня."]
 ];
 const DL=[
-[["A","Where is everyone?","Де всі?"],["B","They left for the airport. I'm on my own!","Вони поїхали в аеропорт. Я сам!"],["A","Don't panic, I'm coming over.","Без паніки, я йду до тебе."],["B","Great! Make yourself at home when you arrive.","Чудово! Почувайся як удома, коли прийдеш."]],
-[["A","To be honest, I need to tell you something.","Чесно кажучи, мені треба тобі дещо сказати."],["B","Sure, what is it?","Звісно, що саме?"],["A","I have a crush on you.","Ти мені подобаєшся."],["B","Really? That means a lot to me.","Справді? Це багато для мене значить."]],
-[["A","I'm so tired. I could use a break.","Я так втомилася. Мені не завадить відпочити."],["B","Why don't we swap houses for a week?","Може, поміняємося будинками на тиждень?"],["A","What a great idea!","Яка чудова ідея!"],["B","Come in and make yourself comfortable.","Заходь і влаштовуйся зручніше."]],
-[["A","Excuse me, I'm new here.","Перепрошую, я тут новенький."],["B","Can I help you?","Вам допомогти?"],["A","I'm looking for the Christmas market. Could you show me the way?","Я шукаю різдвяний ринок. Підкажете дорогу?"],["B","Of course. Go straight and turn left.","Звісно. Ідіть прямо й поверніть ліворуч."]],
-[["A","Let's decorate the tree!","Давай прикрасимо ялинку!"],["B","I'm not in the mood.","Я не в настрої."],["A","Cheer up! It's Christmas!","Не сумуй! Це ж Різдво!"],["B","Please, just leave me alone.","Будь ласка, просто дай мені спокій."]],
-[["A","Good evening. I'd like to check in.","Добрий вечір. Я хочу заселитися."],["B","Do you have a booking?","У вас є бронювання?"],["A","Yes, I have a reservation for two nights. Could I have a late checkout?","Так, у мене бронювання на дві ночі. Можна виселитися пізніше?"],["B","No problem. Here's your key!","Без проблем. Ось ваш ключ!"]],
-[["A","How should I start my letter?","Як мені почати лист?"],["B","Write: Dear Santa, I'm writing to ask for a gift.","Напиши: Дорогий Санто, пишу вам, щоб попросити подарунок."],["A","And how do I finish it?","А як закінчити?"],["B","Looking forward to hearing from you. Best wishes!","Чекаю на відповідь. З найкращими побажаннями!"]],
-[["A","All aboard!","Усі на борт!"],["B","Excuse me, is this seat taken?","Перепрошую, це місце зайняте?"],["A","No, it's free. Tickets, please.","Ні, вільне. Ваші квитки, будь ласка."],["B","Here you are.","Ось, тримайте."]],
-[["A","Where is my present?","Де мій подарунок?"],["B","Don't worry, it's on its way.","Не хвилюйся, він уже в дорозі."],["A","But we're running out of time!","Але в нас закінчується час!"],["B","Look, it's here, just in time!","Дивись, він тут, якраз вчасно!"]],
-[["A","Mum! I missed you!","Мамо! Я сумувала!"],["B","Welcome home, sweetheart!","З поверненням додому, сонечко!"],["A","It's so good to be back.","Так добре повернутися."],["B","How was your flight?","Як долетіла?"]],
-[["A","Are you free tonight?","Ти вільна ввечері?"],["B","Yes, why?","Так, а що?"],["A","Would you like to grab a coffee?","Може, вип'ємо кави?"],["B","Sure! It's a date.","Звісно! Домовилися."]],
-[["A","Can I help you?","Чим можу допомогти?"],["B","Thanks, I'm just looking. Actually, how much is it?","Дякую, я просто дивлюся. Хоча, скільки це коштує?"],["A","It's twenty pounds.","Двадцять фунтів."],["B","Great. Can I pay by card?","Чудово. Можна оплатити карткою?"]],
-[["A","Hey! Long time no see!","Привіт! Давно не бачилися!"],["B","I know! What have you been up to?","Знаю! Чим займалася?"],["A","Work, work, work. Let's meet to catch up.","Робота, робота, робота. Зустріньмося, наздоженемо новини."],["B","Good idea. How about Friday?","Гарна ідея. Як щодо п'ятниці?"]],
-[["A","Is dinner ready? I'm starving!","Вечеря готова? Я страшенно голодний!"],["B","Yes, help yourself.","Так, пригощайся."],["A","This is delicious. Can I have some more?","Дуже смачно. Можна ще трохи?"],["B","Of course, there's plenty.","Звісно, всього багато."]],
-[["A","Can you be Santa at the school party?","Можеш бути Сантою на шкільному святі?"],["B","Me? It's not my job!","Я? Це не моя робота!"],["A","Please, the children will love it.","Будь ласка, дітям сподобається."],["B","Fair enough. I'll give it a try.","Гаразд. Спробую."]],
-[["A","Hi, I'm Mark. Nice to meet you.","Привіт, я Марк. Приємно познайомитися."],["B","Nice to meet you too. How do you know the host?","Мені теж. Звідки ти знаєш господаря?"],["A","We work together.","Ми працюємо разом."],["B","Oh, what do you do?","О, а ким ти працюєш?"]],
-[["A","Good morning, everyone. Let's get started.","Доброго ранку всім. Почнімо."],["B","What's the plan for today?","Який план на сьогодні?"],["A","I'm in charge of the Christmas project. Any questions?","Я відповідаю за новорічний проєкт. Є питання?"],["B","No questions. Let's do it!","Питань немає. До роботи!"]],
-[["A","You helped me so much this year.","Ти так мені допоміг цього року."],["B","It was nothing!","Та нема за що!"],["A","Thank you for everything. I couldn't have done it without you.","Дякую за все. Без тебе я б не впорався."],["B","Then buy me a coffee and we're even.","Тоді купи мені каву, і ми квити."]],
-[["A","Do you have this robot in stock?","У вас є цей робот у наявності?"],["B","Sorry, it's sold out.","Вибачте, усе розпродано."],["A","Oh no! What about this one?","О ні! А цей?"],["B","We have that one.","Цей є."],["A","Perfect, I'll take it!","Ідеально, я беру!"]],
-[["A","Where are you spending Christmas?","Де ви святкуєте Різдво?"],["B","We're spending Christmas with my in-laws.","Ми святкуємо Різдво з родичами чоловіка."],["A","Is it fun?","Весело?"],["B","It's busy, but family comes first.","Метушливо, але сім'я понад усе."]],
-[["A","Mum, Dad, this is Anna.","Мамо, тату, це Анна."],["B","Hello! I've heard a lot about you.","Вітаю! Я багато про вас чула."],["A","You made a good impression!","Ти справила гарне враження!"],["B","Really? I dropped the cake. That was awkward!","Справді? Я впустила торт. Це було незручно!"]],
-[["A","I used to hate New Year's resolutions.","Раніше я ненавидів новорічні обіцянки."],["B","And now?","А тепер?"],["A","Now I think it's never too late to change.","Тепер я думаю, що ніколи не пізно змінитися."],["B","I agree. I wish I had started English earlier!","Згодна. Шкода, що я не почала вчити англійську раніше!"]],
-[["A","Where are you? I'm running late!","Ти де? Я запізнююся!"],["B","Me too. I'm doing some last-minute shopping.","Я теж. Купую подарунки в останню хвилину."],["A","The guests are coming at seven!","Гості прийдуть о сьомій!"],["B","Don't worry, we've got this.","Не хвилюйся, ми впораємося."]],
-[["A","Is everyone ready? Cheers!","Усі готові? Будьмо!"],["B","Here's to a wonderful year!","За чудовий рік!"],["A","Three, two, one...","Три, два, один..."],["B","Happy New Year!","З Новим роком!"]],
-[["A","Merry Christmas! This is for you.","З Різдвом! Це тобі."],["B","Wow, thank you! Can I open it now?","Ого, дякую! Можна відкрити зараз?"],["A","Of course!","Звісно!"],["B","I love it! This is the best Christmas ever!","Мені дуже подобається! Це найкраще Різдво!"]]
+[["A", "Look! It's snowing!", "Дивись! Іде сніг!"], ["B", "Wow, my first snow in London!", "Ого, мій перший сніг у Лондоні!"], ["A", "It's freezing. Wrap up warm!", "Дуже холодно. Вдягнися тепло!"], ["B", "Don't worry, I've got my scarf.", "Не хвилюйся, у мене є шарф."]],
+[["A", "Let's put up the tree today!", "Поставмо ялинку сьогодні!"], ["B", "Great idea! Pass me the lights, please.", "Чудова ідея! Подай мені гірлянду, будь ласка."], ["A", "Here you are. And the star?", "Тримай. А зірка?"], ["B", "It goes on top of the tree, of course!", "Звісно ж, на верхівку ялинки!"]],
+[["A", "What are you writing?", "Що ти пишеш?"], ["B", "A letter. Dear Santa, I've been good this year!", "Лист. Дорогий Санто, я був чемним цього року!"], ["A", "And what would you like?", "А що б ти хотів?"], ["B", "I'd like a warm hat and lots of snow!", "Я хотів би теплу шапку й багато снігу!"]],
+[["A", "Can I have a cup of hot chocolate, please?", "Можна мені горнятко гарячого шоколаду?"], ["B", "Of course. Anything else?", "Звісно. Щось іще?"], ["A", "This gingerbread looks nice. How much is it?", "Це імбирне печиво виглядає гарно. Скільки воно коштує?"], ["B", "Two pounds. And yes, you can pay by card.", "Два фунти. І так, можна оплатити карткою."]],
+[["A", "Let's bake gingerbread! First, mix the flour and butter.", "Спечемо імбирне печиво! Спочатку змішай борошно й масло."], ["B", "Then add a pinch of ginger?", "Потім додати дрібку імбиру?"], ["A", "Yes, and some honey. Finally, bake it for ten minutes.", "Так, і трохи меду. Наостанок випікай десять хвилин."], ["B", "Mmm, it smells delicious!", "Ммм, як смачно пахне!"]],
+[["A", "Excuse me, where is Oxford Street? I want to see the lights.", "Перепрошую, де Оксфорд-стріт? Хочу подивитися на вогні."], ["B", "Go straight on and turn left at the bank.", "Йдіть прямо й поверніть ліворуч біля банку."], ["A", "Is it far?", "Це далеко?"], ["B", "No, it's only five minutes. Enjoy the lights!", "Ні, лише п'ять хвилин. Гарної прогулянки!"]],
+[["A", "What are you doing tonight?", "Що ти робиш сьогодні ввечері?"], ["B", "I'm staying in tonight. A cosy evening with a film.", "Я сьогодні вдома. Затишний вечір із фільмом."], ["A", "Sounds perfect! And what are you doing for Christmas?", "Звучить ідеально! А що ти робиш на Різдво?"], ["B", "I'm spending it with Polly's family.", "Я святкую з родиною Поллі."]],
+[["A", "I don't know what to buy for Tom. What does he like?", "Не знаю, що купити Тому. Що йому подобається?"], ["B", "He's really into music.", "Він дуже захоплюється музикою."], ["A", "Headphones? They're expensive.", "Навушники? Вони дорогі."], ["B", "Buy something small. It's the thought that counts!", "Купи щось невелике. Головне — увага!"]],
+[["A", "Can I help you?", "Вам допомогти?"], ["B", "I'm just looking, thanks. Do you have this jumper in a medium?", "Я просто дивлюся, дякую. У вас є цей светр розміру M?"], ["A", "Yes, here you are.", "Так, ось."], ["B", "Great! Can I try it on?", "Чудово! Можна приміряти?"]],
+[["A", "Can you help me with the presents?", "Допоможеш мені з подарунками?"], ["B", "Sure. Where's the tape?", "Звісно. Де скотч?"], ["A", "Next to the scissors. And this box is yours, so don't peek!", "Біля ножиць. І ця коробка твоя, тож не підглядай!"], ["B", "OK, I'm closing my eyes!", "Добре, заплющую очі!"]],
+[["A", "What are you writing in the card?", "Що ти пишеш у листівці?"], ["B", "Merry Christmas and a Happy New Year!", "Щасливого Різдва та Нового року!"], ["A", "Add 'Thinking of you'. She lives so far away.", "Додай «Думаю про тебе». Вона живе так далеко."], ["B", "Good idea. And 'Lots of love, Arty'.", "Гарна ідея. І «З любов'ю, Арті»."]],
+[["A", "Come on, let's go on the ice!", "Ходімо на лід!"], ["B", "But I can't skate!", "Але я не вмію кататися!"], ["A", "Don't worry, hold my hand.", "Не хвилюйся, тримай мене за руку."], ["B", "Whoa! Be careful! Oh, I'm skating!", "Ой! Обережно! О, я катаюся!"]],
+[["A", "Hello, I'd like to send this to Kyiv.", "Добрий день, я хочу надіслати це до Києва."], ["B", "First class or standard?", "Першим класом чи стандартно?"], ["A", "How long does it take?", "Скільки часу це займе?"], ["B", "First class takes about five days.", "Першим класом — приблизно п'ять днів."]],
+[["A", "Long time no see!", "Давно не бачилися!"], ["B", "I know! What have you been up to?", "Знаю! Чим ти займався?"], ["A", "I've started English lessons!", "Я почав уроки англійської!"], ["B", "Brilliant! Let's catch up over hot chocolate.", "Чудово! Наздоженімо новини за гарячим шоколадом."]],
+[["A", "Hi, I'm Arty. Nice to meet you.", "Привіт, я Арті. Приємно познайомитися."], ["B", "Nice to meet you too! What do you do?", "Мені теж! Ким ви працюєте?"], ["A", "I'm a student. Are you enjoying the party?", "Я студент. Вам подобається вечірка?"], ["B", "Yes, the music is great!", "Так, музика чудова!"]],
+[["A", "Who did you get for Secret Santa?", "Кого тобі випало в Таємному Санті?"], ["B", "It's a secret!", "Це секрет!"], ["A", "OK. What's the price limit?", "Добре. А який ліміт ціни?"], ["B", "Ten pounds. And that's all I'm saying!", "Десять фунтів. І більше я нічого не скажу!"]],
+[["A", "Listen! Can you hear singing?", "Слухай! Ти чуєш спів?"], ["B", "Carol singers! Let's open the door.", "Колядники! Відчинімо двері."], ["A", "That was lovely! Come in and warm up.", "Це було чудово! Заходьте й погрійтеся."], ["B", "Would you like some mince pies?", "Хочете пиріжків?"]],
+[["A", "Mum, Dad, this is my friend Arty.", "Мамо, тату, це мій друг Арті."], ["B", "Hello, Arty! I've heard a lot about you.", "Привіт, Арті! Я багато про тебе чув."], ["A", "Nice to meet you! Thank you for inviting me.", "Приємно познайомитися! Дякую за запрошення."], ["B", "Come in and make yourself at home.", "Заходь і почувайся як удома."]],
+[["A", "The guests are coming in an hour!", "Гості прийдуть за годину!"], ["B", "Don't panic. Can you lay the table?", "Без паніки. Можеш накрити на стіл?"], ["A", "Yes. But the kitchen is a mess!", "Так. Але на кухні безлад!"], ["B", "I'll do the washing-up. We're running out of time!", "Я помию посуд. У нас закінчується час!"]],
+[["A", "Merry Christmas, Mr Grouch!", "З Різдвом, містере Гроуч!"], ["B", "Bah! I'm not in the mood.", "Ет! Я не в настрої."], ["A", "Cheer up! This gingerbread is for you.", "Не сумуйте! Це імбирне печиво для вас."], ["B", "Hmm… thank you. Merry Christmas anyway.", "Хм… дякую. І все одно з Різдвом."]],
+[["A", "Did you like the pantomime?", "Тобі сподобалася пантоміма?"], ["B", "It was brilliant! Everyone shouted 'It's behind you!'", "Це було чудово! Усі кричали «Він позаду тебе!»"], ["A", "The funny dame was my favourite.", "Кумедна «дама» мені сподобалася найбільше."], ["B", "Mine too. I laughed so much!", "Мені теж. Я так сміявся!"]],
+[["A", "Where are you?", "Ти де?"], ["B", "Sorry, I'm running late. I'm doing some last-minute shopping.", "Вибач, я запізнююся. Купую подарунки в останню хвилину."], ["A", "The shops close at six!", "Магазини зачиняються о шостій!"], ["B", "I know, I'm almost done!", "Знаю, я майже все!"]],
+[["A", "In Britain, children hang up a stocking on Christmas Eve.", "У Британії діти вішають панчоху на Святвечір."], ["B", "And what do they leave for Santa?", "А що вони залишають Санті?"], ["A", "A mince pie, and a carrot for the reindeer!", "Пиріжок, і морквину для оленя!"], ["B", "A carrot for me? I love this tradition!", "Морквина для мене? Я обожнюю цю традицію!"]],
+[["A", "Merry Christmas, Arty! This is for you.", "З Різдвом, Арті! Це тобі."], ["B", "For me? You shouldn't have!", "Мені? Не треба було!"], ["A", "Open it!", "Відкривай!"], ["B", "A new notebook for my English! Thank you so much!", "Новий зошит для англійської! Дуже дякую!"]],
+[["A", "Dinner is ready! Help yourself.", "Вечеря готова! Пригощайтеся."], ["B", "Everything looks delicious!", "Усе виглядає дуже смачно!"], ["A", "Cheers! Here's to friends and family!", "Будьмо! За друзів і родину!"], ["B", "And my New Year's resolution: I'm going to speak English every day!", "І моя новорічна обіцянка: я говоритиму англійською щодня!"]]
 ];
 const GR=[
-{t:"on my own — сам, без нікого",f:"on + my / your / his / her / our / their + own",x:"Слово own означає «власний». Перед ним завжди стоїть присвійне слово, яке відповідає людині.",ex:[["I live on my own.","Я живу сам."],["She travelled on her own.","Вона подорожувала сама."]],no:["She lives on my own.","She lives on her own."]},
-{t:"Вступні фрази й кома",f:"To be honest, + речення",x:"To be honest, Actually, By the way стоять на початку речення. Після них завжди ставимо кому, а голосом робимо коротку паузу.",ex:[["To be honest, I'm tired.","Чесно кажучи, я втомився."],["By the way, I like your scarf.","До речі, мені подобається твій шарф."]],no:["To be honest I'm tired.","To be honest, I'm tired."]},
-{t:"could — м'яке «мені б…»",f:"I could use + іменник",x:"Тут could не означає минулий час. Це ввічливий спосіб сказати, що вам чогось хочеться або бракує.",ex:[["I could use a coffee.","Мені б не завадила кава."],["We could use some help.","Нам би не завадила допомога."]],no:["I could to use a break.","I could use a break."]},
-{t:"Present Continuous — дія просто зараз",f:"am / is / are + дієслово-ing",x:"I → am, he / she / it → is, we / you / they → are. Використовуємо, коли дія відбувається в цю хвилину.",ex:[["I'm looking for my keys.","Я шукаю ключі (зараз)."],["They are waiting for you.","Вони чекають на тебе."]],no:["I looking for a market.","I'm looking for a market."]},
-{t:"Наказовий спосіб — прохання і команди",f:"Дієслово! · Don't + дієслово!",x:"Підмет не потрібен: просто беремо дієслово. Щоб заборонити, ставимо Don't. Для ввічливості додаємо please.",ex:[["Cheer up!","Не сумуй!"],["Don't worry, please.","Не хвилюйся, будь ласка."]],no:["You don't cry!","Don't cry!"]},
-{t:"I'd like — ввічливе «я хотів би»",f:"I'd like + іменник · I'd like to + дієслово",x:"I'd = I would. У кафе, готелі чи магазині це звучить набагато ввічливіше, ніж I want.",ex:[["I'd like a tea, please.","Мені, будь ласка, чай."],["I'd like to check in.","Я хотів би заселитися."]],no:["I'd like check in.","I'd like to check in."]},
-{t:"look forward to + -ing",f:"look forward to + дієслово-ing",x:"Тут to — це прийменник, а не частина дієслова. Тому після нього йде форма з -ing.",ex:[["I look forward to seeing you.","Чекаю на зустріч із тобою."],["We're looking forward to the holidays.","Ми з нетерпінням чекаємо свят."]],no:["I look forward to see you.","I look forward to seeing you."]},
-{t:"Питання з to be",f:"Is / Are + підмет + …?",x:"Щоб поставити питання, просто міняємо місцями підмет і is / are. Допоміжне do тут не потрібне.",ex:[["Is this seat taken?","Це місце зайняте?"],["Are you ready?","Ти готовий?"]],no:["Does this seat taken?","Is this seat taken?"]},
-{t:"it's чи its?",f:"it's = it is · its = його / її",x:"Апостроф означає, що щось скорочено. It's — «воно є». Its — присвійне, як his чи her, і апострофа не має.",ex:[["It's cold today.","Сьогодні холодно."],["The dog wants its toy.","Собака хоче свою іграшку."]],no:["The cat is eating it's food.","The cat is eating its food."]},
-{t:"Past Simple правильних дієслів",f:"дієслово + -ed",x:"Минулий час правильних дієслів утворюється додаванням -ed: miss → missed, arrive → arrived (якщо є -e, додаємо лише -d).",ex:[["I missed you.","Я за тобою сумував."],["We arrived late.","Ми приїхали пізно."]],no:["I miss you yesterday.","I missed you yesterday."]},
-{t:"Would you like…? — запрошення",f:"Would you like + іменник? · Would you like to + дієслово?",x:"Так ввічливо щось пропонують або кудись запрошують. Відповідь: Yes, I'd love to! або Thanks, but I can't.",ex:[["Would you like some tea?","Хочете чаю?"],["Would you like to dance?","Потанцюємо?"]],no:["Do you like to grab a coffee now?","Would you like to grab a coffee?"]},
-{t:"How much чи How many?",f:"How much + незлічуване · How many + злічуване",x:"How much — про ціну й те, що не порахуєш поштучно (money, time, water). How many — про те, що можна порахувати (gifts, people).",ex:[["How much is it?","Скільки це коштує?"],["How many presents did you buy?","Скільки подарунків ти купив?"]],no:["How many money do you have?","How much money do you have?"]},
-{t:"Present Perfect Continuous",f:"have / has been + дієслово-ing",x:"Говоримо про те, що відбувалося весь останній період і триває досі або щойно скінчилося.",ex:[["What have you been up to?","Чим займався останнім часом?"],["I've been working a lot.","Я багато працював останнім часом."]],no:["What are you been up to?","What have you been up to?"]},
-{t:"some у проханнях і пропозиціях",f:"Can I have some…? · Would you like some…?",x:"Зазвичай у питаннях кажемо any, але коли щось просимо чи пропонуємо, використовуємо some.",ex:[["Can I have some more?","Можна ще трохи?"],["Would you like some cake?","Хочете торта?"]],no:["Can I have any more cake, please?","Can I have some more cake, please?"]},
-{t:"I'll — рішення в цю мить",f:"I'll (= I will) + дієслово",x:"Will використовуємо, коли вирішуємо щось просто під час розмови, без попереднього плану.",ex:[["I'll give it a try.","Спробую."],["It's cold. I'll close the window.","Холодно. Я зачиню вікно."]],no:["I'll to try it.","I'll try it."]},
-{t:"What do you do? — питання з do",f:"What do / does + підмет + дієслово?",x:"Перше do — допоміжне, воно робить речення питанням. Друге do — звичайне дієслово «робити». Для he / she / it: does.",ex:[["What do you do?","Ким ви працюєте?"],["What does your sister do?","Ким працює твоя сестра?"]],no:["What you do?","What do you do?"]},
-{t:"Let's — давай(те) зробимо",f:"Let's + дієслово без to",x:"Let's = let us. Так пропонують щось зробити разом. Заперечення: Let's not…",ex:[["Let's get started.","Почнімо."],["Let's not be late.","Давай не запізнюватися."]],no:["Let's to start.","Let's start."]},
-{t:"couldn't have done — про минуле",f:"couldn't + have + 3-тя форма",x:"Так кажемо, що щось у минулому було б неможливим без певної умови.",ex:[["I couldn't have done it without you.","Без тебе я б не впорався."],["We couldn't have won without him.","Без нього ми б не виграли."]],no:["I couldn't do it without you yesterday.","I couldn't have done it without you."]},
-{t:"Неправильні дієслова",f:"sell – sold – sold",x:"Деякі дієслова не отримують -ed, а мають свої форми. Їх запам'ятовують трійками.",ex:[["It's sold out.","Усе розпродано."],["They sold the last ticket.","Вони продали останній квиток."]],no:["They selled all the toys.","They sold all the toys."]},
-{t:"Present Continuous про плани",f:"am / is / are + -ing + коли",x:"Якщо щось уже домовлено (квитки куплені, гості запрошені), про майбутнє кажемо через Present Continuous.",ex:[["We're spending Christmas with my parents.","Ми святкуємо Різдво з батьками."],["I'm flying to Kyiv on Friday.","У п'ятницю я лечу до Києва."]],no:["We spend Christmas with my parents next week.","We're spending Christmas with my parents next week."]},
-{t:"Present Perfect — досвід і результат",f:"have / has + 3-тя форма",x:"Важливий сам факт, а не точний час. Якщо називаємо час (yesterday, last week), потрібен Past Simple.",ex:[["I've heard a lot about you.","Я багато про вас чув."],["She has seen this film twice.","Вона двічі бачила цей фільм."]],no:["I've heard about you yesterday.","I heard about you yesterday."]},
-{t:"used to — колишня звичка",f:"used to + дієслово · Did you use to…?",x:"Розповідаємо, що раніше щось робили регулярно, а тепер ні. У питанні й запереченні — use to, без -d.",ex:[["I used to hate winter.","Раніше я ненавидів зиму."],["Did you use to play football?","Ти раніше грав у футбол?"]],no:["I use to play football as a child.","I used to play football as a child."]},
-{t:"Подвоєння приголосної перед -ing",f:"run → running · sit → sitting · stop → stopping",x:"Якщо коротке дієслово закінчується на приголосна + голосна + приголосна, остання літера подвоюється.",ex:[["I'm running late.","Я запізнююся."],["We're sitting by the fire.","Ми сидимо біля каміна."]],no:["I'm runing late.","I'm running late."]},
-{t:"Here's to… — тост",f:"Here's to + іменник!",x:"Так починають тост: за кого або за що піднімаємо келихи.",ex:[["Here's to friends!","За друзів!"],["Here's to a happy new year!","За щасливий новий рік!"]],no:["Here's for friends!","Here's to friends!"]},
-{t:"Найвищий ступінь — the best",f:"the + прикметник-est · good – better – the best",x:"Коротким прикметникам додаємо -est (the coldest). Good — виняток: better, the best. Перед найвищим ступенем завжди the.",ex:[["This is the best Christmas ever!","Це найкраще Різдво!"],["Today is the coldest day.","Сьогодні найхолодніший день."]],no:["This is the most good day.","This is the best day."]}
+{"t": "Погода: It's + -ing / It's + прикметник", "f": "It's snowing / raining · It's cold / freezing", "x": "Про погоду завжди говоримо через It's. Якщо щось відбувається просто зараз (падає сніг), додаємо -ing. Якщо описуємо, яка погода, ставимо прикметник.", "ex": [["It's snowing again!", "Знову іде сніг!"], ["It's freezing outside.", "Надворі дуже холодно."]], "no": ["Is snowing!", "It's snowing!"]},
+{"t": "Let's — пропонуємо зробити разом", "f": "Let's + дієслово (без to)", "x": "Let's = let us. Так пропонують щось зробити разом. Заперечення: Let's not…", "ex": [["Let's put up the tree.", "Поставмо ялинку."], ["Let's not buy too many lights.", "Давай не купувати забагато гірлянд."]], "no": ["Let's to decorate the tree.", "Let's decorate the tree."]},
+{"t": "I'd like — ввічливе «я хотів би»", "f": "I'd like + іменник · I'd like to + дієслово", "x": "I'd = I would. Звучить ввічливіше, ніж I want, тому так кажуть у листах, кафе й магазинах.", "ex": [["I'd like a warm hat.", "Я хотів би теплу шапку."], ["I'd like to visit London.", "Я хотів би побувати в Лондоні."]], "no": ["I'd like visit London.", "I'd like to visit London."]},
+{"t": "How much чи How many?", "f": "How much + ціна / незлічуване · How many + злічуване", "x": "How much питає про ціну й те, що не порахуєш поштучно (money, chocolate). How many — про те, що можна порахувати (cookies, gifts).", "ex": [["How much is this candle?", "Скільки коштує ця свічка?"], ["How many cookies do you want?", "Скільки печива ти хочеш?"]], "no": ["How many money is it?", "How much money is it?"]},
+{"t": "Інструкції: наказовий спосіб", "f": "First, … Then, … Finally, …", "x": "У рецептах дієслово стоїть першим, без you. Порядок дій показують слова First (спочатку), Then (потім), Finally (наостанок).", "ex": [["First, mix the flour.", "Спочатку змішай борошно."], ["Then add the honey.", "Потім додай мед."]], "no": ["You first mix the flour.", "First, mix the flour."]},
+{"t": "Прийменники місця", "f": "next to · opposite · between · on the corner", "x": "next to — поруч, opposite — навпроти, between — між, on the corner — на розі. Вони допомагають пояснити дорогу.", "ex": [["The café is next to the bank.", "Кав'ярня поруч із банком."], ["The shop is opposite the station.", "Магазин навпроти вокзалу."]], "no": ["The café is next the bank.", "The café is next to the bank."]},
+{"t": "Present Continuous про плани", "f": "am / is / are + -ing + коли", "x": "Якщо щось уже домовлено, про майбутнє говоримо через Present Continuous: I'm staying in tonight.", "ex": [["I'm staying in tonight.", "Я сьогодні ввечері вдома."], ["We're visiting Polly's family on Sunday.", "У неділю ми їдемо до родини Поллі."]], "no": ["What do you do for Christmas this year?", "What are you doing for Christmas this year?"]},
+{"t": "Present Simple з he / she: -s і does", "f": "He likes… · What does she like?", "x": "Із he, she, it дієслово отримує -s. У питанні з'являється does, а -s зникає.", "ex": [["She likes candles.", "Їй подобаються свічки."], ["What does he like?", "Що йому подобається?"]], "no": ["What does she likes?", "What does she like?"]},
+{"t": "it і them замість речі", "f": "Can I try it on? · I'll take them.", "x": "Щоб не повторювати назву речі, кажемо it (одна річ) або them (кілька). У фразових дієсловах вони стоять посередині: try it on.", "ex": [["I love this jumper. Can I try it on?", "Мені подобається цей светр. Можна приміряти?"], ["These gloves are nice. I'll take them.", "Гарні рукавички. Я їх візьму."]], "no": ["Can I try on it?", "Can I try it on?"]},
+{"t": "Чиє? Присвійний 's", "f": "Polly's gift · Whose is it?", "x": "Щоб сказати «чиє», додаємо до імені 's: Polly's gift — подарунок Поллі. Питання: Whose is it?", "ex": [["This is Polly's present.", "Це подарунок Поллі."], ["Whose box is this?", "Чия це коробка?"]], "no": ["This is the present of Polly.", "This is Polly's present."]},
+{"t": "Побажання: Have a… / I hope…", "f": "Have a + прикметник + іменник! · I hope + речення", "x": "Have a wonderful Christmas! — найпростіше побажання. I hope you have… звучить тепліше й особистіше.", "ex": [["Have a wonderful Christmas!", "Чудового тобі Різдва!"], ["I hope you have a lovely holiday.", "Сподіваюся, у тебе будуть чудові свята."]], "no": ["I hope you will to have fun.", "I hope you have fun."]},
+{"t": "can / can't — вміння", "f": "I can + дієслово · I can't + дієслово", "x": "Після can не ставимо to і не додаємо -s: she can skate. Питання: Can you skate?", "ex": [["I can't skate very well.", "Я не дуже вмію кататися."], ["Can you ski?", "Ти вмієш кататися на лижах?"]], "no": ["She cans skate.", "She can skate."]},
+{"t": "How long…? — скільки часу", "f": "How long does it take? · It takes + час", "x": "How long питає про тривалість. Відповідь будуємо з it takes: It takes five days.", "ex": [["How long does it take?", "Скільки часу це займе?"], ["It takes about a week.", "Це займає приблизно тиждень."]], "no": ["How much time it takes?", "How long does it take?"]},
+{"t": "Present Perfect — новини й досвід", "f": "have / has + 3-тя форма", "x": "Використовуємо, коли важливий результат, а не точний час: I've started lessons. Якщо називаємо час (yesterday), потрібен Past Simple.", "ex": [["I've started English lessons.", "Я почав уроки англійської."], ["She has bought a new coat.", "Вона купила нове пальто."]], "no": ["I've started lessons yesterday.", "I started lessons yesterday."]},
+{"t": "Питання з do / does", "f": "What do you do? · Where does she work?", "x": "У питаннях Present Simple ставимо do (I, you, we, they) або does (he, she, it) перед підметом.", "ex": [["What do you do?", "Ким ви працюєте?"], ["Where does she work?", "Де вона працює?"]], "no": ["What you do?", "What do you do?"]},
+{"t": "Past Simple: питання з did", "f": "Who did you get? · Did you buy it?", "x": "У питаннях про минуле ставимо did, а дієслово повертається в початкову форму: did you get, а не did you got.", "ex": [["Who did you get?", "Кого тобі випало?"], ["Did you buy the gift?", "Ти купив подарунок?"]], "no": ["Who did you got?", "Who did you get?"]},
+{"t": "Would you like…? — пропозиція", "f": "Would you like + іменник? · Would you like to + дієслово?", "x": "Так ввічливо пригощають і запрошують. Відповідь: Yes, please! або No, thank you.", "ex": [["Would you like a mince pie?", "Хочете пиріжок?"], ["Would you like to come in?", "Хочете зайти?"]], "no": ["Do you want come in?", "Would you like to come in?"]},
+{"t": "my, your, his, her — присвійні слова", "f": "my mum · his dad · her brother · their house", "x": "Перед членом родини ставимо присвійне слово: my mum, her brother. Артикль a/the тут не потрібен.", "ex": [["This is my sister.", "Це моя сестра."], ["Her parents are very kind.", "Її батьки дуже добрі."]], "no": ["This is the my sister.", "This is my sister."]},
+{"t": "I'll — пропоную допомогу зараз", "f": "I'll (= I will) + дієслово", "x": "Will використовуємо, коли вирішуємо щось просто зараз, у розмові, наприклад пропонуємо допомогу.", "ex": [["I'll lay the table.", "Я накрию на стіл."], ["I'll do the washing-up.", "Я помию посуд."]], "no": ["I'll to help you.", "I'll help you."]},
+{"t": "because і so", "f": "… because + причина · … so + наслідок", "x": "because пояснює чому, so — що з цього вийшло.", "ex": [["He's grumpy because he's tired.", "Він сердитий, бо втомився."], ["It was cold, so we stayed in.", "Було холодно, тож ми лишилися вдома."]], "no": ["Because he's tired, so he's grumpy.", "He's grumpy because he's tired."]},
+{"t": "Past Simple: was / were", "f": "I / he / she / it was · you / we / they were", "x": "Минулий час дієслова to be: was для однини, were для множини і you.", "ex": [["The show was brilliant.", "Шоу було чудове."], ["The actors were so funny.", "Актори були такі смішні."]], "no": ["The actors was funny.", "The actors were funny."]},
+{"t": "Прийменники часу: at, on, in", "f": "at six · on the 24th / on Friday · in December", "x": "at — точний час, on — дні й дати, in — місяці, роки й пори року.", "ex": [["The shops close at six.", "Магазини зачиняються о шостій."], ["We celebrate on the 25th.", "Ми святкуємо 25-го."]], "no": ["The shops close in six o'clock.", "The shops close at six o'clock."]},
+{"t": "Present Simple для традицій", "f": "We always + дієслово · Children hang up…", "x": "Про звички й традиції говоримо в Present Simple, часто зі словами always, usually, every year.", "ex": [["We always leave a mince pie for Santa.", "Ми завжди залишаємо Санті пиріжок."], ["Children hang up stockings every year.", "Діти щороку вішають панчохи."]], "no": ["We are always leaving a pie every year.", "We always leave a pie every year."]},
+{"t": "this / that / these / those", "f": "this / these — близько · that / those — далеко", "x": "this і that — для однини, these і those — для множини.", "ex": [["This is for you.", "Це тобі."], ["Those lights are beautiful!", "Ті вогні такі гарні!"]], "no": ["This presents are for you.", "These presents are for you."]},
+{"t": "going to — плани й обіцянки", "f": "I'm going to + дієслово", "x": "going to говорить про план, який ти вже вирішив, наприклад про новорічні обіцянки.", "ex": [["I'm going to speak English every day.", "Я говоритиму англійською щодня."], ["We're going to travel more.", "Ми будемо більше подорожувати."]], "no": ["I'm going to speaking English.", "I'm going to speak English."]}
 ];
 D.forEach((d,i)=>d[2].forEach((p,j)=>{p[2]=EM[i*3+j];p[3]=EX[i*3+j][0];p[4]=EX[i*3+j][1]}));
 const core=p=>p.replace(/^to /,'').replace(/[…!?.]+$/,'');
 const ALL=D.flatMap(x=>x[2]);
-const BAD=[[5,"Popcorn"],[10,"Ticket Holder"],[15,"Director's Cut"],[20,"Film Critic"],[25,"Oscar Night"]];
+const BAD=[[5,"Snowflake"],[10,"Gingerbread"],[15,"Little Elf"],[20,"Reindeer"],[25,"Christmas Star"]];
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let st=ld('mna')||{done:{},teacher:false,name:''};
@@ -528,9 +583,9 @@ st.known=st.known||{};
 function myCards(filter){
   const list=[];D.forEach((d,i)=>{if(st.done[i+1])d[2].forEach(p=>list.push(p))});
   const shown=list.filter(p=>filter==='rep'?st.known[p[0]]!==1:true);
-  card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">усі фрази з відкритих квитків</p><p class="pt" style="font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px;margin:4px 0 0">Мої картки</p></div>
+  card.innerHTML=`<div class="ch" style="padding-top:22px"><button class="x" id="x" aria-label="Закрити">×</button><p class="hand">усі фрази з пройдених днів</p><p class="pt" style="font-family:Fraunces,Georgia,serif;font-weight:800;font-size:28px;margin:4px 0 0">Мої картки</p></div>
    <div class="cb"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="say2 ${filter!=='rep'?'on':''}" id="fa">Усі (${list.length})</button><button class="say2 ${filter==='rep'?'on':''}" id="fr">Повторити (${list.filter(p=>st.known[p[0]]!==1).length})</button></div>
-   ${shown.length?shown.map(p=>`<div class="mc"><span class="fe" style="font-size:30px">${p[2]}</span><div><p class="exen">${esc(p[0])}</p><p class="exua">${esc(p[1])}</p></div><div class="mcb">${canSay?`<button class="say" data-t="${esc(p[0])}" aria-label="Послухати">▶</button>`:''}<button class="kn ${st.known[p[0]]===1?'ok':''}" data-k="${esc(p[0])}">${st.known[p[0]]===1?'Знаю ✓':'Знаю?'}</button></div></div>`).join(''):`<div class="hint"><span class="hd2">${owl(list.length?'party':'travel')}</span><p style="color:var(--soft);margin:0">${list.length?'Усі фрази вивчено. Чудова робота!':'Пройдіть тест першого квитка, і фрази з’являться тут.'}</p></div>`}</div>`;
+   ${shown.length?shown.map(p=>`<div class="mc"><span class="fe" style="font-size:30px">${p[2]}</span><div><p class="exen">${esc(p[0])}</p><p class="exua">${esc(p[1])}</p></div><div class="mcb">${canSay?`<button class="say" data-t="${esc(p[0])}" aria-label="Послухати">▶</button>`:''}<button class="kn ${st.known[p[0]]===1?'ok':''}" data-k="${esc(p[0])}">${st.known[p[0]]===1?'Знаю ✓':'Знаю?'}</button></div></div>`).join(''):`<div class="hint"><span class="hd2">${owl(list.length?'party':'travel')}</span><p style="color:var(--soft);margin:0">${list.length?'Усі фрази вивчено. Чудова робота!':'Пройдіть тест першого дня, і фрази з’являться тут.'}</p></div>`}</div>`;
   ov.hidden=false;
   document.getElementById('x').onclick=close;
   document.getElementById('fa').onclick=()=>myCards('all');
@@ -539,7 +594,8 @@ function myCards(filter){
   card.querySelectorAll('.kn').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st.known[k]=st.known[k]===1?0:1;sv('mna',st);myCards(filter)});
 }
 function streak(){let s=0;for(let n=25;n>=1;n--){if(st.done[n]){s++}else if(s){break}}return s}
-const COS=['santa','heart','travel','travel','grumpy','travel','letter','director','gift','heart','director','shop','scarf','chef','santa','party','tie','heart','shop','scarf','scarf','director','travel','party','gift'];
+const COS=["scarf", "santa", "letter", "shop", "chef", "travel", "scarf", "letter", "shop", "gift", "letter", "scarf", "travel", "heart", "tie", "gift", "party", "heart", "tie", "grumpy", "director", "travel", "santa", "gift", "party"];
+const FILM=["The Holiday", "Elf", "Klaus", "Last Christmas", "The Polar Express", "Love Actually", "Home Alone", "Jingle All the Way", "Miracle on 34th Street", "Arthur Christmas", "It's a Wonderful Life", "Serendipity", "Get Santa", "Noelle", "Office Christmas Party", "The Santa Clause", "The Muppet Christmas Carol", "The Family Stone", "Home Alone 2", "How the Grinch Stole Christmas", "Nativity!", "Christmas with the Kranks", "The Christmas Chronicles", "Fred Claus", "A Christmas Carol"];
 const MSG={santa:'Ho-ho-hello!',heart:'Love this phrase!',travel:'Let’s go!',grumpy:'Not in the mood…',letter:'Dear friend…',director:'Action!',gift:'For you!',shop:'Just looking!',scarf:'Brr, it’s cold!',chef:'Yummy!',party:'Cheers!',tie:'Let’s get started!'};
 let OWLN=0;
 function owl(c){
@@ -630,37 +686,37 @@ const SPR='<svg class="sprig" viewBox="0 0 28 28" aria-hidden="true"><path d="M4
     t+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="-6" width="6" height="10" fill="#0b1a5c"/><path d="M0 -92 L22 -54 H12 L30 -26 H16 L36 -4 H-36 L-16 -26 H-30 L-12 -54 H-22Z" fill="${c}"/><path d="M0 -92 L10 -75 Q0 -70 -10 -75Z M-12 -54 H12 L16 -48 Q0 -44 -16 -48Z M-16 -26 H16 L21 -20 Q0 -15 -21 -20Z" fill="#fff" opacity=".9"/></g>`}
   document.getElementById('trees').innerHTML=t;
 })();
-const TIPS=['Один день на добу: пройди тест, і завтра відкриється наступний квиток!','Не поспішай: прослухай фразу, повтори вголос і тільки тоді йди на тест.','Бос-тести чекають на 7, 14 і 21 день. Повторюй фрази в «Моїх картках»!','Запиши себе в розділі «Запишіть себе» і порівняй із вимовою. Це працює!','Пропустив день? Не біда: квитки чекають на тебе, продовжуй з того місця, де зупинився.'];
+const TIPS=['Один день на добу: пройди тест, і завтра відкриється наступний день!','Не поспішай: прослухай фразу, повтори вголос і тільки тоді йди на тест.','Бос-тести чекають на 7, 14 і 21 день. Повторюй фрази в «Моїх картках»!','Запиши себе в розділі «Запишіть себе» і порівняй із вимовою. Це працює!','Пропустив день? Не біда: дні чекають на тебе, продовжуй з того місця, де зупинився.'];
 let tipI=0;setInterval(()=>{tipI=(tipI+1)%TIPS.length;['tip1','tip2'].forEach((id,k)=>{const el=document.getElementById(id);if(!el)return;el.style.opacity=0;setTimeout(()=>{el.textContent=TIPS[(tipI+k*2)%TIPS.length];el.style.opacity=1},350)})},6000);
 const SKEY='mna';
 const STORY=[
-"Арті приїхав до Лондона раніше за всіх, а у старому кінотеатрі Mind.Art Winter Cinema — ані душі. До того ж зникли всі 25 кінострічок для різдвяної прем'єри! Перша підказка: як сказати, що ти сам, але все під контролем.",
-"Під кріслом у першому ряду Арті знаходить записку без підпису: хтось у кінотеатрі таємно закоханий. Щоб розгадати, хто це, вчимося говорити про почуття щиро.",
-"Після довгої дороги Арті ледь тримається на ногах. Друг пропонує на тиждень помінятися житлом, і це вже друга стрічка! Вчимося говорити про відпочинок і дім.",
-"Склад зі стрічками десь у центрі Лондона, і Арті, звісно, губиться серед червоних автобусів. Вчимося питати дорогу так, щоб тобі допомогли.",
-"Охоронець кінотеатру, містер Гроуч, терпіти не може свята й не хоче допомагати. Вчимося говорити про поганий настрій і трохи його розтопити.",
-"Ключ від складу залишився в готелі біля Біг-Бена. Арті йде на ресепшен і має бути максимально ввічливим. Вчимося заселятися й просити.",
-"Кінець першого тижня! Арті пише листа директорові кінотеатру з проханням про допомогу. Вчимося писати листи англійською. Після тесту чекає бос-тест тижня.",
-"Директор відповів: дві стрічки чекають на вокзалі в Единбурзі. Арті сідає на нічний потяг. Вчимося фраз для подорожі.",
-"Посилка має прибути до ранку, а часу катастрофічно мало. Вчимося говорити про дедлайни й поспіх.",
-"На вокзалі Арті зустрічає подругу дитинства Поллі, яка прилетіла на свята. Вчимося тепло вітати близьких.",
-"Поллі пропонує прогулянку й каву. Схоже, це побачення! Вчимося запрошувати й погоджуватися.",
-"Для прем'єри потрібні гірлянди, попкорн і подарунки. Арті вирушає на Оксфорд-стріт. Вчимося купувати й питати про ціни.",
-"У магазині Арті випадково зустрічає старого друга, якого не бачив роками. Вчимося підтримувати розмову й наздоганяти новини.",
-"Половину стрічок знайдено! Друзі святкують це вечерею. Вчимося говорити за столом. А після тесту чекає бос-тест тижня.",
-"Містер Гроуч захворів, і Арті доводиться самому стати Сантою на дитячому ранку. Вчимося реагувати на несподіване.",
-"На різдвяній вечірці Арті знайомиться з гостями, які можуть допомогти з прем'єрою. Вчимося світської бесіди.",
-"Директор призначає Арті відповідальним за прем'єру. Перша нарада! Вчимося робочої англійської.",
-"Поллі допомогла знайти рідкісну стрічку, і Арті хоче як слід подякувати. Вчимося дякувати від щирого серця.",
-"Остання стрічка продається лише в одному магазині, але її щойно розкупили. Вчимося говорити про наявність товару.",
-"Арті їде на свята до родини Поллі. Вчимося розповідати про сім'ю.",
-"Знайомство з батьками Поллі пройшло не зовсім гладко. Вчимося виходити з незручних ситуацій. Після тесту чекає бос-тест тижня.",
-"Містер Гроуч одужав і зізнається, що це він ховав стрічки, бо колись утратив віру у свята. Вчимося говорити про зміни.",
-"До прем'єри лише день, а зал досі не прикрашений. Вчимося фраз поспіху й підтримки.",
-"Усі 24 стрічки на місці! Друзі піднімають келихи. Вчимося тостів і побажань.",
-"Прем'єра! Зал повний, остання стрічка вже в проєкторі. Фінальний тест покаже, як ти виріс за ці 25 днів."
+"Арті вперше приїхав до Лондона, щоб зустріти британське Різдво з подругою Поллі. Щойно він вийшов з вокзалу, почав падати сніг! Вчимося говорити про погоду й зиму.",
+"Поллі принесла додому справжню ялинку, а Арті відповідає за прикраси. Хто ж поставить зірку на верхівку? Вчимося просити й пропонувати.",
+"Арті ніколи не писав листа Санті. Поллі каже, що в Британії це роблять навіть дорослі. Вчимося говорити про бажання.",
+"На різдвяному ринку пахне корицею й гарячим шоколадом. Арті хоче скуштувати все й не витратити забагато. Вчимося купувати й питати ціну.",
+"Бабуся Поллі ділиться сімейним рецептом імбирного печива. Головне — нічого не переплутати! Вчимося розуміти й давати інструкції.",
+"Увечері Арті вирушає дивитися святкові вогні на Оксфорд-стріт і, звісно, губиться. Вчимося питати й пояснювати дорогу.",
+"Тиждень був насичений, тож сьогодні Арті лишається вдома з пледом і какао. Час поговорити про плани на свята. А після тесту — бос-тест тижня!",
+"Арті складає список подарунків: для Поллі, її родини і навіть для сусіда. Але що кому подобається? Вчимося описувати чужі вподобання.",
+"Святкові магазини переповнені. Арті шукає светр для Поллі й не знає свого розміру. Вчимося шопінгу.",
+"Подарунки куплено, тепер їх треба запакувати. Арті й скотч — не найкращі друзі. Вчимося просити про допомогу.",
+"Арті підписує листівки друзям в Україні й новим друзям у Лондоні. Як написати тепло й правильно? Вчимося святкових побажань.",
+"Поллі веде Арті на ковзанку біля музею. Олень на льоду — це видовище! Вчимося говорити про вміння.",
+"Арті хоче надіслати подарунки додому, а на пошті довжелезна черга. Вчимося відправляти посилки.",
+"У кав'ярні Арті випадково зустрічає старого друга. Половину свят пройдено! Вчимося наздоганяти новини. Після тесту — бос-тест тижня.",
+"Поллі бере Арті на свій корпоратив. Багато нових облич і світські бесіди. Вчимося знайомитися.",
+"На роботі в Поллі грають у Таємного Санту, і Арті теж тягне папірець з іменем. Вчимося зберігати секрети.",
+"Хтось співає під дверима. Це колядники! Британська традиція, яку Арті бачить уперше. Вчимося запрошувати й пригощати.",
+"Нарешті знайомство з батьками Поллі. Арті дуже хвилюється. Вчимося справляти гарне враження.",
+"Гості прийдуть за годину, а вдома ще безлад. Усі беруться до роботи. Вчимося розподіляти обов'язки.",
+"Сусід містер Гроуч бурчить на гірлянди й пісні. Може, шматочок імбирного печива розтопить його серце? Вчимося говорити про настрій.",
+"Поллі веде Арті на пантоміму — кумедну британську виставу, де глядачі кричать акторам підказки. Вчимося розповідати про враження. Після тесту — бос-тест тижня!",
+"До Святвечора лічені години, а Арті ще не купив подарунок містерові Гроучу. Вчимося фраз поспіху.",
+"Святвечір у британській родині: панчохи над каміном і пиріжок для Санти. Вчимося говорити про традиції.",
+"Різдвяний ранок! Під ялинкою подарунки, і один із них для Арті. Вчимося дякувати й радіти.",
+"Різдвяна вечеря, тост за друзів і обіцянки на новий рік. Фінальний тест покаже, як ти виріс за ці 25 днів!"
 ];
-const CH=[[1,'Розділ 1 · Прибуття','Арті сам у порожньому кінотеатрі, і всі стрічки зникли.','santa'],[8,'Розділ 2 · Місто','Потяги, дедлайни, старі друзі й святковий шопінг.','travel'],[15,'Розділ 3 · Люди','Вечірки, перша нарада, подяки й знайомство з родиною.','tie'],[22,"Розділ 4 · Прем'єра",'Таємниця містера Гроуча, тост і велика прем\'єра.','party']];
+const CH=[[1, "Розділ 1 · Чекаємо свята", "Перший сніг, ялинка, лист Санті й різдвяний ринок.", "santa"], [8, "Розділ 2 · Подарунки", "Список, шопінг, пакування, листівки й ковзанка.", "gift"], [15, "Розділ 3 · Гості", "Корпоратив, Таємний Санта, колядники й нова родина.", "tie"], [22, "Розділ 4 · Різдво", "Поспіх, Святвечір, подарунки й святкова вечеря.", "party"]];
 let PQ=null;
 function prePost(){if(PQ)return PQ;let sd=20261201;const r=()=>(sd=sd*16807%2147483647)/2147483647;const sh=a=>a.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const pool=[];for(let i=0;i<25;i+=2)pool.push(ALL[i*3+(i%3)]);const qs=pool.slice(0,12);
@@ -708,8 +764,8 @@ function cabinet(){
   const b4=document.getElementById('cb4');if(b4)b4.onclick=()=>{close();open(25);setTimeout(()=>{const ce=document.querySelector('.cert');if(ce)ce.scrollIntoView({behavior:'smooth'})},200)};
 }
 function welcome(){
-  card.innerHTML=`<div class="poster" style="height:auto;min-height:200px;padding-top:28px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(120% 120% at 20% 0%,#9a1f30,#6e1220 55%,#4a0b15)"><div class="p-owl">${owl('santa')}</div><p class="hand" style="font-size:22px">Mind.Art presents</p><p class="pt">Ласкаво просимо!</p><p class="pb">25 днів · 25 кінострічок · одна велика прем'єра</p></div>
-  <div class="cb"><div class="sec"><p style="margin:0">Я Арті, олень-кіноман. У нашому старому лондонському кінотеатрі зникли 25 кінострічок, а за 25 днів у нас різдвяна прем'єра! Щодня ми знаходитимемо одну стрічку, а ти вивчатимеш живі фрази з новорічних фільмів.</p></div>
+  card.innerHTML=`<div class="poster" style="height:auto;min-height:200px;padding-top:28px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(120% 120% at 20% 0%,#9a1f30,#6e1220 55%,#4a0b15)"><div class="p-owl">${owl('santa')}</div><p class="hand" style="font-size:22px">Mind.Art presents</p><p class="pt">Ласкаво просимо!</p><p class="pb">25 днів · 25 святкових сцен · одне британське Різдво</p></div>
+  <div class="cb"><div class="sec"><p style="margin:0">Я Арті, олень, який уперше зустрічає британське Різдво в Лондоні з подругою Поллі. Попереду 25 святкових днів: перший сніг, ялинка, ринок, подарунки, гості й різдвяна вечеря. Щодня одна сцена й нові живі фрази англійською.</p></div>
   <div class="sec"><h3>Як тебе звати?</h3><input class="dict" id="wname" placeholder="Твоє ім'я" autocomplete="given-name"></div>
   <div class="sec"><h3>Як це працює</h3><p style="margin:0">1. Спершу короткий стартовий тест, 2 хвилини.<br>2. Щодня один день: історія, фрази, граматика, діалог і тест.<br>3. Пройшов тест — завтра відкриється наступний день.<br>4. День 25: фінальний тест, порівняння «було → стало» і сертифікат.</p></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mybtn" id="wgo">Пройти стартовий тест →</button><button class="opt" id="wskip" style="width:auto">Пізніше</button></div></div>`;
@@ -722,7 +778,7 @@ function render(){
   const tickets=D.map((d,i)=>{const n=i+1,a=avail(n),dn=st.done[n];
     return `<button class="tk ${a?'open':'lock'}${a&&n>=24?' gold':a&&n%6===0?' red':''}" data-n="${n}" aria-label="День ${n}${a?'':', відкриється '+why(n)}">
     ${a?BOW:''}${a?SPR:''}
-    ${dn?'<span class="stamp">переглянуто</span>':''}
+    ${dn?'<span class="stamp">пройдено</span>':''}
     <span class="dlab">День</span><span class="num">${n}</span><span><span class="perf" style="display:block"></span><span class="film">${a?esc(d[0]):LOCKI+why(n)}</span></span></button>`});
   const chap=(h,k)=>{const from=h[0],to=k<3?CH[k+1][0]-1:25;let d=0;for(let x=from;x<=to;x++)if(st.done[x])d++;return`<div class="chap"><div class="g-deer">${owl(h[3])}</div><div><h2>${esc(h[1])}</h2><p>${esc(h[2])}</p></div><span class="cpr">${d}/${to-from+1}</span></div>`};
   [3,2,1,0].forEach(k=>tickets.splice(CH[k][0]-1,0,chap(CH[k],k)));
@@ -743,7 +799,7 @@ function open(n){
   d[2].forEach(p=>Q.push({t:'Що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3)}));
   shuf(d[2]).forEach(p=>Q.push({t:'Як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3)}));
   const prev=D[(n+23)%25][2][0];
-  Q.push({t:'Повторення з минулого квитка',big:prev[0],em:prev[2],a:prev[1],o:pick(1,prev[1],3)});
+  Q.push({t:'Повторення з минулого дня',big:prev[0],em:prev[2],a:prev[1],o:pick(1,prev[1],3)});
   if(canSay){const lp=d[2][Math.floor(r()*3)];Q.push({t:'Послухайте й оберіть фразу',listen:lp[0],em:'🎧',a:lp[0],o:pick(0,lp[0],3)})}
   d[2].forEach(p=>{const c=core(p[0]),ix=p[3].toLowerCase().indexOf(c.toLowerCase());if(ix<0||Q.filter(q=>q.gap).length>=2)return;
     const s=p[3].slice(0,ix)+'_____'+p[3].slice(ix+c.length);
@@ -761,11 +817,11 @@ function open(n){
   let ps=n*48271;const pr=()=>(ps=ps*16807%2147483647)/2147483647;
   const snow=Array.from({length:34},()=>`<circle cx="${(pr()*100).toFixed(1)}%" cy="${(pr()*100).toFixed(1)}%" r="${(1+pr()*2.6).toFixed(1)}" fill="#fff" opacity="${(.35+pr()*.6).toFixed(2)}"/>`).join('');
   const stars=Array.from({length:5},(_,k)=>`<text x="${8+k*7}%" y="22%" font-size="18" fill="#e9c46a">✦</text>`).join('');
-  const q=encodeURIComponent(d[0]+' official trailer');
-  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}</svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Mind.Art presents · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Сеанс о 19:00 · English edition · A2–B1</p></div>
-   <div class="ch"><p>${esc(d[1])}</p><a class="trl" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ Дивитися трейлер на YouTube</a> <a class="trl" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(d[0]+' official movie poster')}" target="_blank" rel="noopener">★ Афіша фільму</a></div>
+  const q=encodeURIComponent(FILM[n-1]+' official trailer');
+  card.innerHTML=`<div class="poster"><svg aria-hidden="true" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#pg)"/><circle cx="86%" cy="26%" r="44" fill="#fff" opacity=".1"/>${snow}${stars}</svg><button class="x" id="x" aria-label="Закрити">×</button><div class="p-owl">${owl(COS[n-1])}<span class="bub sm">${esc(MSG[COS[n-1]])}</span></div><p class="hand" style="font-size:22px">Christmas with Arty · День ${n}</p><p class="pt">${esc(d[0])}</p><p class="pb">Рівень A2–B1</p></div>
+   <div class="ch"><p>${esc(d[1])}</p><p class="film-tip">🎬 Подивись сьогодні ввечері: <b>${esc(FILM[n-1])}</b> · <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">трейлер</a></p></div>
    <div class="cb">
-    <div class="sec story"><span class="hd2">${owl(COS[n-1])}</span><p><span class="sl">${esc(CH[n>=22?3:n>=15?2:n>=8?1:0][1])} · Стрічка ${n} з 25</span>${esc(STORY[n-1])}</p></div>
+    <div class="sec story"><span class="hd2">${owl(COS[n-1])}</span><p><span class="sl">${esc(CH[n>=22?3:n>=15?2:n>=8?1:0][1])} · День ${n} з 25</span>${esc(STORY[n-1])}</p></div>
     ${n===1&&typeof st.pre!=='number'?`<div class="sec ppbox"><p style="margin:0;flex:1 1 220px">Ще не пройшов стартовий тест? Це 2 хвилини, і на 25-й день ти побачиш свій прогрес.</p><button class="mybtn" id="pre1">Стартовий тест</button></div>`:''}
     ${n===25?`<div class="sec ppbox"><p style="margin:0;flex:1 1 220px">${typeof st.post==='number'?`Фінальний тест: <b>${st.post}/12</b>${typeof st.pre==='number'?` (на старті було ${st.pre}/12)`:''}.`:'Фінальний тест: ті самі 12 питань, що й на старті. Подивись, як ти виріс!'}</p><button class="mybtn" id="post1">${typeof st.post==='number'?'Пройти ще раз':'Фінальний тест'}</button></div>`:''}
     <div class="sec"><h3>Картки дня</h3><div class="hint"><span class="hd2">${owl('scarf')}</span><p>Натисни на картку, щоб перевернути. А я скажу фразу вголос!</p></div><div class="fc">${d[2].map((p,i)=>`<button class="fl" data-i="${i}"><span class="ff"><span class="fe">${p[2]}</span><span class="fen">${esc(p[0])}</span></span><span class="fb2"><span class="fe">${p[2]}</span><span class="fua">${esc(p[1])}</span></span></button>`).join('')}</div>
@@ -778,7 +834,7 @@ function open(n){
     ${boss?`<div class="sec bossb"><h3>${n===25?'Фінальний іспит':'Бос-тест тижня'}</h3><p style="margin:0 0 10px">${n===25?'15 питань з усіх 75 фраз календаря.':'10 питань з усіх фраз, які ви вже пройшли.'}</p><button class="opt" id="bossgo" style="text-align:center;font-weight:600">Почати ${n===25?'іспит':'бос-тест'}</button></div>`:''}
     <div class="sec"><h3>Тест дня</h3><div class="qbar"><div class="qfill" id="qf"></div></div><div id="qz"></div><div class="buddy" id="buddy"><span class="bub" id="bbub">Ти зможеш!</span><div class="bd">${owl(COS[n-1])}</div></div></div>
     <div class="sec chal"><span class="cdeer">${owl('letter')}</span><h3>Челендж дня</h3><p>${esc(d[3])}</p><p class="hand" style="margin-top:8px;font-size:20px">надішліть відповідь у Direct @mindart.school</p></div>
-    ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Movie Night Advent</p><p>пройдено за 25 вечорів${typeof st.pre==='number'&&typeof st.post==='number'?` · тест: ${st.pre}/12 → ${st.post}/12`:''}</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
+    ${n===25?`<div class="cert"><p class="hand">Сертифікат</p><p class="big">Christmas with Arty</p><p>25 днів англійської до Різдва пройдено${typeof st.pre==='number'&&typeof st.post==='number'?` · тест: ${st.pre}/12 → ${st.post}/12`:''}</p><p class="big" id="cn">${esc(st.name||'Ваше ім’я')}</p><input id="name" placeholder="Впишіть ім'я" value="${esc(st.name)}"><p style="font-size:14px;color:var(--soft);margin:10px 0 0">Зробіть скриншот і поділіться в сторіс з відміткою @mindart.school</p></div>`:''}
     <div class="ctab"><span class="hd2">${owl(n===25?'party':'gift')}</span><div><p class="ctat">${n===25?'Ти пройшов усі 25 днів! Що далі?':'Сподобалося вчитися з Арті?'}</p><p class="ctad">Почни уроки англійської в школі Mind.Art: заняття з викладачем, багато розмовної практики і граматика простими словами. Заговори впевнено вже цієї зими.</p><a class="mybtn ctabtn" href="https://www.instagram.com/mindart.school/" target="_blank" rel="noopener">Записатися на уроки в Direct</a><p class="ctasm">Напиши нам «КІНО» в Direct @mindart.school, і ми підберемо тобі формат і час.</p></div></div>
    </div>`;
   ov.hidden=false;document.getElementById('x').focus();
@@ -799,9 +855,9 @@ function open(n){
     qf.style.width=(qi/Q.length*100)+'%';
     if(qi>=Q.length){
       if(!bossMode){if(!st.doneAt[n])st.doneAt[n]=TODAY;st.done[n]=1;sv('mna',st);render()}
-      party(bossMode?'Бос переможений!':'Квиток '+n+' зараховано!');
+      party(bossMode?'Бос переможений!':'День '+n+' пройдено!');
       const pct=Math.round(score/Q.length*100);
-      qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! Квиток зараховано.':pct>=60?'Гарний результат! Квиток зараховано.':'Квиток зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
+      qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! День зараховано.':pct>=60?'Гарний результат! День зараховано.':'День зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
       document.getElementById('again').onclick=()=>{qi=0;score=0;miss=false;show()};return}
     const q=Q[qi];
     qz.innerHTML=`<p class="qn2">Питання ${qi+1} з ${Q.length} · ${q.t}</p>
