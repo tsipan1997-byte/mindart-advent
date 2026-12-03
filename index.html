@@ -354,7 +354,7 @@ footer{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px}
   </div>
 </main>
 
-<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Не 12 часів. Просто 25 вечорів.</span></footer>
+<footer class="band"><span><span class="fdeer" id="fdeer"></span>Mind.Art · @mindart.school</span><span>Озвучення: британська англійська (RP) · Не 12 часів. Просто 25 вечорів.</span></footer>
 
 <div class="peek" id="peek" aria-hidden="true"><span class="bub" id="pbub"></span><div class="pk"></div></div>
 <div class="toast" id="toast" hidden><div class="td"></div><p id="ttxt"></p></div>
@@ -490,7 +490,13 @@ const avail=n=>st.teacher||n===1||!!st.done[n]||(!!st.done[n-1]&&(st.doneAt[n-1]
 const why=n=>!st.done[n-1]?'після дня '+(n-1):'завтра';
 const grid=document.getElementById('grid'),ov=document.getElementById('ov'),card=document.getElementById('card');
 const canSay='speechSynthesis' in window;
-function say(t,pitch,end,keep){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;if(pitch)u.pitch=pitch;if(end)u.onend=end;if(!keep)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let VO=[];
+const PREF=['Microsoft Sonia Online','Microsoft Libby Online','Microsoft Ryan Online','Microsoft Thomas Online','Microsoft Maisie Online','Google UK English Female','Google UK English Male','Serena','Kate','Stephanie','Martha','Daniel','Arthur','Oliver','Microsoft Hazel','Microsoft George','Microsoft Susan'];
+function loadV(){try{VO=speechSynthesis.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang))}catch(e){VO=[]}}
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function rank(v){const i=PREF.findIndex(p=>v.name.indexOf(p)===0||v.name.indexOf(p)>-1);return (i<0?50:i)-(/natural|online|enhanced|premium/i.test(v.name)?20:0)}
+function gbVoice(alt){if(!VO.length)loadV();if(!VO.length)return null;const s=[...VO].sort((a,b)=>rank(a)-rank(b));if(!alt)return s[0];const f=s[0];const male=/male|ryan|thomas|daniel|arthur|oliver|george/i;const other=s.find(v=>v!==f&&male.test(v.name)!==male.test(f.name))||s.find(v=>v!==f);return other||f}
+function say(t,pitch,end,keep){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;const alt=pitch&&pitch>1;const v=gbVoice(alt);if(v)u.voice=v;else if(alt)u.pitch=1.3;if(end)u.onend=end;if(!keep)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 st.known=st.known||{};
 function myCards(filter){
   const list=[];D.forEach((d,i)=>{if(st.done[i+1])d[2].forEach(p=>list.push(p))});
