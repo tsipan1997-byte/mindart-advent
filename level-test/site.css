@@ -52,11 +52,14 @@ html{scroll-behavior:smooth}
 .prices li p:last-child{max-width:24em}
 .prices .per{margin:4px 0 24px;color:var(--soft)}
 .links{display:flex;gap:20px}
-.work .big{font:600 clamp(24px,6.6vw,44px)/1.1 Montserrat,system-ui,sans-serif;margin:30px 0 40px}
-.work .big b{display:block;font:italic 600 clamp(120px,38vw,280px)/.86 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:var(--cobalt);margin:0 0 .1em -.03em}
-.work dl{margin:0;display:grid;gap:26px}
-.work dt{font-weight:700;font-size:21px;margin-bottom:4px}
-.work dd{margin:0;max-width:24em}
+.tiles{display:grid;gap:12px;margin-top:28px}
+.tiles dl{margin:0;display:grid;gap:12px}
+.tiles .big,.tiles dl div{border-radius:20px;padding:24px 22px}
+.tiles .big{background:var(--cobalt);color:var(--cream);font:600 24px/1.2 Montserrat,system-ui,sans-serif;margin:0}
+.tiles .big b{display:block;font:italic 600 clamp(110px,34vw,150px)/.95 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:var(--blush);margin:0 0 .08em -.03em}
+.tiles dl div{background:#fff}
+.tiles dt{font-weight:700;font-size:21px;line-height:1.25;margin-bottom:8px}
+.tiles dd{margin:0}
 .steps{background:var(--cobalt);color:var(--cream)}
 .steps ol{list-style:none;counter-reset:n;margin:30px 0 34px;padding:0;display:grid;gap:22px;font-size:20px;line-height:1.35}
 .steps li{counter-increment:n;padding-left:56px;position:relative;min-height:46px;display:block;padding-top:8px}
@@ -72,12 +75,12 @@ footer a{color:inherit;padding:10px 0;text-underline-offset:4px}
 .trial .in{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:end}
 .trial p{margin-top:0;font-size:21px}
 .prices ul{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:44px}.prices .sum{font-size:104px}
-.work .in{display:grid;grid-template-columns:1.1fr 1fr;gap:0 4vw}
-.work h2{grid-column:1/-1;margin-bottom:24px}
-.work .big{margin:0}.work dl{align-content:center;gap:34px}
+.tiles{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}.tiles dl{display:contents}
+.tiles .big,.tiles dl div{padding:30px 28px}
 .steps ol{grid-template-columns:repeat(3,1fr);gap:4vw;margin:44px 0}
 .steps li{padding:64px 0 0}.steps li::before{font-size:56px}
 }
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* quiz */
 #quiz{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:16px 20px 24px}
