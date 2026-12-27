@@ -7,6 +7,7 @@ let s=null,au=null,busy=false;
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.o&&x.o.length===Q.length)s=x}catch(e){}
 let kept=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){kept=false}};
+const WAYS=[['Instagram','Твій нік в Instagram','@nick','text'],['Telegram','Твій нік або номер у Telegram','@nick','text'],['Телефон','Твій номер телефону','+380','tel']];
 const count=name=>window.va&&va('event',{name});
 // Where the browser keeps nothing, the answers travel to the result page in the address, one digit each, 9 for "Не знаю"
 const finish=()=>location.assign(RES+(kept?'':'#a'+s.a.map(x=>x<0?9:x).join('')));
@@ -50,15 +51,39 @@ function done(){
   const tp=[...new Set(bad.filter(i=>L.indexOf(Q[i].l)<=L.indexOf(top)).map(i=>Q[i].t))].slice(0,6);
   const txt=`Привіт! Мій рівень за тестом: ${lv==='A0'?'початківець':lv} (${sum} з ${Q.length}). Хочу на пробний урок.`;
   $('res').innerHTML=`<header><div class="in"><a class="logo" href="${HOME}">Mind.Art</a><p class="kick">Твій орієнтовний рівень</p><h1 tabindex="-1" id="rh">${esc(R[0])}</h1><p>${esc(R[1])}</p><p class="next">${esc(R[2])}</p><a class="btn" id="dm" href="${IG}">Записатися на пробний урок</a><p class="msg" id="msg">Відкриється Direct школи @mindart.school, а повідомлення з твоїм результатом скопіюється: просто встав його в чат. <button id="cp">Скопіювати повідомлення</button></p></div></header>
+  <section class="lead" id="lead" hidden><div class="in"><h2 tabindex="-1" id="lh">Напишемо тобі першими</h2><p id="lt">Залиш контакт. Підкажемо, з чого почати на твоєму рівні, і запросимо на пробний урок за 0&nbsp;грн.</p>
+  <form id="lf" novalidate><label for="ln">Ім'я</label><input id="ln" name="name" autocomplete="given-name" maxlength="80">
+  <fieldset><legend>Де тобі зручно</legend><div class="seg">${WAYS.map((w,i)=>`<label><input type="radio" name="where" value="${w[0]}"${i?'':' checked'}><span>${w[0]}</span></label>`).join('')}</div></fieldset>
+  <label for="lc" id="ll">${WAYS[0][1]}</label><input id="lc" name="contact" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" placeholder="${WAYS[0][2]}">
+  <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="ok"><input type="checkbox" id="lo"><span>Погоджуюся, щоб школа Mind.Art зберегла ці дані й результат тесту та написала мені. <a href="/privacy" target="_blank" rel="noopener">Як ми зберігаємо дані</a></span></label>
+  <p class="err" id="le" role="alert" hidden></p><button class="btn" id="lb">Надіслати</button></form></div></section>
   <section><div class="in"><h2>${sum} з ${Q.length} правильно</h2>${L.map(l=>`<div class="lv"><span>${l}</span><span class="bar"><i style="width:${r[l]/t[l]*100}%"></i></span><span>${r[l]} з ${t[l]}</span></div>`).join('')}</div></section>
   ${tp.length?`<section><div class="in"><h2>Що підтягнути</h2><ul class="tags">${tp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></section>`:''}
   ${bad.length?`<section><div class="in"><h2>Розбір помилок</h2>${bad.map(i=>{const q=Q[i],a=s.a[i];return`<details><summary lang="en">${esc(q.q)}</summary>${q.k==='l'?`<p class="y" lang="en">${esc(q.c.replace(/^[MW]: /gm,'')).replace(/\n/g,'<br>')}</p>`:''}<p>Правильно: <b lang="en">${esc(q.o[0])}</b></p>${a>0?`<p class="y">Твоя відповідь: <span lang="en">${esc(q.o[a])}</span></p>`:''}<p>${esc(q.e)}</p></details>`}).join('')}</div></section>`:''}
   <section><div class="in"><p class="note">Тест перевіряє граматику, слова, читання і розуміння на слух. Як ти говориш, почує тільки викладач. Рівні питань звірено з <a href="https://englishprofile.org/">Cambridge English Profile</a>, <a href="https://www.eaquals.org/resources/the-core-inventory-for-general-english/">Core Inventory</a> British Council та EAQUALS і шкалою CEFR. Результат орієнтовний і не замінює офіційний іспит.</p><button class="btn again" id="again">Пройти ще раз</button></div></section>`;
   $('rh').focus({preventScroll:true});
+  lead({level:lv==='A0'?'Початківець':lv,score:sum,topics:tp.join(', ')});
   const copy=async()=>{try{await navigator.clipboard.writeText(txt);return true}catch(e){const a=document.createElement('textarea');a.value=txt;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}};
   $('dm').onclick=()=>{copy();count('direct')};
   $('cp').onclick=async()=>{$('cp').textContent=await copy()?'Скопійовано':txt};
   $('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.assign(TEST)};
+}
+// Contact form under the result: shown only when the server can save contacts
+async function lead(data){
+  try{if(!(await(await fetch('/api/contact')).json()).ready)return}catch(e){return}
+  const f=$('lf'),err=(t,el)=>{$('le').textContent=t;$('le').hidden=!t;if(el)el.focus()};
+  $('lead').hidden=false;
+  f.onchange=e=>{if(e.target.name!=='where')return;const w=WAYS.find(x=>x[0]===e.target.value);$('ll').textContent=w[1];$('lc').placeholder=w[2];$('lc').inputMode=w[3];$('lc').autocomplete=w[3]==='tel'?'tel':'off'};
+  f.onsubmit=async e=>{e.preventDefault();if($('lb').disabled)return;
+    const v={name:f.elements.name.value.trim(),where:f.elements.where.value,contact:f.elements.contact.value.trim(),site:f.elements.site.value,consent:$('lo').checked};
+    if(!v.name)return err("Напиши своє ім'я.",$('ln'));
+    if(v.where==='Телефон'?v.contact.replace(/\D/g,'').length<9:v.contact.replace(/^@/,'').length<3)return err(v.where==='Телефон'?'Перевір номер: у ньому замало цифр.':'Напиши свій нік, щоб ми могли тебе знайти.',$('lc'));
+    if(!v.consent)return err('Постав галочку, інакше ми не маємо права тобі написати.',$('lo'));
+    err('');$('lb').disabled=true;$('lb').textContent='Надсилаємо…';
+    let ok=false;try{ok=(await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...v,...data})})).ok}catch(e){}
+    if(!ok){$('lb').disabled=false;$('lb').textContent='Надіслати';return err('Не вдалося надіслати. Спробуй ще раз або напиши нам у Direct.')}
+    f.remove();$('lh').textContent='Дякуємо, контакт у нас';$('lt').textContent='Скоро напишемо тобі: '+v.where+', '+v.contact+'.';$('lh').focus();count('contact')};
 }
 if(page==='home'&&s&&s.i>0&&s.i<Q.length)$('go').textContent='Продовжити тест';
 for(const a of document.querySelectorAll('.dm'))a.onclick=()=>count('direct');
