@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // The advent calendar used to live here. Whoever has progress in it, and the teacher's link, still get there by the old address.
-try{const c=JSON.parse(localStorage.getItem('mna')),own=document.referrer.startsWith(location.origin+'/');
+try{const c=location.pathname==='/'&&JSON.parse(localStorage.getItem('mna')),own=document.referrer.startsWith(location.origin+'/');
 if(location.hash==='#teacher'||(!own&&!/[?&]utm_/.test(location.search)&&c&&c.done&&Object.keys(c.done).length))location.replace('/calendar'+location.hash)}catch(e){if(location.hash==='#teacher')location.replace('/calendar#teacher')}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
