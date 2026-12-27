@@ -37,9 +37,9 @@ html{scroll-behavior:smooth}
 .pic img{width:var(--w);max-width:none;top:max(0px,100% - var(--w)*1.623)}
 }
 /* school */
-.trial,.prices,.work,.steps,footer{padding:64px 22px}
-.trial .in,.prices .in,.work .in,.steps .in,footer .in{max-width:1152px}
-.trial h2,.prices h2,.work h2,.steps h2{font-size:clamp(38px,10.5vw,68px)}
+.trial,.prices,.work,.cases,.reviews,.steps,footer{padding:64px 22px}
+.trial .in,.prices .in,.work .in,.cases .in,.reviews .in,.steps .in,footer .in{max-width:1152px}
+.trial h2,.prices h2,.work h2,.cases h2,.reviews h2,.steps h2{font-size:clamp(38px,10.5vw,68px)}
 .trial{background:var(--blush)}
 .trial h2 span{display:block;color:var(--cobalt);font-size:1.7em;line-height:1}
 .trial p{margin:22px 0 24px;font-size:19px;max-width:26em}
@@ -60,6 +60,17 @@ html{scroll-behavior:smooth}
 .tiles dl div{background:#fff}
 .tiles dt{font-weight:700;font-size:21px;line-height:1.25;margin-bottom:8px}
 .tiles dd{margin:0}
+.cases{background:var(--blush)}
+.cases ul{list-style:none;margin:26px 0 0;padding:0}
+.cases li{border-top:1.5px solid var(--ink);padding:22px 0 28px;display:flex;flex-direction:column}
+.cases h3{font:italic 600 32px/1.12 "Playfair Display",Georgia,serif;color:var(--cobalt);margin:0 0 12px}
+.cases li p{max-width:34em}
+.cases .who{font-weight:700;margin-top:14px}
+.reviews{background:#fff}
+.reviews ul{list-style:none;display:flex;align-items:flex-start;gap:14px;margin:28px -22px 0;padding:0 22px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:22px}
+.reviews li{flex:0 0 min(80vw,320px);scroll-snap-align:start}
+.reviews img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1.5px var(--line)}
+.steps .tg{margin-top:26px}
 .steps{background:var(--cobalt);color:var(--cream)}
 .steps ol{list-style:none;counter-reset:n;margin:30px 0 34px;padding:0;display:grid;gap:22px;font-size:20px;line-height:1.35}
 .steps li{counter-increment:n;padding-left:56px;position:relative;min-height:46px;display:block;padding-top:8px}
@@ -71,16 +82,18 @@ footer{padding:30px 22px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer a{color:inherit;padding:10px 0;text-underline-offset:4px}
 @media(min-width:800px){
-.trial,.prices,.work,.steps{padding:104px 5vw}footer{padding:34px 5vw}
+.trial,.prices,.work,.cases,.reviews,.steps{padding:104px 5vw}footer{padding:34px 5vw}
 .trial .in{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:end}
 .trial p{margin-top:0;font-size:21px}
 .prices ul{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:44px}.prices .sum{font-size:104px}
+.cases ul{display:grid;grid-template-columns:repeat(2,1fr);gap:0 4vw;margin-top:44px}.cases h3{font-size:42px}
+.reviews ul{margin:44px 0 0;padding:0 0 10px;scroll-padding:0}
 .tiles{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}.tiles dl{display:contents}
 .tiles .big,.tiles dl div{padding:30px 28px}
 .steps ol{grid-template-columns:repeat(3,1fr);gap:4vw;margin:44px 0}
 .steps li{padding:64px 0 0}.steps li::before{font-size:56px}
 }
-@media(min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.reviews ul{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.tiles{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* quiz */
 #quiz{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:16px 20px 24px}
