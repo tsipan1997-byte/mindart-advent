@@ -61,6 +61,7 @@ function done(){
   $('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.assign(TEST)};
 }
 if(page==='home'&&s&&s.i>0&&s.i<Q.length)$('go').textContent='Продовжити тест';
+for(const a of document.querySelectorAll('.dm'))a.onclick=()=>count('direct');
 if(page==='test')test();
 if(page==='result'){if(s&&s.i>=Q.length)done();else location.replace(TEST)}
 // Safari and Instagram bring pages back from memory: show the saved state, not the old screen
