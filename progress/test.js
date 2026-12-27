@@ -20,7 +20,7 @@ function go(){
 }
 function start(n){
   const k=[...s.mask.toString(2)].filter(x=>x==='1').length;
-  r.innerHTML=`<header class="full"><div class="in"><p class="logo">Mind.Art</p><h1>Тест за нашими темами</h1><p class="lead">${n} питань рівня ${L[s.level]}: граматика, слова, короткий текст і аудіо. Наприкінці побачиш, що вже засвоєно, і розбір кожної помилки.</p>
+  r.innerHTML=`<header class="full"><div class="in"><p class="logo">Mind.Art</p><h1>Тест за нашими темами</h1><p class="lead">${n} ${n%10>0&&n%10<5&&(n%100<11||n%100>14)?'питання':'питань'} рівня ${L[s.level]}: граматика, слова, короткий текст і аудіо. Наприкінці побачиш, що вже засвоєно, і розбір кожної помилки.</p>
   <p class="lead">Увімкни звук і відповідай без підказок. Можна зробити паузу: відповіді збережуться в цьому браузері. Якщо не знаєш, так і натискай: це чесно і допоможе нам обрати, що повторити.</p>
   <form id="f"><label for="nm">Як тебе звати?</label><input id="nm" maxlength="40" value="${esc(s.name)}" autocomplete="given-name"><p class="err" id="er" role="alert"></p><button class="btn">${s.a.length?'Продовжити':'Почати'}</button></form></div></header>`;
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(!v){document.getElementById('er').textContent='Впиши імʼя, щоб викладач знав, чий це результат.';return}s.name=v;save();ask()};
