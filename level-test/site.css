@@ -80,6 +80,7 @@ html{scroll-behavior:smooth}
 .steps a:focus-visible{outline-color:#fff}
 footer{padding:30px 22px}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .links{flex-wrap:wrap;gap:0 20px}
 footer a{color:inherit;padding:10px 0;text-underline-offset:4px}
 @media(min-width:800px){
 .trial,.prices,.work,.cases,.reviews,.steps{padding:104px 5vw}footer{padding:34px 5vw}
