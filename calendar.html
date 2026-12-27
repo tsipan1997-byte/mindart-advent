@@ -601,6 +601,12 @@ let TODAY=dk(today);
 const tick=()=>{const t=dk(new Date());if(t!==TODAY){TODAY=t;render()}};
 ['focus','pageshow'].forEach(e=>addEventListener(e,tick));document.addEventListener('visibilitychange',tick);setInterval(tick,30000);
 st.doneAt=st.doneAt||{};
+// personal link such as #day22: counts the days before it as done, so only that day opens
+function dayLink(){const m=/^#day(\d+)$/.exec(location.hash),n=m?+m[1]:0;if(n<2||n>D.length)return;
+  const y=new Date();y.setDate(y.getDate()-1);const Y=dk(y);
+  for(let i=1;i<n;i++){st.done[i]=1;if(!st.doneAt[i]||st.doneAt[i]>Y)st.doneAt[i]=Y}
+  sv('mna',st);history.replaceState(null,'',location.pathname+location.search)}
+dayLink();addEventListener('hashchange',()=>{dayLink();render()});
 const avail=n=>st.teacher||n===1||!!st.done[n]||(!!st.done[n-1]&&(st.doneAt[n-1]||'')<TODAY);
 const why=n=>!st.done[n-1]?'після дня '+(n-1):'завтра';
 const grid=document.getElementById('grid'),ov=document.getElementById('ov'),card=document.getElementById('card');
