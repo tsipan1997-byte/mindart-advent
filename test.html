@@ -42,8 +42,8 @@ h1:focus,h2:focus{outline:none}
 #start .copy{align-self:center;padding-bottom:9vh}
 #start h1{font-size:clamp(56px,6.6vw,104px);margin:0}
 #start .sub{font-size:20px;margin:24px 0 32px}
-.pic{margin:-40px 0 0;min-height:560px}
-.pic img{width:auto;max-width:none;height:118%}
+.pic{--w:min(43vw,72svh);margin:-40px 0 0;min-height:0;overflow:visible}
+.pic img{width:var(--w);max-width:none;top:max(0px,100% - var(--w)*1.623)}
 }
 /* quiz */
 #quiz{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding:16px 20px 24px}
