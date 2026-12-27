@@ -312,7 +312,7 @@ h1 .caps{display:block;font-size:clamp(26px,4vw,40px);letter-spacing:.38em;text-
 .chal{background:color-mix(in srgb,#1f4a35 12%,var(--paper))!important}
 .bossb{background:#7a1424!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px)!important;color:#fbf1df!important}
 .bossb h3{color:#f1d79b!important}
-.bossb .opt{color:#2b1216}
+.bossb .opt{color:var(--ink)}
 .ch{background:#1f4a35!important}
 .dl .sp{background:#7a1424!important}
 .tk.open .stamp,.stamp{color:#c9a45c;border-color:#c9a45c}
@@ -852,6 +852,7 @@ function open(n){
   if(n%2)Q.push({t:'Складіть фразу зі слів',big:sp[1],em:sp[2],scr:words.length>1?words:null,a:sp[0],o:words.length>1?null:pick(0,sp[0],3)});
   if(canSay&&!(n%2)){const dp=d[2][Math.floor(r()*d[2].length)];Q.push({t:'Диктант: послухайте й напишіть',dict:1,listen:dp[3],em:'✍️',a:dp[3]})}
   const boss=[7,14,21,25].includes(n);
+  const dayQ=Q;
   const bossQ=()=>{const pool=shuf(ALL.slice(0,n*4)).slice(0,n===25?15:10);return pool.map((p,i)=>i%2?{t:'Бос-тест · як сказати англійською',big:p[1],em:p[2],a:p[0],o:pick(0,p[0],3,PAST)}:{t:'Бос-тест · що означає',big:p[0],em:p[2],a:p[1],o:pick(1,p[1],3,PAST)})};
   const dl=DL[n-1];
   const PAL=[['#8a1a2b','#4a0b15'],['#1f4a35','#0f2a1d'],['#6e1220','#2b0910'],['#2a5c44','#13301f'],['#7a3b1a','#3a1a0b']];
@@ -899,7 +900,8 @@ function open(n){
       if(!bossMode){tick();if(!st.doneAt[n])st.doneAt[n]=TODAY;st.done[n]=1;sv('mna',st);render()}
       party(bossMode?'Бос переможений!':'День '+n+' пройдено!');
       const pct=Math.round(score/Q.length*100);
-      qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! День зараховано.':pct>=60?'Гарний результат! День зараховано.':'День зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
+      qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! День зараховано.':pct>=60?'Гарний результат! День зараховано.':'День зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button>${bossMode&&!st.done[n]?`<p style="margin:16px 0 8px"><b>Бос-тест додатковий.</b> Щоб зарахувати День ${n}${n<D.length?' і завтра відкрити День '+(n+1):''}, пройди ще тест дня.</p><button class="mybtn" id="dayt">Пройти тест дня →</button>`:''}</div>`;
+      const dt=document.getElementById('dayt');if(dt)dt.onclick=()=>{Q=dayQ;bossMode=false;qi=0;score=0;miss=false;show()};
       document.getElementById('again').onclick=()=>{qi=0;score=0;miss=false;show()};return}
     const q=Q[qi];
     qz.innerHTML=`<p class="qn2">Питання ${qi+1} з ${Q.length} · ${q.t}</p>
