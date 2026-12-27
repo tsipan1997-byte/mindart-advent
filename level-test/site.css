@@ -68,8 +68,8 @@ html{scroll-behavior:smooth}
 .cases ul{display:grid;gap:44px}
 .cases li{display:flex;flex-direction:column}
 .cases img,.ie{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:20px}
-.ie{position:relative;display:grid;place-items:center;background:var(--cobalt) url(/level-test/lights.webp) center/150%;color:var(--cream);font:italic 600 clamp(56px,17vw,92px)/1 "Playfair Display",Georgia,serif}
-.ie small{position:absolute;right:4.2%;bottom:5%;font-size:clamp(22px,6.4vw,36px);opacity:.75}
+.ie{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#fffaf2,#e2d6c5);color:var(--cobalt);font:italic 600 clamp(56px,17vw,92px)/1 "Playfair Display",Georgia,serif}
+.ie small{position:absolute;right:4.2%;bottom:5%;font-size:clamp(22px,6.4vw,36px);opacity:.85}
 .cases h3{font:italic 600 32px/1.12 "Playfair Display",Georgia,serif;color:var(--cobalt);margin:0 0 12px}
 .cases li p{max-width:34em}
 .cases .who{font-weight:700;margin-top:14px}
