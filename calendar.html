@@ -596,7 +596,11 @@ tmode();addEventListener('hashchange',()=>{tmode();render()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TODAY=dk(today);st.doneAt=st.doneAt||{};
+let TODAY=dk(today);
+// a page left open overnight must notice the new day
+const tick=()=>{const t=dk(new Date());if(t!==TODAY){TODAY=t;render()}};
+['focus','pageshow'].forEach(e=>addEventListener(e,tick));document.addEventListener('visibilitychange',tick);setInterval(tick,30000);
+st.doneAt=st.doneAt||{};
 const avail=n=>st.teacher||n===1||!!st.done[n]||(!!st.done[n-1]&&(st.doneAt[n-1]||'')<TODAY);
 const why=n=>!st.done[n-1]?'після дня '+(n-1):'завтра';
 const grid=document.getElementById('grid'),ov=document.getElementById('ov'),card=document.getElementById('card');
@@ -892,7 +896,7 @@ function open(n){
   function show(){
     qf.style.width=(qi/Q.length*100)+'%';
     if(qi>=Q.length){
-      if(!bossMode){if(!st.doneAt[n])st.doneAt[n]=TODAY;st.done[n]=1;sv('mna',st);render()}
+      if(!bossMode){tick();if(!st.doneAt[n])st.doneAt[n]=TODAY;st.done[n]=1;sv('mna',st);render()}
       party(bossMode?'Бос переможений!':'День '+n+' пройдено!');
       const pct=Math.round(score/Q.length*100);
       qz.innerHTML=`<div class="res"><p class="rs">${score} / ${Q.length}</p><p>${bossMode?(pct>=80?'Бос переможений! Ви чудово пам\u2019ятаєте фрази.':'Гарна спроба! Повторіть фрази в розділі «Мої картки».'):pct>=90?'Блискуче! День зараховано.':pct>=60?'Гарний результат! День зараховано.':'День зараховано. Завтра буде ще краще!'}</p><button class="opt" id="again" style="text-align:center">Пройти тест ще раз</button></div>`;
@@ -934,7 +938,7 @@ ov.onclick=e=>{if(e.target===ov)close()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
 let tt=0;function toast(m){const t=document.getElementById('toast');document.getElementById('ttxt').textContent=m;t.hidden=false;t.classList.remove('go');void t.offsetWidth;t.classList.add('go');clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 function party(m){const p=document.getElementById('party');document.getElementById('ptxt').textContent=m;const cols=['#f2b630','#d6453d','#1f3fbf','#1f9d6b','#fff'];let h='';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`;document.getElementById('cf').innerHTML=h;p.hidden=false;p.classList.remove('go');void p.offsetWidth;p.classList.add('go');setTimeout(()=>p.hidden=true,2800)}
-grid.onclick=e=>{const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n);else toast(!st.done[n-1]?'Ей, спершу пройди День '+(n-1)+'!':'Молодець! День '+n+' відкриється завтра.')};
+grid.onclick=e=>{tick();const t=e.target.closest('.tk');if(!t)return;const n=+t.dataset.n;if(avail(n))open(n);else toast(!st.done[n-1]?'Ей, спершу пройди День '+(n-1)+'!':'Молодець! День '+n+' відкриється завтра.')};
 document.getElementById('mycards').onclick=()=>cabinet();
 document.getElementById('teacher').onchange=e=>{st.teacher=e.target.checked;sv('mna',st);render()};
 render();
