@@ -12,8 +12,6 @@ h1:focus,h2:focus{outline:none}
 .btn:hover{background:#17329c}
 .logo{font-size:24px;color:inherit;text-decoration:none}
 /* start */
-.nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.nav a{color:inherit;font-size:16px;padding:10px 0;margin:-10px 0;text-underline-offset:4px}
 #start{min-height:100vh;min-height:100svh;background:var(--cobalt);color:var(--cream);display:grid;grid-template-rows:auto auto 1fr;padding:22px 22px 0;overflow:hidden}
 #start h1{font-size:clamp(42px,12.4vw,60px);margin-top:26px}
 #start .sub{margin:16px 0 22px;max-width:30em}
@@ -27,7 +25,7 @@ h1:focus,h2:focus{outline:none}
 .pic img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--w);height:auto}
 @media(min-width:800px){
 #start{grid-template:auto 1fr/1.1fr 1fr;column-gap:4vw;padding:32px 5vw 0}
-#start .nav{grid-column:1/-1}
+#start .logo{grid-column:1/-1}
 #start .copy{align-self:center;padding-bottom:9vh}
 #start h1{font-size:clamp(56px,6.6vw,104px);margin:0}
 #start .sub{font-size:20px;margin:24px 0 32px}
