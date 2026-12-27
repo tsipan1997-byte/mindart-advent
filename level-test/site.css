@@ -67,9 +67,7 @@ html{scroll-behavior:smooth}
 .cases ul{list-style:none;margin:26px 0 0;padding:0}
 .cases ul{display:grid;gap:44px}
 .cases li{display:flex;flex-direction:column}
-.cases img,.ie{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:20px}
-.ie{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#fffaf2,#e2d6c5);color:var(--cobalt);font:italic 600 clamp(56px,17vw,92px)/1 "Playfair Display",Georgia,serif}
-.ie small{position:absolute;right:4.2%;bottom:5%;font-size:clamp(22px,6.4vw,36px);opacity:.85}
+.cases img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-bottom:20px}
 .cases h3{font:italic 600 32px/1.12 "Playfair Display",Georgia,serif;color:var(--cobalt);margin:0 0 12px}
 .cases li p{max-width:34em}
 .cases .who{font-weight:700;margin-top:14px}
@@ -94,7 +92,7 @@ footer a{color:inherit;padding:10px 0;text-underline-offset:4px}
 .trial .in{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:end}
 .trial p{margin-top:0;font-size:21px}
 .prices ul{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:44px}.prices .sum{font-size:104px}
-.cases ul{grid-template-columns:repeat(2,1fr);gap:64px 4vw;margin-top:44px}.ie{font-size:clamp(56px,8vw,110px)}.ie small{font-size:clamp(20px,3vw,40px)}.cases h3{font-size:42px}
+.cases ul{grid-template-columns:repeat(2,1fr);gap:64px 4vw;margin-top:44px}.cases h3{font-size:42px}
 .reviews ul{margin:44px 0 0;padding:0 0 10px;scroll-padding:0}
 .tiles{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}.tiles dl{display:contents}
 .tiles .big,.tiles dl div{padding:30px 28px}
