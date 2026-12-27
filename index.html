@@ -22,7 +22,7 @@ if(location.hash==='#teacher'||(!own&&!/[?&]utm_/.test(location.search)&&c&&c.do
 <body data-page="home">
 <main>
 <div id="start">
-  <div class="nav"><div class="logo">Mind.Art</div><a href="#school">Про школу</a></div>
+  <div class="nav"><div class="logo">Mind.Art</div><div class="links"><a href="#prices">Ціни</a><a href="#school">Про школу</a></div></div>
   <div class="copy">
     <h1>Який у&nbsp;тебе рівень англійської?</h1>
     <p class="sub">Пройди безкоштовний тест і дізнайся свій рівень та теми, які варто підтягнути. 30&nbsp;питань, близько 10&nbsp;хвилин.</p>
@@ -32,7 +32,7 @@ if(location.hash==='#teacher'||(!own&&!/[?&]utm_/.test(location.search)&&c&&c.do
   <div class="pic"><img src="/level-test/vika.webp" width="1000" height="1623" alt="Вікторія, засновниця школи Mind.Art"></div>
 </div>
 
-<section class="trial" id="school"><div class="in">
+<section class="trial" id="trial"><div class="in">
   <h2>Пробний урок <span>0&nbsp;грн</span></h2>
   <div>
     <p>Познайомишся з викладачем, поговориш англійською і зрозумієш, чи підходить тобі навчання в нас.</p>
@@ -40,13 +40,26 @@ if(location.hash==='#teacher'||(!own&&!/[?&]utm_/.test(location.search)&&c&&c.do
   </div>
 </div></section>
 
-<section class="work"><div class="in">
-  <h2>Як ми працюємо</h2>
+<section class="prices" id="prices"><div class="in">
+  <h2>Формати і ціни</h2>
+  <ul>
+    <li><h3>Індивідуально</h3><p class="sum">700 <small>грн</small></p><p>Увесь урок тільки твій: твій темп, твої теми, твої питання.</p></li>
+    <li><h3>У парі</h3><p class="sum">500 <small>грн</small></p><p>Удвох з подругою, чоловіком чи колегою. Є з ким говорити і легше не кинути.</p></li>
+    <li><h3>У групі</h3><p class="sum">350 <small>грн</small></p><p>Живі розмови з людьми твого рівня. Найдоступніший формат.</p></li>
+  </ul>
+  <p class="per">Ціна за один урок з людини. Перший, пробний, коштує 0&nbsp;грн.</p>
+  <a class="btn dm" href="https://ig.me/m/mindart.school">Обрати формат у Direct</a>
+</div></section>
+
+<section class="work" id="school"><div class="in">
+  <h2>Особливості школи</h2>
   <p class="big"><b>80%</b> уроку говориш ти</p>
   <dl>
-    <div><dt>Онлайн</dt><dd>Займаєшся з дому або з будь-якої країни, вранці чи ввечері.</dd></div>
-    <div><dt>Під твою мету</dt><dd>Програму складаємо під те, навіщо тобі англійська.</dd></div>
-    <div><dt>У твоєму форматі</dt><dd>Індивідуально, у парі або в групі.</dd></div>
+    <div><dt>Англійська з Британії</dt><dd>Засновниця школи Вікторія живе в Бірмінгемі й знає, як там говорять насправді.</dd></div>
+    <div><dt>Понад 200 учнів</dt><dd>Стільки дорослих уже вчилися з нами.</dd></div>
+    <div><dt>Під твою мету</dt><dd>Програму складаємо під те, навіщо тобі англійська: робота, переїзд, подорожі.</dd></div>
+    <div><dt>Під твій графік</dt><dd>Онлайн з будь-якої країни, у першій або другій половині дня.</dd></div>
+    <div><dt>Тільки для дорослих</dt><dd>Теми з твого життя, а не зі шкільного підручника.</dd></div>
   </dl>
 </div></section>
 
