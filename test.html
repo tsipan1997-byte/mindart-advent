@@ -34,15 +34,18 @@ h1:focus,h2:focus{outline:none}
 #start .btn{background:var(--blush);color:var(--ink)}
 #start .btn:hover{background:#f8cfda}
 #start button:focus-visible{outline-color:#fff}
-.pic{position:relative;min-height:300px;margin:20px -22px 0;overflow:hidden}
-.pic img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,440px);height:auto}
+.pic{--w:min(100vw,440px);position:relative;min-height:300px;margin:20px -22px 0}
+.pic::before{content:"";position:absolute;left:50%;top:calc(var(--w)*-.16);width:calc(var(--w)*1.24);aspect-ratio:1;transform:translateX(-50%);background:url(/level-test/lights.webp) center/100% 100%}
+#start .copy{position:relative;z-index:1}
+.pic img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--w);height:auto}
 @media(min-width:800px){
 #start{grid-template:auto 1fr/1.1fr 1fr;column-gap:4vw;padding:32px 5vw 0}
 #start .logo{grid-column:1/-1}
 #start .copy{align-self:center;padding-bottom:9vh}
 #start h1{font-size:clamp(56px,6.6vw,104px);margin:0}
 #start .sub{font-size:20px;margin:24px 0 32px}
-.pic{--w:min(43vw,72svh);margin:-40px 0 0;min-height:0;overflow:visible}
+.pic{--w:min(43vw,72svh);margin:-40px 0 0;min-height:0}
+.pic::before{width:calc(var(--w)*1.5);top:calc(max(0px,100% - var(--w)*1.623) - var(--w)*.14)}
 .pic img{width:var(--w);max-width:none;top:max(0px,100% - var(--w)*1.623)}
 }
 /* quiz */
