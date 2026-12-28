@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words for work: тест зі слів · Mind.Art</title>
+<meta name="description" content="24 запитання на 18 слів про роботу. Одразу видно, що вже знаєш, а що повторити.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Words for work: тест зі слів">
+<meta property="og:description" content="24 запитання, приблизно 10 хвилин. Школа Mind.Art">
+<meta property="og:image" content="https://mindart-advent.vercel.app/work-img/cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/level-test/site.css">
+<style>
+#app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;max-width:640px;margin:0 auto;padding:16px 20px 28px}
+.hero{margin:-16px -20px 24px;height:44vh;height:44svh;background:url(/work-img/cover.svg) center 70%/cover}
+#app h1{font-size:clamp(42px,12vw,64px);color:var(--cobalt);outline:none}
+.lead1{margin:14px 0 24px}
+.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:18px;background:#eadfce}
+#app .card{padding-top:18px;flex:none}
+#app .q{font-size:clamp(20px,5.4vw,26px);margin-bottom:18px}
+.opts button:disabled{cursor:default;opacity:1;color:var(--ink)}
+.opts button.good,.inp.good{background:#d9efdc;box-shadow:inset 0 0 0 2px #1d7a3a}
+.opts button.bad,.inp.bad{background:#fbdada;box-shadow:inset 0 0 0 2px #b3261e}
+.inp{width:100%;min-height:58px;padding:0 18px;border:0;border-radius:16px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font:600 18px/1.2 Montserrat,system-ui,sans-serif}
+.inp:focus-visible{outline:3px solid var(--cobalt);outline-offset:1px}
+.fb{margin-top:16px;padding:16px 18px;border-radius:16px;background:#fff}
+.fb b{display:block;margin-bottom:4px}
+.fb.ok b{color:#1d6b35}.fb.no b{color:#a3211a}
+.go{width:100%;margin-top:16px}
+.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.ghost:hover{background:var(--ink);color:#fff}
+.score{font:italic 600 clamp(80px,26vw,130px)/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:var(--cobalt);margin:20px 0 8px}
+#app h2{font-size:32px;margin:34px 0 14px}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.miss li{background:#fff;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:136px 1fr;align-items:center}
+.miss img{width:136px;height:auto;aspect-ratio:9/5}
+.miss div{padding:12px 16px;font-size:16px;line-height:1.4}.miss b{color:var(--cobalt)}
+.say{color:var(--soft);font-size:15px;margin-top:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// k: c = choose, t = type. The first option is the right one; options are shuffled on screen.
+const Q=[
+{k:'c',i:'look',t:'Обери фразу до малюнка.',q:'She ___ the dog.',o:['looks after','looks like','looks for','goes away from'],w:'look after',u:'доглядати, піклуватися'},
+{k:'c',i:'feed',t:'Обери фразу до малюнка.',q:'It\'s 7 a.m. It\'s time to ___.',o:['feed the dogs','film the dogs','shoot reels','go away'],w:'feed the dogs',u:'годувати собак'},
+{k:'c',i:'away',t:'Обери фразу до малюнка.',q:'She\'s going to ___ for a week.',o:['go away','make sure','work on it','reschedule'],w:'go away',u:'поїхати (на певний час)'},
+{k:'c',i:'clock',t:'Що на малюнку?',q:'What can you see on the wall?',o:['a clock','a watch','a lesson','a calendar'],w:'a clock',u:'годинник на стіні чи столі (на руці це a watch)'},
+{k:'c',i:'reels',t:'Обери фразу до малюнка.',q:'She loves to ___ for her blog.',o:['shoot reels','feed the dogs','make sure','go away'],w:'shoot reels',u:'знімати рілси'},
+{k:'c',i:'out',t:'Обери слово до малюнка.',q:'The dog is playing ___.',o:['outdoors','indoors','at home','in the office'],w:'outdoors',u:'надворі'},
+{k:'c',i:'resch',t:'Що це означає?',q:'Can we reschedule the lesson?',o:['Can we have it at another time?','Can we make it longer?','Can we start it now?','Can we have it online?'],w:'reschedule',u:'перенести на інший час'},
+{k:'c',i:'reward',t:'Що це означає?',q:'Teaching is a rewarding job.',o:['It makes you feel happy and useful.','It makes you very rich.','It\'s very easy.','It\'s boring.'],w:'a rewarding job',u:'робота, що приносить задоволення'},
+{k:'c',i:'prev',t:'Що це означає?',q:'My previous job was in a bank.',o:['the job I had before this one','the job I have now','the job I want to have','the best job in my life'],w:'previous',u:'попередній'},
+{k:'c',i:'sure',t:'Що це означає?',q:'Make sure the door is closed.',o:['Check that it\'s closed.','Open it, please.','Don\'t touch it.','Tell me who closed it.'],w:'make sure',u:'переконатися, подбати, щоб'},
+{k:'c',i:'resolve',t:'Що це означає?',q:'We resolved the problem.',o:['The problem is gone.','The problem got bigger.','We forgot about the problem.','We found a new problem.'],w:'resolve a problem',u:'вирішити проблему'},
+{k:'c',i:'resp',t:'Що це означає?',q:'Feeding the dogs is my responsibility.',o:['It\'s my job to do it.','I don\'t like doing it.','I did it yesterday.','I\'m learning to do it.'],w:'responsibility',u:'відповідальність, обов’язок'},
+{k:'c',i:'compare',t:'Обери правильне слово.',q:'My new flat is big compared ___ my old one.',o:['to','than','of','for'],w:'compared to',u:'порівняно з (compare to: порівнювати з)'},
+{k:'c',i:'work',t:'Обери правильне слово.',q:'It\'s not ready yet, but I\'m working ___ it.',o:['on','of','to','from'],w:'work on it',u:'працювати над цим'},
+{k:'c',i:'film',t:'Обери правильне слово.',q:'He ___ his dog on his phone every day.',o:['films','shoots','becomes','looks'],w:'film',u:'знімати на відео. Обережно: shoot a dog означає «застрелити собаку»'},
+{k:'c',i:'move',t:'Обери правильне слово.',q:'We\'re ___ to London next month. We\'ve already found a flat!',o:['moving','becoming','filming','resolving'],w:'move to London',u:'переїхати до Лондона'},
+{k:'c',i:'resch',t:'Обери правильне слово.',q:'I\'m busy on Friday. Can we ___ the lesson to Monday?',o:['move','become','go away','resolve'],w:'move the lesson',u:'перенести урок'},
+{k:'c',i:'become',t:'Обери правильну форму.',q:'She ___ a doctor two years ago.',o:['became','become','becomed','has become'],w:'become, became, become',u:'стати (кимось)'},
+{k:'t',i:'lesson',q:'My English l_____ starts at six.',a:['lesson'],w:'a lesson',u:'урок'},
+{k:'t',i:'look',q:'I look a____ my little brother when Mum is at work.',a:['after'],w:'look after',u:'доглядати, піклуватися'},
+{k:'t',i:'become',q:'He studies medicine. He wants to b_____ a doctor.',a:['become'],w:'become',u:'стати (кимось)'},
+{k:'t',i:'out',q:'The weather is great. Let\'s eat o_______!',a:['outdoors'],w:'outdoors',u:'надворі'},
+{k:'t',i:'prev',q:'I didn\'t like my p_______ job, but I love my new one.',a:['previous'],w:'previous',u:'попередній'},
+{k:'t',i:'resch',q:'Sorry, I can\'t come on Friday. Can we r_________ for Monday?',a:['reschedule'],w:'reschedule',u:'перенести на інший час'}
+];
+const app=document.getElementById('app'),KEY='work-test-1';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(i,c)=>`<img class="${c}" src="/work-img/${i}.svg" alt="">`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=null; // {list: question numbers, n: position, miss: numbers answered wrong, again: repeat round}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.list)||!S.list.every(x=>Q[x])||!Array.isArray(S.miss))S=null;
+const begin=(list,again)=>{S={list,n:0,miss:[],again};save();show()};
+const all=()=>begin(Q.map((_,i)=>i),false);
+const count=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+
+function start(){
+  app.innerHTML=`<div class="hero"></div><h1 tabindex="-1">Words for work</h1>
+  <p class="lead1">Тест на 18 слів і фраз. ${Q.length} запитання, приблизно 10 хвилин. Після кожної відповіді одразу побачиш, чи правильно.</p>
+  <button class="btn go" id="b">${!S?'Почати':S.n<S.list.length?'Продовжити':'Мій результат'}</button>${S?'<button class="btn ghost go" id="n">Почати спочатку</button>':''}`;
+  b.onclick=S?show:all; if(S)n.onclick=all;
+}
+function show(){
+  if(S.n>=S.list.length)return end();
+  const x=Q[S.list[S.n]];
+  app.innerHTML=`<div class="top"><div class="bar"><i style="width:${S.n/S.list.length*100}%"></i></div><div class="num">${S.n+1} з ${S.list.length}</div></div>
+  <div class="card">${img(x.i,'ph')}<p class="task">${x.k=='t'?'Допиши слово. Перша літера вже є.':x.t}</p><h2 class="q" tabindex="-1" lang="en">${esc(x.q)}</h2>
+  ${x.k=='c'?`<div class="opts" lang="en">${shuffle(x.o).map(o=>`<button>${esc(o)}</button>`).join('')}</div>`
+  :`<form id="f"><input class="inp" id="inp" lang="en" aria-label="Слово цілком" placeholder="Напиши слово цілком" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn go">Перевірити</button></form>`}
+  <div id="fb" aria-live="polite"></div></div>`;
+  scrollTo(0,0);app.querySelector('.q').focus({preventScroll:true});
+  if(x.k=='c'){const bs=[...app.querySelectorAll('.opts button')];
+    bs.forEach(el=>el.onclick=()=>{const ok=el.textContent==x.o[0];bs.forEach(e=>{e.disabled=true;if(e.textContent==x.o[0])e.className='good'});if(!ok)el.className='bad';done(x,ok)})}
+  else f.onsubmit=e=>{e.preventDefault();const v=norm(inp.value);if(!v)return inp.focus();
+    // the first letter is printed, so the rest of the word alone also counts
+    const ok=x.a.some(a=>v==a||v==a.slice(1));inp.disabled=true;inp.className='inp '+(ok?'good':'bad');f.querySelector('button').remove();done(x,ok)};
+}
+function done(x,ok){
+  if(!ok)S.miss.push(S.list[S.n]);
+  S.n++;save();
+  fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Правильно!':'Правильна відповідь: <span lang="en">'+esc(x.k=='t'?x.a[0]:x.o[0])+'</span>'}</b><span lang="en">${esc(x.w)}</span>: ${esc(x.u)}</div><button class="btn go" id="nx">${S.n<S.list.length?'Далі':'Мій результат'}</button>`;
+  nx.onclick=show;nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(){
+  const all_=S.list.length,ok=all_-S.miss.length,p=ok/all_;
+  const head=S.miss.length==0?'Без жодної помилки!':p>=.8?'Чудовий результат!':p>=.6?'Добре, лишилося трохи повторити':'Повтори слова й спробуй ще раз';
+  app.innerHTML=`<p class="score">${ok}/${all_}</p><h1 tabindex="-1" style="font-size:38px">${head}</h1>
+  ${S.miss.length?`<h2>Повтори</h2><ul class="miss">${S.miss.map(m=>`<li>${img(Q[m].i,'')}<div><b lang="en">${esc(Q[m].w)}</b><br>${esc(Q[m].u)}</div></li>`).join('')}</ul>`:''}
+  ${S.miss.length?`<button class="btn go" id="rep">Повторити ${S.miss.length} ${count(S.miss.length,'помилку','помилки','помилок')}</button>`:''}
+  <button class="btn go ${S.miss.length?'ghost':''}" id="sh">Надіслати результат викладачу</button><p class="say" id="msg" aria-live="polite"></p>
+  <button class="btn ghost go" id="ag">Пройти весь тест ще раз</button>`;
+  scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true});
+  const miss=[...S.miss];
+  if(miss.length)rep.onclick=()=>begin(shuffle(miss),true);
+  ag.onclick=all;
+  sh.onclick=async()=>{const text=`Words for work, тест зі слів${S.again?' (повторення помилок)':''}: ${ok} з ${all_}.`+(miss.length?' Повторити: '+miss.map(m=>Q[m].w).join('; ')+'.':'');
+    if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name=='AbortError')return}}
+    try{await navigator.clipboard.writeText(text);msg.textContent='Результат скопійовано. Встав його в чат із викладачем.'}catch(e){msg.textContent=text}};
+}
+start();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
